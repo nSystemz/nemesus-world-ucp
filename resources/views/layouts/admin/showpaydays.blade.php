@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -21,7 +20,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
                                         @if (count($paydaylist))
-                                        <label for="inputName" class="mt-3">Payday vom {{strftime( '%d %b. %Y - %H:%M:%S',$payday->timestamp)}}</label>
+                                        <label for="inputName" class="mt-3">Payday vom {{datum($payday->timestamp)}}</label>
                                         <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">

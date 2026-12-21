@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -68,7 +67,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     @else
                                                     <td>Keine Position</td>
                                                     @endif
-                                                    <td>{{strftime( '%d %b. %Y',$data->lastupdate)}}</td>
+                                                    <td>{{datum($data->lastupdate, false)}}</td>
                                                 </tr>
                                                 @else
                                                 <tr style="color:lightblue">
@@ -92,7 +91,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     @else
                                                     <td>Keine Position</td>
                                                     @endif
-                                                    <td>{{strftime( '%d %b. %Y',$data->lastupdate)}}</td>
+                                                    <td>{{datum($data->lastupdate, false)}}</td>
                                                 </tr>
                                                 @endif
                                                 @endforeach

@@ -1,0 +1,154 @@
+/* Nemesus World Branding fuer das UCP - dieselben Farben wie im Spiel (client_packages/web/css/theme.css).
+   Liegt ueber AdminLTE. Dunkel ist Standard, "light" in den Einstellungen bleibt waehlbar. */
+:root {
+    --nw-night: #06121d; --nw-panel: #0a1b2a; --nw-raised: #10304a; --nw-field: #0b2235;
+    --nw-line: rgba(132, 190, 232, .2); --nw-text: #eaf3fa; --nw-soft: #a9c4d8;
+    --nw-blue: #2a93ea; --nw-button: #1873c4; --nw-button-hell: #2085dc; --nw-glow: #55b0f6;
+    --nw-flaeche: #eef4f9; --nw-karte: #fff; --nw-schrift: #16303f; --nw-leise: #55707f; --nw-rand: #d3e1ec; --nw-link: #1267b0;
+}
+body.dark-mode {
+    --nw-flaeche: var(--nw-night); --nw-karte: var(--nw-panel); --nw-schrift: var(--nw-text); --nw-leise: var(--nw-soft);
+    --nw-rand: var(--nw-line); --nw-link: var(--nw-glow);
+}
+body { font-family: 'Montserrat', 'Source Sans Pro', sans-serif; font-size: .95rem; color: var(--nw-schrift); background: var(--nw-flaeche); }
+h1, h2, h3, h4, h5, .card-title, .brand-text, .nav-header { font-family: 'Exo', sans-serif; }
+.text-muted { color: var(--nw-leise) !important; }
+a { color: var(--nw-link); } a:hover { color: var(--nw-blue); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--nw-glow); outline-offset: 2px; }
+
+/* Seitenaufbau */
+body .wrapper .content-wrapper, body.dark-mode .content-wrapper { background: var(--nw-flaeche); color: var(--nw-schrift); }
+body.dark-mode .content-wrapper { background: radial-gradient(60rem 30rem at 85% -10%, rgba(42, 147, 234, .16), transparent 70%), var(--nw-night); }
+.main-header.navbar { background: var(--nw-panel) !important; border-bottom: 1px solid var(--nw-line) !important; color: var(--nw-text) !important; }
+.main-header.navbar .nav-link { color: var(--nw-soft) !important; } .main-header.navbar .nav-link:hover { color: #fff !important; }
+.nw-gruss { color: var(--nw-soft); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main-footer { background: var(--nw-karte) !important; border-top: 1px solid var(--nw-rand) !important; color: var(--nw-leise) !important; }
+/* Kurz beim Seitenwechsel zu sehen, in der Farbe der Seite */
+.preloader, body.dark-mode .preloader { background-color: var(--nw-flaeche) !important; }
+
+/* Seitenleiste ist in beiden Themes dunkel, wie das Menue im Spiel */
+.main-sidebar { background: linear-gradient(180deg, #0c2438, var(--nw-night)) !important; border-right: 1px solid var(--nw-line); }
+.main-sidebar .brand-link { background: transparent !important; border-bottom: 1px solid var(--nw-line) !important; color: #fff; }
+.main-sidebar .brand-link .brand-image { opacity: 1 !important; max-height: 36px; margin-top: -4px; }
+.main-sidebar .user-panel { border-bottom: 1px solid var(--nw-line) !important; }
+.main-sidebar .nav-header { color: var(--nw-glow) !important; font-size: .75rem; letter-spacing: .08em; }
+.main-sidebar .nav-link { color: var(--nw-soft) !important; border-radius: 8px; }
+.main-sidebar .nav-link:hover { background: rgba(85, 176, 246, .1) !important; color: #fff !important; }
+.main-sidebar .nav-link.active { background: var(--nw-button) !important; color: #fff !important; box-shadow: none !important; }
+.main-sidebar .form-control-sidebar, .main-sidebar .btn-sidebar { background: var(--nw-field) !important; border: 1px solid var(--nw-line) !important; color: var(--nw-text) !important; }
+
+/* Karten */
+.card, body.dark-mode .card { background: var(--nw-karte); color: var(--nw-schrift); border: 1px solid var(--nw-rand); border-radius: 12px; box-shadow: 0 6px 20px rgba(3, 14, 24, .1); }
+body.dark-mode .card { box-shadow: none; }
+.card .card { box-shadow: none; }
+.card-primary.card-outline, body.dark-mode .card-primary.card-outline { border-top: 1px solid var(--nw-rand); }
+.card > .card-header { border-bottom: 1px solid var(--nw-rand); background: transparent; font-family: 'Exo', sans-serif; font-weight: 600; font-size: 1.05rem; border-radius: 12px 12px 0 0; }
+.card-primary:not(.card-outline) > .card-header, body.dark-mode .card-primary:not(.card-outline) > .card-header { background: var(--nw-button); color: #fff; border-color: transparent; border-radius: 11px 11px 0 0; }
+.card-footer, body.dark-mode .card-footer { background: transparent; border-top: 1px solid var(--nw-rand); }
+.list-group-item, body.dark-mode .list-group-item { background: transparent; border-color: var(--nw-rand); color: var(--nw-schrift); }
+.list-group-item > a.float-right:not([href]) { color: var(--nw-leise); }
+.list-group-item > b { font-weight: 600; }
+hr, body.dark-mode hr { border-color: var(--nw-rand); }
+.small-box, .info-box { border-radius: 12px; } .info-box, body.dark-mode .info-box { background: var(--nw-karte); color: var(--nw-schrift); border: 1px solid var(--nw-rand); box-shadow: none; }
+
+/* Knoepfe und Farben */
+.btn { border-radius: 8px; font-weight: 600; } .btn-sidebar { border-radius: 0 8px 8px 0; }
+.btn-primary, body.dark-mode .btn-primary { background: var(--nw-button); border-color: var(--nw-button); color: #fff; }
+.btn-primary:hover, .btn-primary:focus, body.dark-mode .btn-primary:hover, body.dark-mode .btn-primary:not(:disabled):not(.disabled):active { background: var(--nw-button-hell); border-color: var(--nw-button-hell); color: #fff; }
+.bg-primary, body.dark-mode .bg-primary, .badge-primary, body.dark-mode .badge-primary { background-color: var(--nw-button) !important; color: #fff !important; }
+.text-primary { color: var(--nw-link) !important; }
+.nav-pills .nav-link, body.dark-mode .nav-pills .nav-link { color: var(--nw-leise); border-radius: 8px; }
+.nav-pills .nav-link.active, body.dark-mode .nav-pills .nav-link.active { background: var(--nw-button); color: #fff; }
+.progress, body.dark-mode .progress { background: rgba(85, 176, 246, .16); border-radius: 99px; }
+.progress-bar, body.dark-mode .progress-bar { background-color: var(--nw-blue); }
+.progress-bar.nw-rot { background-color: #d6455d; } .progress-bar.nw-orange { background-color: #e08a2c; } .progress-bar.nw-gruen { background-color: #2fa36b; }
+
+/* Formulare, Tabellen, Fenster */
+.form-control, .custom-select, body.dark-mode .form-control:not(.form-control-navbar):not(.form-control-sidebar), body.dark-mode .custom-select { background-color: #fff; border: 1px solid var(--nw-rand); border-radius: 8px; color: #16303f; }
+body.dark-mode .form-control:not(.form-control-navbar):not(.form-control-sidebar), body.dark-mode .custom-select { background-color: var(--nw-field); color: var(--nw-text); }
+body.dark-mode .form-control::placeholder { color: #86a5bb; }
+.form-control:focus, body.dark-mode .form-control:focus { border-color: var(--nw-glow) !important; box-shadow: 0 0 0 3px rgba(85, 176, 246, .2); }
+.table, body.dark-mode .table { color: var(--nw-schrift); background: transparent; }
+.table td, .table th, .table-bordered, .table-bordered td, .table-bordered th, body.dark-mode .table-bordered, body.dark-mode .table-bordered td, body.dark-mode .table-bordered th { border-color: var(--nw-rand); vertical-align: middle; }
+.table-primary, .table-primary > td, .table-primary > th, .table-primary th, body.dark-mode .table-primary, body.dark-mode .table-primary th { background: var(--nw-raised) !important; color: #fff !important; border-color: var(--nw-line) !important; font-weight: 600; }
+.table-striped tbody tr:nth-of-type(odd), .table-hover tbody tr:hover { background: rgba(85, 176, 246, .07); color: inherit; }
+.modal-content, body.dark-mode .modal-content { background: var(--nw-karte); color: var(--nw-schrift); border: 1px solid var(--nw-rand); border-radius: 12px; }
+.modal-header, .modal-footer, body.dark-mode .modal-header, body.dark-mode .modal-footer { border-color: var(--nw-rand); }
+body.dark-mode .close { color: var(--nw-text); text-shadow: none; }
+.dropdown-menu, body.dark-mode .dropdown-menu { background: var(--nw-karte); border: 1px solid var(--nw-rand); }
+.alert { border-radius: 10px; border: 0; }
+.alert-danger { background: #a52a41 !important; color: #fff !important; } .alert-success { background: #1c7a50 !important; color: #fff !important; } .alert-warning { background: #f0b03a !important; color: #2b1c00 !important; }
+span.alert-danger, span.alert-warning, span.alert-success { border-radius: 8px; padding: .35rem .8rem; }
+.page-item .page-link, body.dark-mode .page-item .page-link { background: var(--nw-karte); border-color: var(--nw-rand); color: var(--nw-link); }
+.page-item.active .page-link, body.dark-mode .page-item.active .page-link { background: var(--nw-button); border-color: var(--nw-button); color: #fff; }
+/* Reine Farbworte ("green"/"red") aus den Seiten sind auf dunklem Grund sonst kaum lesbar */
+body.dark-mode .content-wrapper [style*="color:green"], body.dark-mode .content-wrapper [style*="color: green"] { color: #4fd18f !important; }
+body.dark-mode .content-wrapper [style*="color:red"], body.dark-mode .content-wrapper [style*="color: red"] { color: #ff7d8e !important; }
+
+/* Zeitstrahl und Editor */
+.timeline::before, body.dark-mode .timeline::before { background: var(--nw-rand); }
+.timeline > div > .timeline-item, body.dark-mode .timeline > div > .timeline-item { background: transparent; color: var(--nw-schrift); border: 1px solid var(--nw-rand); border-radius: 10px; box-shadow: none; }
+.timeline > div > .timeline-item > .timeline-header, body.dark-mode .timeline > div > .timeline-item > .timeline-header { color: inherit; border-color: var(--nw-rand); }
+.note-editor.note-frame, body.dark-mode .note-editor.note-frame { border-color: var(--nw-rand); border-radius: 8px; }
+body.dark-mode .note-toolbar, body.dark-mode .note-editor .note-editing-area .note-editable, body.dark-mode .note-statusbar { background: var(--nw-field) !important; color: var(--nw-text) !important; }
+
+/* Portraet rund wie im Spiel unter F2 - aeltere Bilder sind im Querformat, deshalb mittig beschnitten */
+img.profile-user-img { width: 120px !important; height: 120px !important; object-fit: cover; border: 3px solid var(--nw-blue); border-radius: 50% !important; padding: 3px; background: var(--nw-field); }
+
+/* Bilder-Galerie */
+.nw-galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+.nw-galerie figure { margin: 0; border: 1px solid var(--nw-rand); border-radius: 10px; overflow: hidden; }
+.nw-galerie img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--nw-field); }
+.nw-galerie figcaption { padding: .55rem .8rem; font-size: .85rem; color: var(--nw-leise); overflow-wrap: anywhere; }
+.nw-leer { text-align: center; color: var(--nw-leise); padding: 2.5rem 1rem; margin: 0; }
+
+/* Anmeldung und Fehlerseiten: Stadtbild wie der Login im Spiel */
+.nw-buehne { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; margin: 0; color: var(--nw-text); font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(rgba(6, 18, 29, .35), rgba(6, 18, 29, .75)), url('/images/login-stadt.jpg') center / cover no-repeat var(--nw-night); }
+.nw-tafel { width: 100%; max-width: 400px; background: rgba(8, 24, 38, .95); border: 1px solid var(--nw-line); border-radius: 14px; padding: 2rem; box-sizing: border-box; text-align: center; }
+.nw-tafel .nw-logo { max-width: 210px; width: 70%; height: auto; margin: 0 auto 1.25rem; display: block; }
+.nw-tafel h1 { font-family: 'Exo', sans-serif; font-size: 1.35rem; margin: 0 0 1rem; color: #fff; }
+.nw-tafel p { color: var(--nw-soft); line-height: 1.5; margin: 0 0 1.1rem; }
+.nw-tafel label { display: block; text-align: left; font-size: .85rem; font-weight: 600; color: var(--nw-soft); margin: 0 0 .35rem; }
+.nw-tafel input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 .9rem; margin: 0 0 1rem; background: var(--nw-field); border: 1px solid var(--nw-line); border-radius: 8px; color: var(--nw-text); font: inherit; }
+.nw-tafel input:focus { outline: 0; border-color: var(--nw-glow); box-shadow: 0 0 0 3px rgba(85, 176, 246, .25); }
+.nw-tafel button, .nw-tafel .nw-knopf { display: block; width: 100%; box-sizing: border-box; padding: .8rem 1rem; border: 0; border-radius: 8px; background: var(--nw-button); color: #fff; font: 600 1rem 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; }
+.nw-tafel button:hover, .nw-tafel .nw-knopf:hover { background: var(--nw-button-hell); color: #fff; }
+.nw-tafel .nw-neben { display: inline-block; margin-top: 1.1rem; color: var(--nw-glow); font-size: .9rem; }
+.nw-tafel .nw-info { border-radius: 8px; padding: .7rem .9rem; margin: 0 0 1rem; color: #fff; font-size: .92rem; font-weight: 600; background: #1c7a50; } .nw-tafel .nw-info.fehler { background: #a52a41; }
+.nw-tafel .nw-code { font: 700 3.2rem 'Exo', sans-serif; color: var(--nw-glow); margin: 0; line-height: 1.1; }
+
+/* AdminLTE setzt verschachtelte Karten und Balken im Dunkelmodus mit hoeherem Vorrang */
+body.dark-mode .content-wrapper .card .card { background: rgba(16, 48, 74, .32); border-color: var(--nw-rand); }
+body.dark-mode .content-wrapper .card .card .card { background: transparent; }
+body.dark-mode .progress-bar.nw-rot { background-color: #d6455d; } body.dark-mode .progress-bar.nw-orange { background-color: #e08a2c; } body.dark-mode .progress-bar.nw-gruen { background-color: #2fa36b; }
+.main-sidebar .text-muted { color: var(--nw-soft) !important; }
+.main-sidebar .nav-sidebar .nav-link { font-size: .89rem; } .main-sidebar .nav-header { text-transform: uppercase; }
+.content-wrapper > .content { padding-top: .75rem; }
+.info-box .info-box-text { white-space: normal; }
+/* Banklogo hat weisse Schrift */
+body:not(.dark-mode) img[src*="fleeca"], body:not(.dark-mode) img[src*="maze"] { background: var(--nw-panel); border-radius: 8px; padding: .4rem .9rem; }
+
+/* Auto auf der Anmeldeseite: faehrt unten durch, hinter der Tafel */
+.nw-strasse { position: fixed; left: 0; right: 0; bottom: 0; height: 130px; overflow: hidden; pointer-events: none; }
+.nw-strasse::before { content: ''; position: absolute; left: 0; right: 0; bottom: 26px; height: 3px; background: rgba(234, 243, 250, .2); }
+.nw-auto { position: absolute; left: 0; bottom: 28px; width: 130px; animation: nw-fahrt 14s -2s linear infinite; }
+.nw-auto svg { display: block; width: 100%; }
+.nw-auto i { position: absolute; left: 96%; bottom: -8px; width: 270px; height: 46px; background: linear-gradient(90deg, rgba(255, 226, 160, .42), rgba(255, 226, 160, 0)); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 60%); }
+.nw-rad { transform-box: fill-box; transform-origin: center; animation: nw-rad .7s linear infinite; }
+.nw-buehne .nw-tafel { position: relative; }
+@keyframes nw-fahrt { from { transform: translateX(-420px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes nw-rad { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nw-auto { animation: none; left: 8vw; } .nw-rad { animation: none; } }
+
+/* Ausschnitt Kopf und Schultern, gesetzt von js/portrait.js */
+img.profile-user-img.nw-zuschnitt { background-size: auto 222%; background-position: 50% 40%; background-repeat: no-repeat; background-origin: content-box; background-clip: content-box; }
+.users-list .users-list-name { color: var(--nw-schrift) !important; } .users-list .users-list-date { color: var(--nw-leise) !important; }
+.info-box { height: calc(100% - 1rem); } .info-box .info-box-text { font-size: .88rem; line-height: 1.35; }
+
+/* Avatar Generator */
+.nw-avatar { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: center; padding: 1rem 0; }
+.nw-avatar-bild { flex: 0 1 340px; text-align: center; font-size: .85rem; } .nw-avatar-bild canvas { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--nw-rand); }
+.nw-avatar-wahl { flex: 0 1 340px; } .nw-avatar-wahl #avatarinfo:empty { display: none; }
+.btn-outline-primary, body.dark-mode .btn-outline-primary { color: var(--nw-link); border-color: var(--nw-button); background: transparent; }
+.btn-outline-primary:hover, body.dark-mode .btn-outline-primary:hover { background: rgba(42, 147, 234, .15); color: var(--nw-link); border-color: var(--nw-button); }

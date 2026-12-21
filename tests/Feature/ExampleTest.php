@@ -2,20 +2,20 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     *
-     * @return void
-     */
-    public function test_example()
+    public function test_gaeste_landen_beim_login(): void
     {
-        $response = $this->get('/');
+        foreach (['/', '/home', '/selectBank', '/adminDashboard', '/invoices'] as $seite) {
+            $this->get($seite)->assertRedirect('/login');
+        }
+    }
 
-        $response->assertStatus(200);
+    public function test_login_und_passwort_vergessen_werden_angezeigt(): void
+    {
+        $this->get('/login')->assertOk()->assertSee('User Control Panel');
+        $this->get('/passwordForget')->assertOk();
     }
 }

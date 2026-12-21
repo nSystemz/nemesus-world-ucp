@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
-setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
-
 //FactionsController für sämtliche Fraktionsfunktionen
 class FactionController extends Controller
 {

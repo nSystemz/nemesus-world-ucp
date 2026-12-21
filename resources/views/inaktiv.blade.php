@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\HomeController as HomeController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -77,10 +76,10 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                         @foreach($inaktiv as $data )
                                         <div style="display: flex; justify-content: center; align-items: center;">
                                             <h6 class="mt-3">Info: Du bist noch vom <strong
-                                                    style="color:green">{{strftime( '%d %b. %Y',$data->date1)}}</strong>
+                                                    style="color:green">{{datum($data->date1, false)}}</strong>
                                                 bis zum
                                                 <strong
-                                                    style="color:green">{{strftime( '%d %b. %Y',$data->date2)}}</strong>
+                                                    style="color:green">{{datum($data->date2, false)}}</strong>
                                                 als
                                                 inaktiv gemeldet, benutze den Button unten um deine Inaktivitätsmeldung
                                                 aufzuheben!

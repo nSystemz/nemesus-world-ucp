@@ -37,7 +37,7 @@
                                     <div class="form-group mt-3">
                                         <label>Beschreibung</label>
                                         <textarea id="summernote" name="summernote" class="summernote form-control"
-                                            placeholder="Inhalt deines Tickets" value="{!! old('summernote') !!}"
+                                            placeholder="Inhalt deines Tickets" value="{{ old('summernote') }}"
                                             style="width: 100%; height: 200px; max-height: 550px;"
                                             maxlength="1300"></textarea>
                                     </div>

@@ -11,8 +11,6 @@ use Illuminate\Support\Facades\Validator;
 use League\HTMLToMarkdown\HtmlConverter;
 use App\Http\Controllers\LoginController as LoginController;
 
-setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
-
 //AdminController für alle Adminfunktionen
 class AdminController extends Controller
 {
@@ -517,7 +515,7 @@ class AdminController extends Controller
                         if($payday)
                         {
                             $paydaylist = json_decode($payday->text);
-                            return view('layouts.admin.showPaydays', ['payday' => $payday,'paydaylist' => $paydaylist]);
+                            return view('layouts.admin.showpaydays', ['payday' => $payday,'paydaylist' => $paydaylist]);
                         }
                         else
                         {
@@ -539,7 +537,7 @@ class AdminController extends Controller
             if (!empty($request->log) && strlen($request->log) > 3 && strlen($request->log) <= 35) {
                 return redirect()->route('getAdminLogs', ['log' => $request->log]);
             }
-            return Redirect::to('/adminlogs')->with('error', 'Ungültiger Log!');
+            return Redirect::to('/adminLogs')->with('error', 'Ungültiger Log!');
         }
     }
 
@@ -675,7 +673,8 @@ class AdminController extends Controller
                     $punishments = DB::table('adminsettings')->where('id', 1)->value('punishments');
                     $admins = DB::table('users')->where('adminlevel', ">", 0)->orderBy('adminlevel', 'desc')->get();
                     $admincount = DB::table('users')->where('adminlevel', ">", 0)->count();
-                    return view('layouts.admin.admindashboard', ['users' => $users, 'characters' => $characters, 'cars' => $cars, 'ticket1' => $ticket1, 'ticket2' => $ticket2, 'admins' => $admins, 'admincount' => $admincount, 'server_created' => $server_created, 'bans' => $bans, 'punishments' => $punishments, 'logs' => $logs]);
+                    $bilder = DB::table('characters')->whereIn('id', $admins->pluck('selectedcharacterintern'))->pluck('screen', 'id');
+                    return view('layouts.admin.admindashboard', ['bilder' => $bilder, 'users' => $users, 'characters' => $characters, 'cars' => $cars, 'ticket1' => $ticket1, 'ticket2' => $ticket2, 'admins' => $admins, 'admincount' => $admincount, 'server_created' => $server_created, 'bans' => $bans, 'punishments' => $punishments, 'logs' => $logs]);
                 }
             } else {
                 return redirect::to('/adminLogin')->with('error', 'Keine aktive Session gefunden!');
@@ -767,17 +766,18 @@ class AdminController extends Controller
             $adminSettings = DB::table('adminsettings')->select('changelogcd')->where('id', 1)->first();
             if (Auth::check()) {
                 $datum = date("d.m.Y", time());
-                $client = new \GuzzleHttp\Client();
                 $textforum = $request->input('summernote');
                 $textforum2 = '<center><img src="https://nemesus-world.de/logo.png" style="width:25%"></center><h1 style="color: rgb(49, 143, 211)">Changelog vom '.$datum.'</h1><div class="legendbox" style="outline-style: inset;outline-color: rgb(49, 143, 211);background-color: rgb(51, 54, 58); padding-left: 0.5vw; padding-top: 0.5vw; padding-bottom: 0.5vw">' . $textforum . '</div><br/><p>Das Update wird mit dem nächsten automatischen Restart um 05:30 Uhr auf den Server gespielt!</p>';
-                //ToDo: Forum Changelog System einbinden
-                $response = $client->get('HIER' . 'Changelog vom '.$datum . '&nachricht=' . $textforum2);
+                //ToDo: Forum Changelog System einbinden ($textforum2 ist der fertige Beitrag)
 
                 $discordtext = $request->input('summernote');
                 $discordtext = str_replace("<u>", "__", $discordtext);
                 $discordtext = str_replace("</u>", "__", $discordtext);
                 $converter = new HtmlConverter();
-                $markdown = $converter->convert(FunctionsController::replaceUmlaute($discordtext));
+                $markdown = $converter->convert(sauber($discordtext));
+                if (config('services.discord.changelog_webhook')) {
+                    rescue(fn () => \Illuminate\Support\Facades\Http::timeout(5)->post(config('services.discord.changelog_webhook'), ['username' => 'Changelog', 'content' => mb_substr('**Changelog vom ' . $datum . "**\n" . $markdown, 0, 2000), 'allowed_mentions' => ['parse' => []]]));
+                }
 
                 DB::table('adminsettings')->where('id', 1)->update(['changelogcd' => time()+(60*5)]);
 
@@ -855,10 +855,9 @@ class AdminController extends Controller
                         DB::table('adminlogs')->insert(array('loglabel' => "ucplog", 'text' => $logtext, 'timestamp' => time(), 'ip' => $_SERVER["REMOTE_ADDR"]));
                         DB::table('userlog')->insert(array('userid' => $user->id, 'action' => 'Forenaccount Verifizierung administrativ aufgehoben!', 'timestamp' => time()));
                         DB::table('users')->where('id', $user->id)->update(['forumaccount' =>  -1, 'forumcode' =>  0, 'forumupdate' =>  time()]);
-                        $client = new \GuzzleHttp\Client();
+                        $client = new \App\Support\Forum();
                         $groupsremove = FunctionsController::GetAllWBBGroups();
-                        //ToDo: Forumconnect System einbinden
-                        $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=removefromgroups&userid=' . $user->forumaccount . '&groupids=' . $groupsremove);
+                        $client->get('status=removefromgroups&userid=' . $user->forumaccount . '&groupids=' . $groupsremove);
                         return Redirect::back()->with('success', 'Du hast die Foren Verifizierung erfolgreich aufgehoben!');
                     } else {
                         return Redirect::back()->with('error', 'Keine Berechtigung!');
@@ -954,9 +953,8 @@ class AdminController extends Controller
                                     if ($request->input('zeit') > -1) {
                                         $forumban = (60 * $request->input('zeit'));
                                     }
-                                    $client = new \GuzzleHttp\Client();
-                                    //ToDo: Forumconnect System einbinden
-                                    $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=ban&userid=' . $user->forumaccount . '&grund=' . $request->input('grund') . '&zeit=' . $forumban);
+                                    $client = new \App\Support\Forum();
+                                    $client->get('status=ban&userid=' . $user->forumaccount . '&grund=' . $request->input('grund') . '&zeit=' . $forumban);
                                 }
                                 if($time == -1)
                                 {
@@ -993,15 +991,14 @@ class AdminController extends Controller
                         if ($user->online == 1) return Redirect::back()->with('error', 'Der Spieler ist nicht offline!');
                         if ($user->dsgvo_closed > 0) return Redirect::back()->with('error', 'Der Spieler hat schon eine Sperre nach DSGVO!');
                         if ($user->forumaccount > -1) {
-                            $client = new \GuzzleHttp\Client();
+                            $client = new \App\Support\Forum();
                             $groupsremove = FunctionsController::GetAllWBBGroups();
-                            //ToDo: Forumconnect System einbinden
-                            $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=removefromgroups&userid=' . $user->forumaccount . '&groupids=' . $groupsremove);
-                            $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=ban&userid=' . $user->forumaccount . '&grund=Sperre nach DSGVO&zeit=0');
+                            $client->get('status=removefromgroups&userid=' . $user->forumaccount . '&groupids=' . $groupsremove);
+                            $client->get('status=ban&userid=' . $user->forumaccount . '&grund=Sperre nach DSGVO&zeit=0');
                         }
                         $logtext = Auth::user()->name . " hat " . FunctionsController::getUserName($user->id) . " nach der DSGVO gesperrt und alle personenbezogene Daten gelöscht!";
                         DB::table('adminlogs')->insert(array('loglabel' => "ucplog", 'text' => $logtext, 'timestamp' => time(), 'ip' => $_SERVER["REMOTE_ADDR"]));
-                        DB::table('users')->where('id', $user->id)->update(['dsgvo_closed' => 1, 'remember_token' => null, 'last_ip' => 'n/A', 'identifier' => 'n/A', 'forumupdate' => time()]);
+                        DB::table('users')->where('id', $user->id)->update(['dsgvo_closed' => 1, 'remember_token' => null, 'last_ip' => 'n/A', 'identifier' => 0, 'forumupdate' => time()]);
                         return Redirect::back()->with('success', 'Der Spieler wurde nach DSGVO gesperrt und alle personenbezogenen Daten wurden gelöscht!');
                     } else {
                         return Redirect::back()->with('error', 'Keine Berechtigung!');
@@ -1028,9 +1025,8 @@ class AdminController extends Controller
                         $logtext = Auth::user()->name . " hat die DSGVO Sperre von " . FunctionsController::getUserName($user->id) . " aufgehoben!";
                         DB::table('adminlogs')->insert(array('loglabel' => "ucplog", 'text' => $logtext, 'timestamp' => time(), 'ip' => $_SERVER["REMOTE_ADDR"]));
                         if ($user->forumaccount > -1) {
-                            $client = new \GuzzleHttp\Client();
-                            //ToDo: Forumconnect System einbinden
-                            $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=unban&userid=' . $user->forumaccount);
+                            $client = new \App\Support\Forum();
+                            $client->get('status=unban&userid=' . $user->forumaccount);
                         }
                         DB::table('users')->where('id', $user->id)->update(['dsgvo_closed' => 0]);
                         return Redirect::back()->with('success', 'Die DSGVO Sperre wurde aufgehoben!');
@@ -1152,9 +1148,8 @@ class AdminController extends Controller
                             DB::table('inactiv')->where('userid', '=', $user->id)->delete();
                             DB::table('userfile')->insert(array('userid' => $user->id, 'admin' => FunctionsController::getUserName($user->id), 'text' => $request->input('grund'), 'penalty' => 'Entbannt', 'timestamp' => time()));
                             if ($user->forumaccount > -1) {
-                                $client = new \GuzzleHttp\Client();
-                                //ToDo: Forumconnect System einbinden
-                                $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=unban&userid=' . $user->forumaccount);
+                                $client = new \App\Support\Forum();
+                                $client->get('status=unban&userid=' . $user->forumaccount);
                             }
                             DB::table('users')->where('id', $user->id)->update(['ban' => 0, 'bantext' => 'n/A']);
                             return Redirect::back()->with('success', 'Der Spieler wurde erfolgreich entbannt!');
@@ -1258,7 +1253,7 @@ class AdminController extends Controller
                                 $warns[1] = 'n/A';
                             } else {
                                 $warnset = $warns[0];
-                                $warns[0] == 'n/A';
+                                $warns[0] = 'n/A';
                             }
 
                             $warntext =  $warns[0] . "|" .  $warns[1] . "|" .  $warns[2] . "|" .  $warns[3] . "|" .  $warns[4];
@@ -1322,14 +1317,13 @@ class AdminController extends Controller
                             if (Auth::user()->adminlevel < $user->adminlevel) return Redirect::back()->with('error', 'Keine Berechtigung!');
                             if ($user->online == 1) return Redirect::back()->with('error', 'Der Spieler ist nicht offline!');
                             if ($user->name == $request->input('name')) return Redirect::back()->with('error', 'Ungültiger Accountname!');
-                            preg_match('^[A-Z][a-zA-Z]{2,35}^', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
+                            preg_match('/^[A-Z][a-zA-Z]{2,34}$/', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
                             if (!$matches) return Redirect::back()->with('error', 'Für den Accountnamen dürfen nur Buchstaben benutzt werden und der erste Buchstabe muss groß geschrieben werden!');
                             $checkname = DB::table('users')->where('name', $request->input('name'))->first();
                             if ($checkname) return Redirect::back()->with('error', 'Dieser Accountname ist bereits vergeben!');
                             if ($user->forumaccount > -1) {
-                                $client = new \GuzzleHttp\Client();
-                                //ToDo: Forumconnect System einbinden
-                                $response = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=updatename&userid=' . $user->forumaccount . '&name=' . $request->input('name'));
+                                $client = new \App\Support\Forum();
+                                $response = $client->get('status=updatename&userid=' . $user->forumaccount . '&name=' . $request->input('name'));
                                 if ((int)$response->getBody()->getContents() != 1) return redirect::to('/home')->with('error', 'Ungültiger Name!');
                             }
                             $newname = $request->input('name');
@@ -1366,7 +1360,7 @@ class AdminController extends Controller
                                 if (Auth::user()->adminlevel < $user->adminlevel) return Redirect::back()->with('error', 'Keine Berechtigung!');
                                 if ($user->online == 1) return Redirect::back()->with('error', 'Der Spieler ist nicht offline!');
                                 if ($charakter->name == $request->input('name')) return Redirect::back()->with('error', 'Ungültiger Charaktername!');
-                                preg_match('^([A-Z][a-z]+[ ][A-Z][a-z]+)$^', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
+                                preg_match('/^[A-Z][a-z]+ [A-Z][a-z]+$/', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
                                 if (!$matches) return Redirect::back()->with('error', 'Der Charaktername befindet sich nicht im folgenden Format: Vorname Nachname und die jeweils ersten Buchstaben müssen groß sein!');
                                 $checkname = DB::table('characters')->where('name', $request->input('name'))->first();
                                 if ($checkname) return Redirect::back()->with('error', 'Dieser Charaktername ist bereits vergeben!');

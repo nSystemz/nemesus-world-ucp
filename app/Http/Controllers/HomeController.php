@@ -10,9 +10,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\FunctionsController as FunctionsController;
 use App\Http\Controllers\LoginController as LoginController;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
-
-setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
 
 //HomeController für alle Allgemeinen Sachen z.B Charakter und Accountinhalte
 class HomeController extends Controller
@@ -99,9 +98,8 @@ class HomeController extends Controller
         if (Auth::check()) {
             $forumcheck = -1;
             if (Auth::user()->forumaccount == -1) {
-                $client = new \GuzzleHttp\Client();
-                //ToDo: Forumconnect System einbinden
-                $response = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=getid&name=' . Auth::user()->name);
+                $client = new \App\Support\Forum();
+                $response = $client->get('status=getid&name=' . Auth::user()->name);
                 $forumcheck = (int)$response->getBody()->getContents();
             }
             return view('layouts.auth.forum', ['forumcheck' => $forumcheck]);
@@ -111,19 +109,16 @@ class HomeController extends Controller
     public function postForum(Request $request)
     {
         if (Auth::check()) {
-            $client = new \GuzzleHttp\Client();
-            //ToDo: Forumconnect System einbinden
-            $response = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=getid&name=' . Auth::user()->name);
+            $client = new \App\Support\Forum();
+            $response = $client->get('status=getid&name=' . Auth::user()->name);
             $forumcheck = (int)$response->getBody()->getContents();
             if (Auth::user()->forumaccount == -1) {
-                if ((int)$response->getBody()->getContents() > 0) {
-                    $user = DB::table('users')->where('forumaccount', (int)$response->getBody()->getContents())->get();
-                    if ($user) return redirect::to('/forum')->with('success', 'Dieser Forumaccount ist bereits mit einem anderen Account verifiziert!');
+                if ($forumcheck > 0) {
+                    if (DB::table('users')->where('forumaccount', $forumcheck)->exists()) return redirect::to('/forum')->with('success', 'Dieser Forumaccount ist bereits mit einem anderen Account verifiziert!');
                 }
                 $code = FunctionsController::generateCode();
                 $nachricht = "Bitte bestätige deine Identität mit folgendem Code: " . $code;
-                //ToDo: Forumconnect System einbinden
-                $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=conversation&betreff=Forenaccount-Verifizierung&nachricht=' . $nachricht . '&userid=' . $forumcheck);
+                $client->get('status=conversation&betreff=Forenaccount-Verifizierung&nachricht=' . $nachricht . '&userid=' . $forumcheck);
                 DB::table('users')->where('id', Auth::user()->id)->update(['forumaccount' => -2, 'forumcode' => $code]);
                 return redirect::to('/forum');
             } else if (Auth::user()->forumaccount == -2) {
@@ -131,8 +126,7 @@ class HomeController extends Controller
                     $authcode = DB::table('users')->where('id', Auth::user()->id)->value('forumcode');
                     if ($authcode == $request->code) {
                         DB::table('users')->where('id', Auth::user()->id)->update(['forumaccount' => $forumcheck, 'forumcode' => 0]);
-                        //ToDo: Forumconnect System einbinden
-                        $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=settogroups&userid=' . $forumcheck . '&groupids=6');
+                        $client->get('status=settogroups&userid=' . $forumcheck . '&groupids=6');
                         DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Forenaccount synchronisiert!', 'timestamp' => time()));
                         return redirect::to('/forum')->with('success', 'Die Forenverifizierung war erfolgreich!');
                     } else {
@@ -216,7 +210,8 @@ class HomeController extends Controller
     public function avatar()
     {
         if (Auth::check()) {
-            return view('avatar');
+            $character = DB::table('characters')->select('name', 'screen')->where('id', Auth::user()->selectedcharacterintern)->first();
+            return view('avatar', ['character' => $character]);
         }
     }
 
@@ -352,18 +347,10 @@ class HomeController extends Controller
                 if ($count >= 3)  return Redirect::back()->withInput($request->all())->with('error', 'Du kannst nur max. 3 Tickets gleichzeitig erstellen!');
                 $ticketid = DB::table('tickets')->insertGetId(array('userid' => Auth::user()->id, 'title' => $request->input('title'), 'prio' => $request->input('prio'), 'text' => $request->input('summernote'), 'timestamp' => time(), 'status' => 0, 'admin' => -1));
                 DB::table('ticket_user')->insert(array('ticketid' => $ticketid, 'userid' => Auth::user()->id, 'timestamp' => time()));
-                $webhooktext = Auth::user()->name. " hat ein neues Ticket[".$ticketid."] im UCP erstellt - ".$request->input('title')." | https://ucp.nemesus-world.de/showTicket/".$ticketid;
-                $url = "https://discord.com/api/webhooks/990210041418252338/LXEvXHfrFh3N4y22zQIEvyGTJlCGE1sKp5ww9WNyEncs18dn6ZKm1BgQt3NngbUSpHdC";
-                $headers = [ 'Content-Type: application/json; charset=utf-8' ];
-                $POST = [ 'username' => 'Gameserver', 'content' => $webhooktext ];
-                $ch = curl_init();
-                curl_setopt($ch, CURLOPT_URL, $url);
-                curl_setopt($ch, CURLOPT_POST, true);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-                curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($POST));
-                $response   = curl_exec($ch);
+                if (config('services.discord.ticket_webhook')) {
+                    $webhooktext = Auth::user()->name . " hat ein neues Ticket[" . $ticketid . "] im UCP erstellt - " . $request->input('title') . " | " . route('showTicket', ['id' => $ticketid]);
+                    rescue(fn () => Http::timeout(5)->post(config('services.discord.ticket_webhook'), ['username' => 'Gameserver', 'content' => $webhooktext, 'allowed_mentions' => ['parse' => []]]));
+                }
                 return redirect::to('/myTickets')->with('success', 'Das Ticket wurde erfolgreich angelegt, in kürze wird sich ein Teammitglied bei dir melden!');
             }
         }
@@ -398,7 +385,7 @@ class HomeController extends Controller
 
             $count = DB::table('characters')->where('userid', Auth::user()->id)->count();
 
-            if ($charid < 0 || $charid > $count) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+            if ($charid < 0 || $charid >= $count) return Redirect::back()->with('error', 'Ungültige Interaktion!');
 
             $realcharid = DB::table('characters')->where('userid', Auth::user()
             ->id)->skip($charid)->first()->id;
@@ -419,9 +406,7 @@ class HomeController extends Controller
     public function getCars()
     {
         if (Auth::check()) {
-            $id = DB::table('characters')->where('userid', Auth::user()
-                ->id)
-                ->value('id');
+            $id = Auth::user()->selectedcharacterintern;
             $count = DB::table('vehicles')->where('owner', 'character-' . $id)
                 ->count();
             if (!$count || $count <= 0) return redirect::to('/home')->with('error', 'Keine Fahrzeuge vorhanden!');
@@ -496,6 +481,37 @@ class HomeController extends Controller
         }
     }
 
+    //Offene Rechnungen an den Charakter und an Gruppierungen, die er leitet
+    public function getInvoices()
+    {
+        $id = Auth::user()->selectedcharacterintern;
+        $name = DB::table('characters')->where('id', $id)->value('name');
+        $groups = DB::table('groups')->where('leader', $id)->pluck('name');
+        $invoices = DB::table('invoices')->whereIn('empfänger', $groups->push($name)->filter()->all())->orderBy('timestamp', 'desc')->limit(100)->get();
+        return view('invoices', ['invoices' => $invoices]);
+    }
+
+    //Gehaltsabrechnungen des gewaehlten Charakters
+    public function getPaydays()
+    {
+        $paydays = DB::table('paydays')->where('characterid', Auth::user()->selectedcharacterintern)->orderBy('timestamp', 'desc')->limit(50)->get();
+        return view('paydays', ['paydays' => $paydays]);
+    }
+
+    public function showPayday($id)
+    {
+        $payday = DB::table('paydays')->where('id', (int)$id)->where('characterid', Auth::user()->selectedcharacterintern)->first();
+        if (!$payday) return redirect::to('/paydays')->with('error', 'Ungültige Gehaltsabrechnung!');
+        return view('layouts.admin.showpaydays', ['payday' => $payday, 'paydaylist' => json_decode($payday->text) ?: []]);
+    }
+
+    //Im Spiel aufgenommene Bilder des Accounts
+    public function getPictures()
+    {
+        $pictures = DB::table('screenshots')->where('userid', Auth::user()->id)->orderBy('timestamp', 'desc')->limit(60)->get();
+        return view('pictures', ['pictures' => $pictures]);
+    }
+
     //advertised
     public function getAdvertised()
     {
@@ -550,12 +566,11 @@ class HomeController extends Controller
                 $checkname = DB::table('users')->where('name', $request->input('name'))->first();
                 if (Auth::user()->online == 1) return redirect::to('/home')->with('error', 'Du bist nicht offline!');
                 if ($checkname) return redirect::to('/home')->with('error', 'Dieser Name ist bereits vergeben!');
-                preg_match('^[A-Z][a-zA-Z]{2,35}^', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
+                preg_match('/^[A-Z][a-zA-Z]{2,34}$/', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
                 if (!$matches) return Redirect::back()->with('error', 'Für den Accountnamen dürfen nur Buchstaben benutzt werden und der erste Buchstabe muss groß geschrieben werden!');
                 if (Auth::user()->forumaccount > -1) {
-                    $client = new \GuzzleHttp\Client();
-                    //ToDo: Forumconnect System einbinden
-                    $response = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=updatename&userid=' . Auth::user()->forumaccount . '&name=' . $request->input('name'));
+                    $client = new \App\Support\Forum();
+                    $response = $client->get('status=updatename&userid=' . Auth::user()->forumaccount . '&name=' . $request->input('name'));
                     if ((int)$response->getBody()->getContents() != 1) return redirect::to('/home')->with('error', 'Ungültiger Name!');
                 }
                 DB::table('users')->where('id', Auth::user()->id)->update(['name' => $request->input('name')]);
@@ -609,11 +624,19 @@ class HomeController extends Controller
         }
     }
 
+    /** Kontonummern, fuer die der gewaehlte Charakter eine EC-Karte besitzt. */
+    private function bankkarten()
+    {
+        $items = json_decode((string) DB::table('characters')->where('id', Auth::user()->selectedcharacterintern)->value('items')) ?: [];
+        return collect($items)->filter(fn ($i) => ($i->description ?? '') == 'EC-Karte' && strlen($i->props ?? '') > 5)->pluck('props')->unique()->values()->all();
+    }
+
     public function getBank(Request $request)
     {
         if (Auth::check()) {
             $banknumber = $request->input('banknumber');
             if(!$banknumber || strlen($banknumber) != 13) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
+            if(!in_array($banknumber, $this->bankkarten())) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
             $bank = DB::table('bank')->where('banknumber', $banknumber)->first();
             if(!$bank) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
             $standingorder = DB::table('standingorder')->where('bankfrom', $banknumber)->orderBy('id', 'desc')->get();
@@ -665,7 +688,7 @@ class HomeController extends Controller
 
             );
             if (!empty($inputs['von']) && !empty($inputs['empfänger']) && !empty($inputs['betrag']) && !empty($inputs['verwendungszweck']) && !empty($inputs['bankpin'])) {
-                if (!is_numeric($inputs['betrag'])) {
+                if (!ctype_digit((string)$inputs['betrag']) || intval($inputs['betrag']) < 1) {
                     return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültige Betrag Eingabe!');
                 }
                 if (!is_numeric($inputs['bankpin'])) {
@@ -719,13 +742,11 @@ class HomeController extends Controller
                 $newtheme = $request->input('newtheme');
                 DB::table('users')->where('id', Auth::user()->id)->update(['theme' => $newtheme]);
                 if (Auth::user()->forumaccount > -1) {
-                    $client = new \GuzzleHttp\Client();
+                    $client = new \App\Support\Forum();
                     if ($newtheme == 'dark') {
-                        //ToDo: Forumconnect System einbinden
-                        $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=updatetheme&userid=' . Auth::user()->forumaccount . '&theme=2');
+                        $client->get('status=updatetheme&userid=' . Auth::user()->forumaccount . '&theme=2');
                     } else {
-                        //ToDo: Forumconnect System einbinden
-                        $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=updatetheme&userid=' . Auth::user()->forumaccount . '&theme=3');
+                        $client->get('status=updatetheme&userid=' . Auth::user()->forumaccount . '&theme=3');
                     }
                 }
                 return redirect::to('/')->with('success', 'Theme erfolgreich geändert, wenn sich der Style im Forum nicht ändert, einfach einmal aus/einloggen im Forum!');

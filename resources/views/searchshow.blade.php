@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 
 @extends('layouts.master')
@@ -24,7 +23,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 <div class="card-body box-profile">
                                     @if(!empty($characters->screen))
                                     <div class="text-center">
-                                        <img class="profile-user-img img-fluid img-circle" style="height: 60%"
+                                        <img class="profile-user-img img-fluid img-circle" alt="" onerror="this.onerror=null;this.src='/images/portrait.svg'"
                                             src="{{$characters->screen}}">
                                     </div>
                                     @endif
@@ -72,9 +71,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Führerschein"></i>
                                                 </strong>
                                                 @elseif($licenses[0] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 16px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Führerschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[0])}})"></i>
+                                                    title="Führerschein (Sperre bis: {{datum($licenses[0])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-car" style="color:red;font-size: 16px"
@@ -88,9 +87,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Motorradschein"></i>
                                                 </strong>
                                                 @elseif($licenses[1] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 16px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Mottoradschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[1])}})"></i>
+                                                    title="Mottoradschein (Sperre bis: {{datum($licenses[1])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-motorcycle" style="color:red;font-size: 16px"
@@ -107,7 +106,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @elseif($licenses[2] > 3)
                                                 <i class="fas fa-truck" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Truckerschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[2])}})"></i>
+                                                    title="Truckerschein (Sperre bis: {{datum($licenses[2])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-truck" style="color:red;font-size: 15px"
@@ -122,9 +121,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Bootsschein"></i>
                                                 </strong>
                                                 @elseif($licenses[3] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 15px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Bootsschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[3])}})"></i>
+                                                    title="Bootsschein (Sperre bis: {{datum($licenses[3])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-ship" style="color:red;font-size: 15px"
@@ -138,9 +137,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Flugschein"></i>
                                                 </strong>
                                                 @elseif($licenses[4] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 15px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Flugschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[4])}})"></i>
+                                                    title="Flugschein (Sperre bis: {{datum($licenses[4])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-plane" style="color:red;font-size: 15px"
@@ -156,7 +155,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @elseif($licenses[5] > 3)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Waffenschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[5])}})"></i>
+                                                    title="Waffenschein (Sperre bis: {{datum($licenses[5])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-credit-card" style="color:red;font-size: 15px"
@@ -216,8 +215,8 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 @if($inaktiv)
                                                 <span class="alert-warning mb-2 text-center">Dieser Spieler ist noch vom
-                                                    <strong>{{strftime( '%d %b. %Y',$inaktiv->date1)}}</strong> bis zum
-                                                    <strong>{{strftime( '%d %b. %Y',$inaktiv->date2)}}</strong> als
+                                                    <strong>{{datum($inaktiv->date1, false)}}</strong> bis zum
+                                                    <strong>{{datum($inaktiv->date2, false)}}</strong> als
                                                     inaktiv gemeldet!</span>
                                                 @endif
                                             </div>
@@ -273,26 +272,26 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 <li class="list-group-item">
                                                     @if($user->premium == 1 && $user->premium_time > time())
                                                     <b><span style="color:#bf8970">Premium</span></b>
-                                                    <a class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->premium_time)}}
+                                                    <a class="float-right">{{datum($user->premium_time)}}
                                                     </a>
                                                     @elseif($user->premium == 2 && $user->premium_time > time())
                                                     <b><span style="color:#c0c0c0">Premium</span></b>
                                                     <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->premium_time)}}</a>
+                                                        class="float-right">{{datum($user->premium_time)}}</a>
                                                     @elseif($user->premium == 3 && $user->premium_time > time())
                                                     <b><span style="color:#ffd700">Premium</span></b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->premium_time)}}</a>
+                                                        class="float-right">{{datum($user->premium_time)}}</a>
                                                     @else
                                                     <b>Premium</b> <a class="float-right">Nein</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Letzter Login</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->last_login)}}</a>
+                                                        class="float-right">{{datum($user->last_login)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Registriert seit</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->last_login)}}</a>
+                                                        class="float-right">{{datum($user->last_login)}}</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -302,7 +301,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @foreach($timeline as $data )
                                                 <div class="time-label">
                                                     <span class="bg-primary">
-                                                        {{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}
+                                                        {{datum($data->timestamp)}}
                                                     </span>
                                                 </div>
                                                 <div>
@@ -321,7 +320,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     @endif
                                                     <div class="timeline-item">
                                                         <span class="time"><i class="far fa-clock"></i>
-                                                            {{strftime( '%H:%M:%S',$data->timestamp)}}</span>
+                                                            {{uhrzeit($data->timestamp)}}</span>
                                                         <h3 class="timeline-header">{{$data->text}}</h3>
                                                     </div>
                                                 </div>

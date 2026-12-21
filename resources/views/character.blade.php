@@ -22,7 +22,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 class="card card-primary card-outline mr-3 ml-2" style="display:none">@endif
                                 <div class="card-body box-profile">
                                     <div class="text-center">
-                                        <img class="profile-user-img img-fluid img-circle" src="{{$data->screen}}">
+                                        <img class="profile-user-img img-fluid img-circle" src="{{ $data->screen ?: '/images/portrait.svg' }}" alt="" onerror="this.onerror=null;this.src='/images/portrait.svg'">
                                     </div>
                                     <h3 class="profile-username text-center">
                                         {{$data->name}}</h3>

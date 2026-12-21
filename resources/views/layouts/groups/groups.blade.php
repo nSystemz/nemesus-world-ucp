@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -23,7 +22,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                     <h3 class="profile-username text-center">
                                         {{$group->name}}</h3>
                                     <p class="text-muted text-center">
-                                        Gegründet am: {{strftime( '%d %b. %Y - %H:%M:%S',$group->created)}}</p>
+                                        Gegründet am: {{datum($group->created)}}</p>
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item ">
                                             <b>Leitung</b> <a
@@ -116,7 +115,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             @else
                                             <span class="badge badge-danger">Offline</span></td>
                                             @endif
-                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data->since)}}</td>
+                                            <td>{{datum($data->since)}}</td>
                                             <td><span class="badge badge-info">{{$data->duty_time}}h</span></td>
                                             <td><span
                                                     class="badge badge-primary">{{ FunctionsController::getRangNameGroup($data->rang,$data->groupsid) }}

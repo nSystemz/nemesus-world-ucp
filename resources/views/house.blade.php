@@ -47,6 +47,9 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <b>Hausnummer</b> <a class="float-right"> {{$data->id}}</a>
                                         </li>
                                         <li class="list-group-item">
+                                            <b>Energielieferant</b> <a class="float-right"> {{ FunctionsController::getElecName($data->elec) }}</a>
+                                        </li>
+                                        <li class="list-group-item">
                                             <b>Mieter</b> <a class="float-right"> {{$data->tenants}}</a>
                                         </li>
                                         <li class="list-group-item">

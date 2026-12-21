@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -44,7 +43,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     <td><a style="color:rgba(255, 255, 255, 0.685)" href="/adminFactions/{{$data->id}}">{{$data->name}}</a></td>
                                                     <td>{{$data->tag}}</td>
                                                     <td>{{FunctionsController::getFactionMembers($data->id)}}</td>
-                                                    <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data->created)}}</td>
+                                                    <td>{{datum($data->created)}}</td>
                                                     <td>
                                                         <a data-toggle="modal" data-book-id="{{$data->id}}"
                                                             data-target=".name-modal-lg" style="cursor:pointer">Fraktionsname anpassen</a>

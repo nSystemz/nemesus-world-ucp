@@ -1,7 +1,6 @@
 @php
 use App\Http\Controllers\HomeController as HomeController;
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -108,7 +107,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                                 <td><span
                                                                     class="badge badge-success right">{{$dataso->bankvalue}}$</span></td>
                                                                 <td>{{$dataso->days}} Tage/e</td>
-                                                                <td>{{strftime( '%d %b. %Y - %H:%M:%S',$dataso->timestamp)}}
+                                                                <td>{{datum($dataso->timestamp)}}
                                                                 </td>
                                                                 @endforeach
                                                             </tr>
@@ -151,7 +150,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                                             <td><span
                                                                                     class="badge badge-success right">{{$data2->bankvalue}}$</span>
                                                                             </td>
-                                                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data2->banktime)}}
+                                                                            <td>{{datum($data2->banktime)}}
                                                                             </td>
                                                                             @if($data2->bankto != $bank->banknumber)
                                                                             <td><span
@@ -188,7 +187,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                                                     class="badge badge-success right">{{$data3->value}}$</span>
                                                                             </td>
                                                                             <td>{{$data3->name}}</td>
-                                                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data3->timestamp)}}
+                                                                            <td>{{datum($data3->timestamp)}}
                                                                             </td>
                                                                         </tr>
                                                                         @endforeach

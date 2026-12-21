@@ -25,7 +25,7 @@
                                         <label>Inhalt vom Changelog</label>
                                         <textarea id="summernote" name="summernote" class="summernote form-control"
                                             placeholder="<b>[MAPS]</b><br>- Map1<br>- Map2<br><br><br><b>[NEU]</b><br>- Neu1<br>- Neu2<br><br><br><b>[EDITIERT/ANGEPASST/OPTIMIERT]</b><br>- Optimierung 1<br>- Optimierung 2<br><br><br><b>[FEHLER BEHOBEN]</b><br>- Fehler 1<br>- Fehler 2"
-                                            value="{!! old('summernote') !!}"
+                                            value="{{ old('summernote') }}"
                                             style="width: 100%; height: 200px; max-height: 550px;"
                                             maxlength="1300"></textarea>
                                     </div>

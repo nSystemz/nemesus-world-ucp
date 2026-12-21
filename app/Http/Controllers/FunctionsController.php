@@ -4,10 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Exception;
 use Illuminate\Support\Facades\Redirect;
-
-setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
 
 //Allgemeine Funktionen wie z.B getJobName etc
 class FunctionsController extends Controller
@@ -70,8 +67,8 @@ class FunctionsController extends Controller
     }
 
     public static function generateCode()
-    {;
-        return mt_rand(1000, 9999);
+    {
+        return random_int(1000, 9999);
     }
 
     public static function getJobName($job)
@@ -100,6 +97,12 @@ class FunctionsController extends Controller
         }
     }
 
+    /** Name des Stromanbieters - Haeuser und Businesse speichern nur dessen Business-ID. */
+    public static function getElecName($id)
+    {
+        return DB::table('business')->where('id', $id)->value('name') ?? 'Kein Stromanbieter';
+    }
+
     public static function getAllWBBGroups($user = null)
     {
         //6: Verifiziert
@@ -118,10 +121,10 @@ class FunctionsController extends Controller
             if ($user->premium == 1) {
                 $groups = $groups . ",16";
                 $removegroups = $removegroups . ",14,15";
-            } else if ($user->premium == 1) {
+            } else if ($user->premium == 2) {
                 $groups = $groups . ",15";
                 $removegroups = $removegroups . ",14,16";
-            } else if ($user->premium == 1) {
+            } else if ($user->premium == 3) {
                 $groups = $groups . ",14";
                 $removegroups = $removegroups . ",15,16";
             }
@@ -159,10 +162,9 @@ class FunctionsController extends Controller
             $removegroups = $removegroups . ",20,21";
         }
         //Fraktionen entfernen
-        $client = new \GuzzleHttp\Client();
-        //ToDo: Forumconnect System einbinden
-        $response1 = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=removefromgroups&userid=' . $user->forumaccount . '&groupids=' . $removegroups);
-        $response2 = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=settogroups&userid=' . $user->forumaccount . '&groupids=' . $groups);
+        $client = new \App\Support\Forum();
+        $response1 = $client->get('status=removefromgroups&userid=' . $user->forumaccount . '&groupids=' . $removegroups);
+        $response2 = $client->get('status=settogroups&userid=' . $user->forumaccount . '&groupids=' . $groups);
         DB::table('users')->where('id', $user->id)->update(['forumupdate' => time() + (60 * 25)]);
         return true;
     }

@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -22,7 +21,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 <div class="card-body box-profile">
                                     @if(!empty($characters[Auth::user()->selectedcharacter]->screen))
                                     <div class="text-center">
-                                        <img class="profile-user-img img-fluid img-circle" style="height: 60%"
+                                        <img class="profile-user-img img-fluid img-circle" alt="" onerror="this.onerror=null;this.src='/images/portrait.svg'"
                                             src="{{$characters[Auth::user()->selectedcharacter]->screen}}">
                                     </div>
                                     @endif
@@ -40,7 +39,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                     $characters[Auth::user()->selectedcharacter]->ck > time())
                                     <p class="text-muted text-center">
                                         <b style="color:green">Aktive CK-Erlaubnis bis:
-                                            {{strftime( '%d %b. %Y - %H:%M:%S',$characters[Auth::user()->selectedcharacter]->ck)}}</b>
+                                            {{datum($characters[Auth::user()->selectedcharacter]->ck)}}</b>
                                     </p>
                                     @endif
                                     <ul class="list-group list-group-bordered">
@@ -68,6 +67,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             <b>Job</b> <a
                                                 class="float-right">{{ FunctionsController::getJobName($characters[Auth::user()->selectedcharacter]->job) }}</a>
                                         </li>
+                                        @include('layouts.template-parts.koerperwerte', ['c' => $characters[Auth::user()->selectedcharacter]])
                                         <li class="list-group-item">
                                             <div>
                                                 <i class="fas fa-truck mr-1"></i>Truckerskill:
@@ -154,9 +154,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Führerschein"></i>
                                                 </strong>
                                                 @elseif($licenses[0] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 16px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Führerschein (Sperre bis: {{(time() > $licenses[0]) ? "Abgelaufen" : strftime('%d %b. %Y - %H:%M:%S', $licenses[0])}})"></i>
+                                                    title="Führerschein (Sperre bis: {{(time() > $licenses[0]) ? "Abgelaufen" : datum($licenses[0])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-car" style="color:red;font-size: 16px"
@@ -170,9 +170,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Motorradschein"></i>
                                                 </strong>
                                                 @elseif($licenses[1] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 16px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Mottoradschein (Sperre bis: {{(time() > $licenses[1]) ? "Abgelaufen" : strftime('%d %b. %Y - %H:%M:%S', $licenses[1])}})"></i>
+                                                    title="Mottoradschein (Sperre bis: {{(time() > $licenses[1]) ? "Abgelaufen" : datum($licenses[1])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-motorcycle" style="color:red;font-size: 16px"
@@ -189,7 +189,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @elseif($licenses[2] > 3)
                                                 <i class="fas fa-truck" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Truckerschein (Sperre bis: {{strftime(time() > $licenses[2]) ? "Abgelaufen" : strftime('%d %b. %Y - %H:%M:%S', $licenses[2])}})"></i>
+                                                    title="Truckerschein (Sperre bis: {{time() > $licenses[2] ? "Abgelaufen" : datum($licenses[2])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-truck" style="color:red;font-size: 15px"
@@ -204,9 +204,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Bootsschein"></i>
                                                 </strong>
                                                 @elseif($licenses[3] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 15px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Bootsschein (Sperre bis: {{(time() > $licenses[3]) ? "Abgelaufen" : strftime('%d %b. %Y - %H:%M:%S', $licenses[3])}})"></i>
+                                                    title="Bootsschein (Sperre bis: {{(time() > $licenses[3]) ? "Abgelaufen" : datum($licenses[3])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-ship" style="color:red;font-size: 15px"
@@ -220,9 +220,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Flugschein"></i>
                                                 </strong>
                                                 @elseif($licenses[4] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 15px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Flugschein (Sperre bis: {{(time() > $licenses[4]) ? "Abgelaufen" : strftime('%d %b. %Y - %H:%M:%S', $licenses[4])}})"></i>
+                                                    title="Flugschein (Sperre bis: {{(time() > $licenses[4]) ? "Abgelaufen" : datum($licenses[4])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-plane" style="color:red;font-size: 15px"
@@ -238,7 +238,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @elseif($licenses[5] > 3)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Waffenschein (Sperre bis: {{strftime(time() > $licenses[5]) ? "Abgelaufen" : strftime('%d %b. %Y - %H:%M:%S', $licenses[5])}})"></i>
+                                                    title="Waffenschein (Sperre bis: {{time() > $licenses[5] ? "Abgelaufen" : datum($licenses[5])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-credit-card" style="color:red;font-size: 15px"
@@ -321,8 +321,8 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @if(count($inaktiv) > 0)
                                                 @foreach($inaktiv as $data )
                                                 <span class="alert-warning mb-2 text-center">Du bist noch vom
-                                                    <strong>{{strftime( '%d %b. %Y',$data->date1)}}</strong> bis zum
-                                                    <strong>{{strftime( '%d %b. %Y',$data->date2)}}</strong> als inaktiv
+                                                    <strong>{{datum($data->date1, false)}}</strong> bis zum
+                                                    <strong>{{datum($data->date2, false)}}</strong> als inaktiv
                                                     gemeldet, Grund: {{$data->text}}!</span>
                                                 @endforeach
                                                 @endif
@@ -371,7 +371,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 <li class="list-group-item">
                                                     @if(Auth::user()->deaths > 0)
                                                     <b>K/D</b> <a
-                                                        class="float-right">{{Auth::user()->kills/Auth::user()->deaths}}</a>
+                                                        class="float-right">{{ round(Auth::user()->kills / Auth::user()->deaths, 2) }}</a>
                                                     @else
                                                     <b>K/D</b> <a class="float-right">0</a>
                                                     @endif
@@ -384,17 +384,17 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     @if(Auth::user()->premium == 1 && Auth::user()->premium_time >
                                                     time())
                                                     <b><span style="color:#bf8970">Premium</span></b>
-                                                    <a class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',Auth::user()->premium_time)}}
+                                                    <a class="float-right">{{datum(Auth::user()->premium_time)}}
                                                     </a>
                                                     @elseif(Auth::user()->premium == 2 && Auth::user()->premium_time >
                                                     time())
                                                     <b><span style="color:#c0c0c0">Premium</span></b>
                                                     <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',Auth::user()->premium_time)}}</a>
+                                                        class="float-right">{{datum(Auth::user()->premium_time)}}</a>
                                                     @elseif(Auth::user()->premium == 3 && Auth::user()->premium_time >
                                                     time())
                                                     <b><span style="color:#ffd700">Premium</span></b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',Auth::user()->premium_time)}}</a>
+                                                        class="float-right">{{datum(Auth::user()->premium_time)}}</a>
                                                     @else
                                                     <b>Premium</b> <a class="float-right">Nein</a>
                                                     @endif
@@ -406,16 +406,20 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     <b>Loginbonus</b> <a class="float-right">{{Auth::user()->login_bonus}} Tage</a>
                                                 </li>
                                                 <li class="list-group-item">
+                                                    <b>Nächste Gehaltsabrechnung</b> <a class="float-right">in {{ max(0, 60 - $characters[Auth::user()->selectedcharacter]->payday_points) }} Spielminuten</a>
+                                                </li>
+                                                @include('layouts.template-parts.accountextras', ['u' => Auth::user()])
+                                                <li class="list-group-item">
                                                     <b>Letzter Login</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',Auth::user()->last_login)}}</a>
+                                                        class="float-right">{{datum(Auth::user()->last_login)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Registriert seit</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',Auth::user()->account_created)}}</a>
+                                                        class="float-right">{{datum(Auth::user()->account_created)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Letzte Speicherung</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',Auth::user()->last_save)}}</a>
+                                                        class="float-right">{{datum(Auth::user()->last_save)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Namechanges</b> <a
@@ -451,7 +455,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @foreach($timeline as $data )
                                                 <div class="time-label">
                                                     <span class="bg-primary">
-                                                        {{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}
+                                                        {{datum($data->timestamp)}}
                                                     </span>
                                                 </div>
                                                 <div>
@@ -470,7 +474,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     @endif
                                                     <div class="timeline-item">
                                                         <span class="time"><i class="far fa-clock"></i>
-                                                            {{strftime( '%H:%M:%S',$data->timestamp)}}</span>
+                                                            {{uhrzeit($data->timestamp)}}</span>
                                                         <h3 class="timeline-header">{{$data->text}}</h3>
                                                     </div>
                                                 </div>
@@ -630,7 +634,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                             @endif
                                                         </select>
                                                         <span class="input-group-append">
-                                                            <button onclick="switchTheme();" type="submit"
+                                                            <button type="submit"
                                                                 class="btn btn-primary btn-flat ml-2">Ändern</button>
                                                         </span>
                                                     </div>
@@ -680,7 +684,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         <tr>
                                                             <td>{{$data2->oldname}}</td>
                                                             <td>{{$data2->newname}}</td>
-                                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data2->timestamp)}}
+                                                            <td>{{datum($data2->timestamp)}}
                                                             </td>
                                                         </tr>
                                                         @endforeach
@@ -702,7 +706,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         @foreach($userlog as $data3 )
                                                         <tr>
                                                             <td>{{$data3->action}}</td>
-                                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data3->timestamp)}}
+                                                            <td>{{datum($data3->timestamp)}}
                                                             </td>
                                                         </tr>
                                                         @endforeach
@@ -755,7 +759,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                         {{$data->text}}
                                     </td>
                                     <td>
-                                        {{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}</td>
+                                        {{datum($data->timestamp)}}</td>
                                 </tr>
                                 @endforeach
                                 @else
@@ -818,24 +822,3 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
     </div>
 </div>
 @endsection
-@push('scripts')
-<script>
-    var currentTheme = getCookie('nemesusworlducp_theme');
-
-    function getCookie(cname) {
-        let name = cname + "=";
-        let decodedCookie = decodeURIComponent(document.cookie);
-        let ca = decodedCookie.split(';');
-        for (let i = 0; i < ca.length; i++) {
-            let c = ca[i];
-            while (c.charAt(0) == ' ') {
-                c = c.substring(1);
-            }
-            if (c.indexOf(name) == 0) {
-                return c.substring(name.length, c.length);
-            }
-        }
-        return "";
-    }
-</script>
-@endpush

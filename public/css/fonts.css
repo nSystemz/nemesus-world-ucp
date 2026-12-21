@@ -11,3 +11,7 @@
        url('../fonts/exo-v20-latin-600italic.ttf') format('truetype'), /* Safari, Android, iOS */
        url('../fonts/exo-v20-latin-600italic.svg#Exo') format('svg'); /* Legacy iOS */
 }
+
+/* Montserrat - Grundschrift des Nemesus World Brandings */
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-display: swap; src: url('../fonts/Montserrat-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600 800; font-display: swap; src: url('../fonts/Montserrat-Bold.ttf') format('truetype'); }

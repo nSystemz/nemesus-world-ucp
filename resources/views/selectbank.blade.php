@@ -1,7 +1,6 @@
 @php
 use App\Http\Controllers\HomeController as HomeController;
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')

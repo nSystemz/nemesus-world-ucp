@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -67,7 +66,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-file"></i></span>
 
                                 <div class="info-box-content">
-                                    <span class="info-box-text">Adminlogseinträge</span>
+                                    <span class="info-box-text">Adminlogs</span>
                                     <span class="info-box-number">{{$logs}}</span>
                                 </div>
                             </div>
@@ -78,7 +77,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-file"></i></span>
 
                                 <div class="info-box-content">
-                                    <span class="info-box-text">Vergangene Zeit seit Serverstart</span>
+                                    <span class="info-box-text">Zeit seit Serverstart</span>
                                     <span class="info-box-text">{{FunctionsController::timeAgo($server_created)}}</span>
                                 </div>
                             </div>
@@ -87,7 +86,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                             <div class="info-box mb-3">
                                 <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-users"></i></span>
                                 <div class="info-box-content">
-                                    <span class="info-box-text">Geöffnete Tickets / Beabeitete Tickets</span>
+                                    <span class="info-box-text">Geöffnete Tickets / Bearbeitete Tickets</span>
                                     <span class="info-box-number">{{$ticket1}} / {{$ticket2}}</span>
                                 </div>
                             </div>
@@ -105,6 +104,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 <ul class="users-list clearfix">
                                     @foreach ($admins as $data)
                                     <li>
+                                        <img class="profile-user-img mb-2" src="{{ ($bilder[$data->selectedcharacterintern] ?? null) ?: '/images/portrait.svg' }}" alt="" onerror="this.onerror=null;this.src='/images/portrait.svg'">
                                         @if($data->selectedcharacterintern != -1)
                                         <strong><a class="users-list-name"
                                                 href="/search/showAdmin/{{$data->selectedcharacterintern}}">{{$data->name}}</a></strong>
@@ -112,7 +112,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                         <strong>{{$data->name}}</strong>
                                         @endif
                                         <span
-                                            class="users-list-date mt-1">{{strftime( '%d %b. %Y',$data->admin_since)}}</span>
+                                            class="users-list-date mt-1">{{datum($data->admin_since, false)}}</span>
                                         <span
                                             class="users-list-name"><span>{{FunctionsController::getAdminRangName($data->adminlevel,$data->id)}}</span></span>
                                     </li>

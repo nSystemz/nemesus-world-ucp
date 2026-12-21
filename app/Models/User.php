@@ -5,12 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
-
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, Notifiable;
 
     protected $fillable = [
         'name',
@@ -26,7 +24,7 @@ class User extends Authenticatable
 
     public function getGoogle2faSecretAttribute($value)
     {
-        if(strlen($value) >= 100)
+        if(strlen((string) $value) >= 100)
         {
             return decrypt($value);
         }
@@ -38,7 +36,7 @@ class User extends Authenticatable
 
     public function setGoogle2faSecretAttribute($value)
     {
-        if(strlen($value) >= 100)
+        if(strlen((string) $value) >= 100)
         {
             $this->attributes['google2fa_secret'] = encrypt($value);
         }

@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -21,7 +20,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                 </div>
                                 <div class="card-body box-profile">
                                     <div class="text-center">
-                                        <img class="profile-user-img img-fluid img-circle" src="{{$characters->screen}}"
+                                        <img class="profile-user-img img-fluid img-circle" onerror="this.onerror=null;this.src='/images/portrait.svg'" src="{{ $characters->screen ?: '/images/portrait.svg' }}"
                                             alt="User profile picture">
                                     </div>
                                     <h3 class="profile-username text-center">
@@ -60,6 +59,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             <b>Job</b> <a
                                                 class="float-right">{{ FunctionsController::getJobName($characters->job) }}</a>
                                         </li>
+                                        @include('layouts.template-parts.koerperwerte', ['c' => $characters])
                                         <li class="list-group-item">
                                             <div>
                                                 <i class="fas fa-truck mr-1"></i>Truckerskill:
@@ -146,9 +146,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Führerschein"></i>
                                                 </strong>
                                                 @elseif($licenses[0] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 16px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Führerschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[0])}})"></i>
+                                                    title="Führerschein (Sperre bis: {{datum($licenses[0])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-car" style="color:red;font-size: 16px"
@@ -162,9 +162,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Motorradschein"></i>
                                                 </strong>
                                                 @elseif($licenses[1] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 16px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Mottoradschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[1])}})"></i>
+                                                    title="Mottoradschein (Sperre bis: {{datum($licenses[1])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-motorcycle" style="color:red;font-size: 16px"
@@ -181,7 +181,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @elseif($licenses[2] > 3)
                                                 <i class="fas fa-truck" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Truckerschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[2])}})"></i>
+                                                    title="Truckerschein (Sperre bis: {{datum($licenses[2])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-truck" style="color:red;font-size: 15px"
@@ -196,9 +196,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Bootsschein"></i>
                                                 </strong>
                                                 @elseif($licenses[3] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 15px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Bootsschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[3])}})"></i>
+                                                    title="Bootsschein (Sperre bis: {{datum($licenses[3])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-ship" style="color:red;font-size: 15px"
@@ -212,9 +212,9 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         title="Flugschein"></i>
                                                 </strong>
                                                 @elseif($licenses[4] > 1)
-                                                <i class="fas fa-credit-card" style="color:b4dd20;font-size: 15px"
+                                                <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Flugschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[4])}})"></i>
+                                                    title="Flugschein (Sperre bis: {{datum($licenses[4])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-plane" style="color:red;font-size: 15px"
@@ -230,7 +230,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @elseif($licenses[5] > 3)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Waffenschein (Sperre bis: {{strftime( '%d %b. %Y - %H:%M:%S',$licenses[5])}})"></i>
+                                                    title="Waffenschein (Sperre bis: {{datum($licenses[5])}})"></i>
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-credit-card" style="color:red;font-size: 15px"
@@ -334,7 +334,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @if($user->ban != -1)
                                                 <span class="alert-danger mb-2 ml-2 mr-2 text-center">Der Spieler
                                                     ist noch bis zum
-                                                    <strong>{{strftime( '%d %b. %Y - %H:%M:%S',$user->ban)}}</strong>
+                                                    <strong>{{datum($user->ban)}}</strong>
                                                     gebannt, Grund: <strong>{{$user->bantext}}</strong>!</span>
                                                 </span>
                                                 @else
@@ -356,8 +356,8 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 @if($inaktiv)
                                                 <span class="alert-warning mb-2 text-center">Der Spieler ist noch
-                                                    vom <strong>{{strftime( '%d %b. %Y',$inaktiv->date1)}}</strong> bis
-                                                    zum <strong>{{strftime( '%d %b. %Y',$inaktiv->date2)}}</strong> als
+                                                    vom <strong>{{datum($inaktiv->date1, false)}}</strong> bis
+                                                    zum <strong>{{datum($inaktiv->date2, false)}}</strong> als
                                                     inaktiv gemeldet, Grund: {{$inaktiv->text}}!</span>
                                                 @endif
                                             </div>
@@ -420,15 +420,15 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 <li class="list-group-item">
                                                     @if($user->premium == 1 && $user->premium_time > time())
                                                     <b><span style="color:#bf8970">Premium</span></b>
-                                                    <a class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->premium_time)}}
+                                                    <a class="float-right">{{datum($user->premium_time)}}
                                                     </a>
                                                     @elseif($user->premium == 2 && $user->premium_time > time())
                                                     <b><span style="color:#c0c0c0">Premium</span></b>
                                                     <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->premium_time)}}</a>
+                                                        class="float-right">{{datum($user->premium_time)}}</a>
                                                     @elseif($user->premium == 3 && $user->premium_time > time())
                                                     <b><span style="color:#ffd700">Premium</span></b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->premium_time)}}</a>
+                                                        class="float-right">{{datum($user->premium_time)}}</a>
                                                     @else
                                                     <b>Premium</b> <a class="float-right">Nein</a>
                                                     @endif
@@ -439,23 +439,27 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 <li class="list-group-item">
                                                     <b>Loginbonus</b> <a class="float-right">{{$user->login_bonus}} Tage</a>
                                                 </li>
+                                                @include('layouts.template-parts.accountextras', ['u' => $user])
                                                 <li class="list-group-item">
                                                     <b>Letzter Login</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->last_login)}}</a>
+                                                        class="float-right">{{datum($user->last_login)}}</a>
                                                 </li>
                                                 @if(Auth::user()->adminlevel > FunctionsController::High_Administrator && strlen($user->last_ip) > 5)
                                                 <li class="list-group-item">
                                                     <b>Letzte IP</b> <a
                                                         class="float-right">{{$user->last_ip}}</a>
                                                 </li>
+                                                <li class="list-group-item">
+                                                    <b>Spielerkennung</b> <a class="float-right">{{ $user->identifier }}</a>
+                                                </li>
                                                 @endif
                                                 <li class="list-group-item">
                                                     <b>Registriert seit</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->account_created)}}</a>
+                                                        class="float-right">{{datum($user->account_created)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Letzte Speicherung</b> <a
-                                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$user->last_save)}}</a>
+                                                        class="float-right">{{datum($user->last_save)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     <b>Namechanges</b> <a class="float-right">{{$user->namechanges}}</a>
@@ -492,7 +496,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @foreach($timeline as $data )
                                                 <div class="time-label">
                                                     <span class="bg-primary">
-                                                        {{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}
+                                                        {{datum($data->timestamp)}}
                                                     </span>
                                                 </div>
                                                 <div>
@@ -511,7 +515,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     @endif
                                                     <div class="timeline-item">
                                                         <span class="time"><i class="far fa-clock"></i>
-                                                            {{strftime( '%H:%M:%S',$data->timestamp)}}</span>
+                                                            {{uhrzeit($data->timestamp)}}</span>
                                                         <h3 class="timeline-header">{{$data->text}}</h3>
                                                     </div>
                                                 </div>
@@ -539,7 +543,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         <tr>
                                                             <td>{{$data2->oldname}}</td>
                                                             <td>{{$data2->newname}}</td>
-                                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data2->timestamp)}}
+                                                            <td>{{datum($data2->timestamp)}}
                                                             </td>
                                                         </tr>
                                                         @endforeach
@@ -561,7 +565,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                         @foreach($userlog as $data3 )
                                                         <tr>
                                                             <td>{{$data3->action}}</td>
-                                                            <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data3->timestamp)}}
+                                                            <td>{{datum($data3->timestamp)}}
                                                             </td>
                                                         </tr>
                                                         @endforeach
@@ -1027,7 +1031,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             @if(count($screens))
                                             @foreach($screens as $data )
                                             <a target="_blank" href="{{$data->screenshot}}"><img data-toggle="tooltip"
-                                                    title="{{$data->screenname}} | {{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}"
+                                                    title="{{$data->screenname}} | {{datum($data->timestamp)}}"
                                                     class="img-fluid" style="width: 35vh; padding: 10px 10px 10px 10px;"
                                                     src="{{$data->screenshot}}"></a>
                                             @endforeach
@@ -1086,7 +1090,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                         {{$data->text}}
                                     </td>
                                     <td>
-                                        {{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}</td>
+                                        {{datum($data->timestamp)}}</td>
                                     @if (Auth::user()->adminlevel > FunctionsController::Kein_Admin &&
                                     Auth::user()->adminlevel >= $user->adminlevel)
                                     <td>

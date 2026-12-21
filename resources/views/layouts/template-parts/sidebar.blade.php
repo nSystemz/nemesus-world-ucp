@@ -1,10 +1,9 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
 @endphp
-<aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color: #1E282C">
-    <a href="/home/" class="brand-link" style="background-color: #1A2226">
-        <img src="/images/logoklein.png" alt="Nemesus-World Logo" class="brand-image"
-            style="opacity: .8;color:white">
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="/home/" class="brand-link">
+        <img src="/images/logoklein.png" alt="Nemesus-World Logo" class="brand-image">
         <strong><span class="brand-text font-weight" style="font-family: 'Exo', sans-serif;">Nemesus World</span></strong>
     </a>
     <div class="sidebar">
@@ -24,10 +23,10 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="form-inline">
                 <div class="input-group">
                     <input class="form-control form-control-sidebar" name="search" id="search" type="search"
-                        placeholder="Suche" aria-label="Search" style="background-color: #1A2226" maxlength="35"
+                        placeholder="Suche" aria-label="Search" maxlength="35"
                         autocomplete="off">
                     <div class="input-group-append">
-                        <button type="submit" class="btn btn-sidebar" style="background-color: #1A2226">
+                        <button type="submit" class="btn btn-sidebar">
                             <i class="fas fa-search fa-fw"></i>
                         </button>
                     </div>
@@ -93,6 +92,18 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="/paydays/" class="nav-link">
+                        <i class="fas fa-file-invoice-dollar nav-icon"></i>
+                        <p>Gehaltsabrechnungen</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/invoices/" class="nav-link">
+                        <i class="fas fa-receipt nav-icon"></i>
+                        <p>Rechnungen</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="/house/" class="nav-link">
                         <i class="fas fa-house-user nav-icon"></i>
                         <p>Meine Häuser</p>
@@ -102,6 +113,12 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                     <a href="/bizz/" class="nav-link">
                         <i class="fa-solid fa-shop nav-icon"></i>
                         <p>Meine Businesse</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/pictures/" class="nav-link">
+                        <i class="fas fa-images nav-icon"></i>
+                        <p>Meine Bilder</p>
                     </a>
                 </li>
                 @if(FunctionsController::getFaction('faction') > 0)

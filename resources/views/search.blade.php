@@ -24,7 +24,7 @@
                                         <li>
                                             @if(!empty($data->screen) && ($data->ucp_privat == 0 || (Auth::user()->adminlevel > FunctionsController::High_Administrator && session('nemesusworlducp_adminlogin'))))
                                             <img src="{{$data->screen}}"
-                                                style="max-weight: 15px;max-height: 176px;border-radius: 10%;border: 1px solid #adb5bd; width: 300px;" data-toggle="tooltip"
+                                                class="profile-user-img" onerror="this.onerror=null;this.src='/images/portrait.svg'" data-toggle="tooltip"
                                                 data-placement="top" title="{{$data->name}}">
                                             @endif
                                             @if (Auth::user()->adminlevel > FunctionsController::Kein_Admin && session('nemesusworlducp_adminlogin'))

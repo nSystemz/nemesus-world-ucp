@@ -34,6 +34,12 @@ Route::post('/changeUcpStatus', [App\Http\Controllers\HomeController::class, 'ch
 //Character vehicles
 Route::get('/cars', [App\Http\Controllers\HomeController::class, 'getCars'])->name('cars');
 
+//Rechnungen, Gehaltsabrechnungen, Bilder
+Route::get('/invoices', [App\Http\Controllers\HomeController::class, 'getInvoices'])->name('invoices');
+Route::get('/paydays', [App\Http\Controllers\HomeController::class, 'getPaydays'])->name('paydays');
+Route::get('/paydays/{id}', [App\Http\Controllers\HomeController::class, 'showPayday'])->name('showPayday');
+Route::get('/pictures', [App\Http\Controllers\HomeController::class, 'getPictures'])->name('pictures');
+
 //Character Bank
 Route::get('/selectBank', [App\Http\Controllers\HomeController::class, 'selectBank'])->name('selectBank');
 Route::post('/getBank', [App\Http\Controllers\HomeController::class, 'getBank'])->name('getBank');

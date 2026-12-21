@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -36,10 +35,10 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                     <span
                                         class="float-left">{{FunctionsController::getUserNameTicket($ticket->userid)}}</span>
                                     <span
-                                        class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$ticket->timestamp)}}</span>
+                                        class="float-right">{{datum($ticket->timestamp)}}</span>
                                 </div>
                                 <div class="card-body" style="margin-top: 0.425vw">
-                                    {!! $ticket->text !!}
+                                    {!! sauber($ticket->text) !!}
                                 </div>
                             </div>
                             @foreach ($answers as $data)
@@ -53,10 +52,10 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             <span
                                                 class="float-left">{{FunctionsController::getUserNameTicket($data->userid)}}</span>
                                             <span
-                                                class="float-right">{{strftime( '%d %b. %Y - %H:%M:%S',$data->timestamp)}}</span>
+                                                class="float-right">{{datum($data->timestamp)}}</span>
                                         </div>
                                         <div class="card-body" style="margin-top: 0.1vw">
-                                            {!! $data->text !!}
+                                            {!! sauber($data->text) !!}
                                         </div>
                                     </div>
                                 </div>
@@ -149,7 +148,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                             <textarea id="answer" name="answer" class="answer form-control"
                                                 placeholder="Deine Antwort"
                                                 style="width: 100%; height: 200px; max-height: 550px;" maxlength="1300"
-                                                value="{!! old('answer') !!}"></textarea>
+                                                value="{{ old('answer') }}"></textarea>
                                         </div>
                                         <button type="submit" class="btn btn-primary" style="width:100%;"
                                             type="button">Antworten</button>

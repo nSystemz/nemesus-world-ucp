@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -80,7 +79,7 @@ setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
                                     <li class="list-group-item">
                                         @if ($data->tuev > 5)
                                         <b>TÜV </b> <a class="float-right"
-                                            style="color:green">{{date("j F, Y - H:i:s",$data->tuev)}}</a>
+                                            style="color:green">{{datum($data->tuev)}}</a>
                                         @elseif ($data->tuev == 2)
                                         <b>TÜV</b> <a class="float-right" style="color:green">Ja</a>
                                         @else

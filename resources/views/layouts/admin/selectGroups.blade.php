@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -43,7 +42,7 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                     <td><a style="color:rgba(255, 255, 255, 0.685)" href="/adminGroups/{{$data->id}}">{{$data->name}}</a></td></td>
                                                     <td>{{FunctionsController::getGroupMembers($data->id)}}</td>
                                                     <td>{{FunctionsController::getGroupStatus($data->status)}}</td>
-                                                    <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data->created)}}</td>
+                                                    <td>{{datum($data->created)}}</td>
                                                 </tr>
                                                 @endforeach
                                             </tbody>

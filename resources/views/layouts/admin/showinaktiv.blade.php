@@ -1,6 +1,5 @@
 @php
 use App\Http\Controllers\FunctionsController as FunctionsController;
-setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -40,8 +39,8 @@ setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
                                                 @foreach($inaktiv as $data )
                                                 <tr>
                                                     <td>{{FunctionsController::getUserName($data->userid)}}</td>
-                                                    <td>{{strftime( '%d %b. %Y',$data->date1)}}</td>
-                                                    <td>{{strftime( '%d %b. %Y',$data->date2)}}</td>
+                                                    <td>{{datum($data->date1, false)}}</td>
+                                                    <td>{{datum($data->date2, false)}}</td>
                                                     <td>{{$data->text}}</td>
                                                     @if (Auth::user()->adminlevel > FunctionsController::Kein_Admin && Auth::user()->adminlevel >= FunctionsController::Administrator)
                                                     <td>

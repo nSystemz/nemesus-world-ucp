@@ -4,24 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Providers\RouteServiceProvider;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Hash;
 
-setlocale(LC_TIME, 'de_DE', 'de_DE.UTF-8');
-
 //LoginController zuständig für alle Auth Sachen
 class LoginController extends Controller
 {
-
-    use AuthenticatesUsers;
-
-    protected $redirectTo = RouteServiceProvider::HOME;
-    protected $maxAttempts = 5;
-    protected $decayMinutes = 1;
-
     const Pepper = "(8wgwWoRld136="; //Eigenen Pepper aussuchen (Random String) - muss auch im Servercode geändert werden und das gleiche wie hier sein
 
     public function __construct()
@@ -29,9 +18,12 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
-    public function username()
+    public function logout(Request $request)
     {
-        return 'name';
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return Redirect::to('/login')->with('success', 'Logout war erfolgreich!');
     }
 
     public function login()
@@ -61,6 +53,7 @@ class LoginController extends Controller
         $email = $request->input('email');
         $name = $request->input('name');
         $sperre = 0;
+        $code = FunctionsController::generateCode(); // auch ohne passenden Account, damit die Antwort nichts verrät
 
         if (session('nemesusworlducp_lasttry') && time() > session('nemesusworlducp_lasttry')) {
             session()->forget('nemesusworlducp_failedadminlogin');
@@ -83,14 +76,11 @@ class LoginController extends Controller
                 $forumaccount = DB::table('users')->where('name', $name)->value('forumaccount');
                 $id = DB::table('users')->where('name', $name)->value('id');
                 if ($forumaccount != -1 && $id > 0) {
-                    $client = new \GuzzleHttp\Client();
-                    //ToDo: Forumconnect System einbinden
-                    $response = $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=password&email=' . $email . '&userid=' . $forumaccount);
+                    $client = new \App\Support\Forum();
+                    $response = $client->get('status=password&email=' . $email . '&userid=' . $forumaccount);
                     if ((int)$response->getBody()->getContents() == 1) {
-                        $code = FunctionsController::generateCode();
                         $nachricht = "Dein Passwort Wiederherstellungscode: " . $code . ", solltest du keine Passwort Wiederherstellungsanfrage gestellt haben so ignoriere diese Konversation oder melde dich bei einem Admin!";
-                        //ToDo: Forumconnect System einbinden
-                        $client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=conversation&betreff=Passwort Wiederherstellung&nachricht=' . $nachricht . '&userid=' . $forumaccount);
+                        $client->get('status=conversation&betreff=Passwort Wiederherstellung&nachricht=' . $nachricht . '&userid=' . $forumaccount);
                     }
                     else
                     {
@@ -122,9 +112,8 @@ class LoginController extends Controller
                     $name = DB::table('users')->where('id', $id)->value('name');
                     if (!$name)  return Redirect::back()->with('error', 'Ungültige Interaktion!');
                     $nachricht = "Dein neues Passwort, für den Gameserver/UCP: " . $newpassword;
-                    //ToDo: Forumconnect System einbinden
-                    //$client = new \GuzzleHttp\Client();
-                    //$client->get('HIER/forumConnect.php?id=9yeBgA33sVxRWkvXLmQv&status=conversation&betreff=Dein neues Passwort&nachricht=' . $nachricht . '&userid=' . $forumaccount);
+                    $client = new \App\Support\Forum();
+                    $client->get('status=conversation&betreff=Dein neues Passwort&nachricht=' . $nachricht . '&userid=' . $forumaccount);
                     DB::table('userlog')->insert(array('userid' =>  $id, 'action' => 'Passwort über Passwort Vergessens Funktion neu generiert!', 'timestamp' => time()));
                     $logtext = $name . " hat sich über die Passwort Vergessens Funktion ein neues Passwort generieren lassen!";
                     DB::table('adminlogs')->insert(array('loglabel' => "ucplog", 'text' => $logtext, 'timestamp' => time(), 'ip' => $_SERVER["REMOTE_ADDR"]));
@@ -135,6 +124,12 @@ class LoginController extends Controller
                     session()->forget('nemesusworlducp_codeforumaccount');
                     return Redirect::to('login')->with('success', 'Dein neues Passwort wurde dir via Konversation zugeschickt!');
                 } else {
+                    //Höchstens 3 Versuche je Code, sonst liesse er sich durchprobieren
+                    session(['nemesusworlducp_codefails' => session('nemesusworlducp_codefails', 0) + 1]);
+                    if (session('nemesusworlducp_codefails') >= 3) {
+                        session()->forget(['nemesusworlducp_code', 'nemesusworlducp_codetime', 'nemesusworlducp_codeid', 'nemesusworlducp_codeforumaccount', 'nemesusworlducp_codefails']);
+                        session(['nemesusworlducp_failedadminlogin' => 3, 'nemesusworlducp_lasttry' => time() + (60 * 5)]);
+                    }
                     session()->flash('error', 'Ungültiger Code!');
                     return Redirect::back();
                 }
@@ -179,7 +174,7 @@ class LoginController extends Controller
                     if (Auth::user()->ban == 1) {
                         session()->flash('error', 'Du bist permanent gebannt, Grund: ' . Auth::user()->bantext . "!");
                     } else if (Auth::user()->ban > 1) {
-                        session()->flash('error', 'Du bist noch bis zum ' . strftime('%d %b. %Y - %H:%M:%S', Auth::user()->ban) . ' Uhr gebannt, Grund: ' . Auth::user()->bantext . "!");
+                        session()->flash('error', 'Du bist noch bis zum ' . datum(Auth::user()->ban) . ' Uhr gebannt, Grund: ' . Auth::user()->bantext . "!");
                     }
                     else
                     {
@@ -206,6 +201,7 @@ class LoginController extends Controller
                 session()->forget('nemesusworlducp_codetime');
                 session()->forget('nemesusworlducp_codeid');
                 session()->forget('nemesusworlducp_codeforumaccount');
+                $request->session()->regenerate();
                 return redirect::to('/home');
             }
         }

@@ -29,6 +29,12 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <b>Besitzer</b> <a class="float-right"> {{$data->owner}}</a>
                                         </li>
                                         <li class="list-group-item">
+                                            <b>Energielieferant</b> <a class="float-right"> {{ \App\Http\Controllers\FunctionsController::getElecName($data->elec) }}</a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Preismultiplikator</b> <a class="float-right"> {{ number_format($data->multiplier, 1, ',', '.') }}x</a>
+                                        </li>
+                                        <li class="list-group-item">
                                             <b>Produkte</b> <a class="float-right"> {{$data->products}}/2000 Stck</a>
                                         </li>
                                         <li class="list-group-item">

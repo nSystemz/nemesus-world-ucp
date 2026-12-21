@@ -1,6 +1,5 @@
 @php
     use App\Http\Controllers\HomeController as HomeController;
-    setlocale (LC_ALL, 'de_DE@euro', 'de_DE', 'de', 'ge');
 @endphp
 @extends('layouts.master')
 @section('content')
@@ -34,7 +33,7 @@
                                             @foreach($geworben as $data )
                                             <tr>
                                                 <td>{{$data->name}}</td>
-                                                <td>{{strftime( '%d %b. %Y - %H:%M:%S',$data->account_created)}}</td>
+                                                <td>{{datum($data->account_created)}}</td>
                                                 <td>{{$data->level}}</td>
                                             </tr>
                                             @endforeach
