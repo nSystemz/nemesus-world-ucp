@@ -8,6 +8,11 @@
     <span class="nw-gruss ml-2 d-none d-sm-inline">Viel Spaß im UCP, {{ Auth::user()->name }} · {{ datum(time()) }} Uhr</span>
     <ul class="navbar-nav ml-auto">
         <li class="nav-item">
+            <a class="nav-link" href="#" role="button" data-ucp-info aria-label="Infos zum UCP" title="Infos zum UCP">
+                <i class="fas fa-info-circle"></i>
+            </a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link" data-widget="fullscreen" href="#" role="button">
                 <i class="fas fa-expand-arrows-alt"></i>
             </a>

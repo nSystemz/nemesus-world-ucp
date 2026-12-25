@@ -30,6 +30,7 @@
         @include('layouts.template-parts.footer')
     </div>
     @include('layouts.template-parts.footer-scripts')
+    @include('layouts.template-parts.ucp-info')
     @stack('scripts')
 </body>
 </html>

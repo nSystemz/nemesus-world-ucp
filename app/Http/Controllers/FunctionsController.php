@@ -322,11 +322,6 @@ class FunctionsController extends Controller
         return $rname;
     }
 
-    public static function getSideBarCP()
-    {
-        return "by Nemesus.de";
-    }
-
     public static function getNameFromBank($banknumber)
     {
         if (Auth::check()) {

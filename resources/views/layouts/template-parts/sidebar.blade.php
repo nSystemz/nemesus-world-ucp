@@ -7,7 +7,10 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
         <strong><span class="brand-text font-weight" style="font-family: 'Exo', sans-serif;">Nemesus World</span></strong>
     </a>
     <div class="sidebar">
-        <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+            <div class="image">
+                <span class="nw-kuerzel" title="{{ Auth::user()->name }} ({{ Auth::user()->online == 1 ? 'Online' : 'Offline' }})">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}<span class="nw-status {{ Auth::user()->online == 1 ? 'nw-online' : 'nw-offline' }}"></span></span>
+            </div>
             <div class="info">
                 <span class="d-block" style="color:white; font-family: 'Exo', sans-serif;">{{Auth::user()->name}} @if (Auth::user()->online == 1) <span
                         class="badge badge-success right ml-1">Online</span>@else<span
@@ -421,7 +424,6 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             </ul>
             @endif
             @endif
-            <span class="text-muted mb-1 mt-3 float-right" style="color:white; font-size: 10px; font-family: 'Exo', sans-serif;">{{FunctionsController::getSideBarCP()}}</span>
         </nav>
     </div>
 </aside>

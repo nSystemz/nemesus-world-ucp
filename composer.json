@@ -8,7 +8,7 @@
     "require": {
         "php": "^8.3",
         "bacon/bacon-qr-code": "^3.0",
-        "guzzlehttp/guzzle": "^7.8",
+        "guzzlehttp/guzzle": "^8.8",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "league/html-to-markdown": "^5.2",
