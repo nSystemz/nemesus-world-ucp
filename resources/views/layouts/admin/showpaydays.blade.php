@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Payday Übersicht</div>
+                <div class="card-header">{{ __('Payday Übersicht') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -20,14 +20,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
                                         @if (count($paydaylist))
-                                        <label for="inputName" class="mt-3">Payday vom {{datum($payday->timestamp)}}</label>
+                                        <label for="inputName" class="mt-3">{{ __('Payday vom') }} {{datum($payday->timestamp)}}</label>
                                         <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>Beschreibung</th>
-                                                    <th>Summe</th>
+                                                    <th>{{ __('Beschreibung') }}</th>
+                                                    <th>{{ __('Summe') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -49,7 +49,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                <div class="table-responsive">
                                                   <table class="table">
                                                      <tr>
-                                                        <th>Total:</th>
+                                                        <th>{{ __('Total:') }}</th>
                                                         @if ($payday->total > 0)
                                                         <td style="color:green">+{{$payday->total}}$</td>
                                                         @else
@@ -63,7 +63,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         </div>
                                         @else
                                         <div class="text-center mt-1">
-                                            <h3>Keine Payday Informationen vorhanden!</h3>
+                                            <h3>{{ __('Keine Payday Informationen vorhanden!') }}</h3>
                                         </div>
                                         @endif
                                     </div>

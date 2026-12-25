@@ -12,7 +12,7 @@ use App\Http\Controllers\HomeController as HomeController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Inaktiv melden</div>
+                <div class="card-header">{{ __('Inaktiv melden') }}</div>
                 <div class="card-body">
                     <div style="display: flex; justify-content: center; align-items: center;">
                     </div>
@@ -30,33 +30,27 @@ use App\Http\Controllers\HomeController as HomeController;
                                             </div>
                                             @if(count($inaktiv) == 0)
                                             <div style="display: flex; justify-content: center; align-items: center;">
-                                                <h6 class="mt-3 text-center">Info: Hier kannst du dich inaktiv melden
-                                                    damit du keine
-                                                    begrenzten Ressourcen ingame wie z.B Häuser verlierst, wenn du
-                                                    keinen Grund angeben möchtest kannst du auch <strong>Privat</strong>
-                                                    reinschreiben.</h6>
+                                                <h6 class="mt-3 text-center">{{ __('Info: Hier kannst du dich inaktiv melden damit du keine begrenzten Ressourcen ingame wie z.B Häuser verlierst, wenn du keinen Grund angeben möchtest kannst du auch') }} <strong>{{ __('Privat') }}</strong>
+                                                    {{ __('reinschreiben.') }}</h6>
                                             </div>
                                             <div style="display: flex; justify-content: center; align-items: center;">
-                                                <h6 class="mt-3 text-center">Andere Spieler können deine
-                                                    Inaktiviätsmeldung
-                                                    einsehen, sofern dein UCP Profil auf <strong>öffentlich</strong>
-                                                    steht, beim Gameserver Login, wird die Inaktivitätsmeldung
-                                                    automatisch gelöscht!</h6>
+                                                <h6 class="mt-3 text-center">{{ __('Andere Spieler können deine Inaktiviätsmeldung einsehen, sofern dein UCP Profil auf') }} <strong>{{ __('öffentlich') }}</strong>
+                                                    {{ __('steht, beim Gameserver Login, wird die Inaktivitätsmeldung automatisch gelöscht!') }}</h6>
                                             </div>
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 <form class="form-horizontal" method="POST"
                                                     action="{{ route('setInaktiv') }}">
                                                     @csrf
-                                                    <label class="mt-4">Grund</label>
+                                                    <label class="mt-4">{{ __('Grund') }}</label>
                                             </div>
                                             <div style="display: flex; justify-content: center; align-items: center;">
-                                                <input class="form-control text-center" placeholder="z.B Urlaub"
+                                                <input class="form-control text-center" placeholder="{{ __('z.B Urlaub') }}"
                                                     type="text" name="grund" id="grund" maxlength="35"
                                                     autocomplete="off">
                                             </div>
                                         </div>
                                         <div style="display: flex; justify-content: center; align-items: center;">
-                                            <label class="mt-2">Zeitraum</label><br />
+                                            <label class="mt-2">{{ __('Zeitraum') }}</label><br />
                                         </div>
                                         <div class="form-group">
                                             <div class="input-group">
@@ -69,28 +63,24 @@ use App\Http\Controllers\HomeController as HomeController;
                                                     maxlength="23" id="daterange" autocomplete="off">
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn btn-block btn-primary mb-2 mt-3">Inaktiv
-                                            melden</button>
+                                        <button type="submit" class="btn btn-block btn-primary mb-2 mt-3">{{ __('Inaktiv melden') }}</button>
                                         </form>
                                         @else
                                         @foreach($inaktiv as $data )
                                         <div style="display: flex; justify-content: center; align-items: center;">
-                                            <h6 class="mt-3">Info: Du bist noch vom <strong
+                                            <h6 class="mt-3">{{ __('Info: Du bist noch vom') }} <strong
                                                     style="color:green">{{datum($data->date1, false)}}</strong>
-                                                bis zum
+                                                {{ __('bis zum') }}
                                                 <strong
                                                     style="color:green">{{datum($data->date2, false)}}</strong>
-                                                als
-                                                inaktiv gemeldet, benutze den Button unten um deine Inaktivitätsmeldung
-                                                aufzuheben!
+                                                {{ __('als inaktiv gemeldet, benutze den Button unten um deine Inaktivitätsmeldung aufzuheben!') }}
                                             </h6>
                                         </div>
                                         <form class="form-horizontal" method="POST"
                                             action="{{ route('unsetInaktiv') }}">
                                             @csrf
                                             <button type="submit"
-                                                class="btn btn-block btn-primary mb-2 mt-3">Inaktivitätsmeldung
-                                                aufheben</button>
+                                                class="btn btn-block btn-primary mb-2 mt-3">{{ __('Inaktivitätsmeldung aufheben') }}</button>
                                         </form>
                                         @endforeach
                                         </div>
@@ -123,12 +113,12 @@ $('input[name="daterange"]').daterangepicker({
     timePickerIncrement: 1,
     timePicker12Hour: false,
     ranges: {
-        'Heute': [moment(), moment()],
-        'Gestern': [moment().subtract('days', 1), moment().subtract('days', 1)],
-        'Letzten 7 Tage': [moment().subtract('days', 6), moment()],
-        'Letzten 30 Tage': [moment().subtract('days', 29), moment()],
-        'Dieser Monat': [moment().startOf('month'), moment().endOf('month')],
-        'Letzter Monat': [moment().subtract('month', 1).startOf('month'), moment().subtract('month', 1)
+        [@json(__('Heute'))]: [moment(), moment()],
+        [@json(__('Gestern'))]: [moment().subtract('days', 1), moment().subtract('days', 1)],
+        [@json(__('Letzten 7 Tage'))]: [moment().subtract('days', 6), moment()],
+        [@json(__('Letzten 30 Tage'))]: [moment().subtract('days', 29), moment()],
+        [@json(__('Dieser Monat'))]: [moment().startOf('month'), moment().endOf('month')],
+        [@json(__('Letzter Monat'))]: [moment().subtract('month', 1).startOf('month'), moment().subtract('month', 1)
         .endOf('month')]
         },
         opens: 'left',
@@ -136,13 +126,13 @@ $('input[name="daterange"]').daterangepicker({
         separator: ' to ',
         locale: {
         format: 'DD.MM.YYYY',
-        applyLabel: 'Bestätigen',
-        cancelLabel: 'Abbrechen',
-        fromLabel: 'Von',
-        toLabel: 'Bis',
-        customRangeLabel: 'Benutzerdefiniert',
-        daysOfWeek: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
-        monthNames: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September','Oktober', 'November', 'Dezember'],
+        applyLabel: @json(__('Bestätigen')),
+        cancelLabel: @json(__('Abbrechen')),
+        fromLabel: @json(__('Von')),
+        toLabel: @json(__('Bis')),
+        customRangeLabel: @json(__('Benutzerdefiniert')),
+        daysOfWeek: [@json(__('So')), @json(__('Mo')), @json(__('Di')), @json(__('Mi')), @json(__('Do')), @json(__('Fr')), @json(__('Sa'))],
+        monthNames: [@json(__('Januar')), @json(__('Februar')), @json(__('März')), @json(__('April')), @json(__('Mai')), @json(__('Juni')), @json(__('Juli')), @json(__('August')), @json(__('September')),@json(__('Oktober')), @json(__('November')), @json(__('Dezember'))],
         firstDay: 1
         },
     },

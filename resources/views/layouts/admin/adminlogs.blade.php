@@ -9,12 +9,12 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Adminlogs (die letzten 150 Einträge)</div>
+                <div class="card-header">{{ __('Adminlogs (die letzten 150 Einträge)') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
                         <div class="col-md-12">
-                            <label>Logauswahl:</label>
+                            <label>{{ __('Logauswahl:') }}</label>
                             <form class="form-horizontal" method="POST" action="{{ route('searchAdminLogs') }}">
                                 @csrf
                                 <select class="custom-select" id="log" name="log">
@@ -27,7 +27,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     @endforeach
                                 </select>
                                 <button type="submit"
-                                    class="btn btn-primary btn-sm float-right mt-2 mb-2">Laden</button>
+                                    class="btn btn-primary btn-sm float-right mt-2 mb-2">{{ __('Laden') }}</button>
                             </form>
                             @if($logs != null)
                             <div class="input-group mb-3 mt-3">
@@ -35,23 +35,23 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <span class="input-group-text"><i class="fas fa-search"></i></span>
                                 </div>
                                 <input type="text" class="form-control" onkeyup="searchLog()" id="searchtext"
-                                    name="searchtext" placeholder="Suche" maxlength="55">
+                                    name="searchtext" placeholder="{{ __('Suche') }}" maxlength="55">
                             </div>
                             <div class="card card-primary card-outline">
                                 <div class="col-md-12">
                             <div class="table-responsive-md mt-2">
-                                <label>Aktueller Log: {{$logname}}</label>
+                                <label>{{ __('Aktueller Log:') }} {{$logname}}</label>
                                 <table id="logtable" class="table table-bordered" style="width:100%">
                                     <thead class="table-primary">
                                         <tr id="tablehead" class="tablehead">
-                                            <th>Eintrag</th>
+                                            <th>{{ __('Eintrag') }}</th>
                                             @if($checkip == 1 && Auth::user()->adminlevel >= FunctionsController::High_Administrator)
-                                            <th>IP</th>
+                                            <th>{{ __('IP') }}</th>
                                             @endif
                                             @if($miscellaneous == 1 && Auth::user()->adminlevel >= FunctionsController::High_Administrator)
-                                            <th>Sonstiges</th>
+                                            <th>{{ __('Sonstiges') }}</th>
                                             @endif
-                                            <th>Datum</th>
+                                            <th>{{ __('Datum') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>

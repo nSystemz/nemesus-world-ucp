@@ -29,7 +29,7 @@ class HomeController extends Controller
         if (Auth::check()) {
             if(Auth::user()->selectedcharacter < 0)
             {
-                return redirect('selectCharacter')->with('error', 'Du musst zuerst einen Charakter auswählen!');
+                return redirect('selectCharacter')->with('error', __('Du musst zuerst einen Charakter auswählen!'));
             }
             $timeline = DB::table('timeline')->where('userid', Auth::user()
                 ->id)
@@ -67,7 +67,7 @@ class HomeController extends Controller
                 session()->forget('nemesusworlducp_lasttry');
                 session()->forget('google2fa');
                 Auth::logout();
-                return redirect('login')->with('error', 'Bitte erstelle dir erst einen Character!');
+                return redirect('login')->with('error', __('Bitte erstelle dir erst einen Character!'));
             }
             return view('home', ['characters' => $characters, 'timeline' => $timeline, 'userfile' => $userfile, 'namechanges' => $namechanges, 'userlog' => $userlog, 'inaktiv' => $inaktiv, 'groups' => $groups]);
         }
@@ -114,7 +114,7 @@ class HomeController extends Controller
             $forumcheck = (int)$response->getBody()->getContents();
             if (Auth::user()->forumaccount == -1) {
                 if ($forumcheck > 0) {
-                    if (DB::table('users')->where('forumaccount', $forumcheck)->exists()) return redirect::to('/forum')->with('success', 'Dieser Forumaccount ist bereits mit einem anderen Account verifiziert!');
+                    if (DB::table('users')->where('forumaccount', $forumcheck)->exists()) return redirect::to('/forum')->with('success', __('Dieser Forumaccount ist bereits mit einem anderen Account verifiziert!'));
                 }
                 $code = FunctionsController::generateCode();
                 $nachricht = "Bitte bestätige deine Identität mit folgendem Code: " . $code;
@@ -128,13 +128,13 @@ class HomeController extends Controller
                         DB::table('users')->where('id', Auth::user()->id)->update(['forumaccount' => $forumcheck, 'forumcode' => 0]);
                         $client->get('status=settogroups&userid=' . $forumcheck . '&groupids=6');
                         DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Forenaccount synchronisiert!', 'timestamp' => time()));
-                        return redirect::to('/forum')->with('success', 'Die Forenverifizierung war erfolgreich!');
+                        return redirect::to('/forum')->with('success', __('Die Forenverifizierung war erfolgreich!'));
                     } else {
-                        return redirect::to('/forum')->with('error', 'Ungültiger Code!');
+                        return redirect::to('/forum')->with('error', __('Ungültiger Code!'));
                     }
                 }
             }
-            return redirect::to('/forum')->with('error', 'Ungültige Interaktion!');
+            return redirect::to('/forum')->with('error', __('Ungültige Interaktion!'));
         }
     }
 
@@ -144,16 +144,16 @@ class HomeController extends Controller
             if (Auth::user()->forumaccount >= 0) {
                 if (Auth::user()->forumupdate > 0 && Auth::user()->forumupdate > time())
                 {
-                    return redirect::to('/forum')->with('error', 'Du kannst deine Forumrechte nur alle 25 Minuten updaten!');
+                    return redirect::to('/forum')->with('error', __('Du kannst deine Forumrechte nur alle 25 Minuten updaten!'));
                 }
                 $user = DB::table('users')->where('id', Auth::user()->id)->first();
                 if(FunctionsController::updateWBBGroups($user))
                 {
-                    return redirect::to('/forum')->with('success', 'Forumrechte erfolgreich aktualisiert!');
+                    return redirect::to('/forum')->with('success', __('Forumrechte erfolgreich aktualisiert!'));
                 }
-                return redirect::to('/forum')->with('error', 'Die Forumrechte konnten nicht aktualisiert werden!');
+                return redirect::to('/forum')->with('error', __('Die Forumrechte konnten nicht aktualisiert werden!'));
             }
-            return redirect::to('/forum')->with('error', 'Ungültige Interaktion!');
+            return redirect::to('/forum')->with('error', __('Ungültige Interaktion!'));
         }
     }
 
@@ -163,10 +163,10 @@ class HomeController extends Controller
             if (!empty($request->input('one_time_password')) && strlen($request->input('one_time_password')) >= 5 && strlen($request->input('one_time_password')) <= 25) {
                 DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Zwei-Faktor-Authentisierung aktiviert!', 'timestamp' => time()));
                 DB::table('users')->where('id', Auth::user()->id)->update(['google2fa_secret' => encrypt($request->input('one_time_password'))]);
-                $request->session()->flash('success', 'Zwei-Faktor-Authentisierung erfolgreich aktiviert!');
+                $request->session()->flash('success', __('Zwei-Faktor-Authentisierung erfolgreich aktiviert!'));
                 return redirect::to('/home');
             }
-            return Redirect::back()->with('error', 'Ungültige Interaktion!');
+            return Redirect::back()->with('error', __('Ungültige Interaktion!'));
         }
     }
 
@@ -175,7 +175,7 @@ class HomeController extends Controller
         if (Auth::check()) {
             session()->forget('google2fa');
             DB::table('users')->where('id', Auth::user()->id)->update(['google2fa_secret' => null]);
-            $request->session()->flash('success', 'Zwei-Faktor-Authentisierung erfolgreich deaktiviert!');
+            $request->session()->flash('success', __('Zwei-Faktor-Authentisierung erfolgreich deaktiviert!'));
             return Redirect::back();
         }
     }
@@ -192,7 +192,7 @@ class HomeController extends Controller
                 session()->forget('nemesusworlducp_lasttry');
                 session()->forget('google2fa');
                 Auth::logout();
-                return redirect('login')->with('error', 'Bitte erstelle dir erst einen Character!');
+                return redirect('login')->with('error', __('Bitte erstelle dir erst einen Character!'));
             }
             return view('character', ['characters' => $characters]);
         }
@@ -229,18 +229,18 @@ class HomeController extends Controller
                             $adminlevel = DB::table('users')->where('name', $ticket->admin)->value('adminlevel');
                         }
                         if ((Auth::user()->adminlevel > FunctionsController::Kein_Admin && Auth::user()->adminlevel >= $adminlevel) || $checkticket) {
-                            if ($ticket->status > 1)  return Redirect::back()->withInput($request->all())->with('error', 'Auf das Ticket kann nicht(mehr) geantwortet werden!');
+                            if ($ticket->status > 1)  return Redirect::back()->withInput($request->all())->with('error', __('Auf das Ticket kann nicht(mehr) geantwortet werden!'));
                             DB::table('ticket_answers')->insert(array('ticketid' => $request->input('id'), 'userid' => Auth::user()->id, 'text' => $request->input('answer'), 'timestamp' => time()));
-                            return Redirect::back()->with('success', 'Du hast erfolgreich auf das Ticket geantwortet!');
+                            return Redirect::back()->with('success', __('Du hast erfolgreich auf das Ticket geantwortet!'));
                         } else {
-                            return Redirect::back()->withInput($request->all())->with('error', 'Keine Berechtigung!');
+                            return Redirect::back()->withInput($request->all())->with('error', __('Keine Berechtigung!'));
                         }
                     }
                 } else {
-                    return Redirect::back()->withInput($request->all())->with('error', 'Ungültige Antwortlänge!');
+                    return Redirect::back()->withInput($request->all())->with('error', __('Ungültige Antwortlänge!'));
                 }
             }
-            return Redirect::back()->withInput($request->all())->with('error', 'Ungültige Interaktion!');
+            return Redirect::back()->withInput($request->all())->with('error', __('Ungültige Interaktion!'));
         }
     }
 
@@ -251,17 +251,17 @@ class HomeController extends Controller
                 $ticket = DB::table('tickets')->where('id', $request->input('id'))->first();
                 if ($ticket) {
                     if ($ticket->userid == Auth::user()->id) {
-                        if ($ticket->status > 1) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                        if ($ticket->status > 1) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
                         $text = Auth::user()->name . " hat das Ticket als 'erledigt' markiert!";
                         DB::table('ticket_answers')->insert(array('ticketid' => $request->input('id'), 'userid' => Auth::user()->id, 'text' => $text, 'timestamp' => time()));
                         DB::table('tickets')->where('id', $request->input('id'))->update(['status' => 2]);
-                        return Redirect::back()->with('success', 'Du hast das Ticket erfolgreich als erledigt markiert!');
+                        return Redirect::back()->with('success', __('Du hast das Ticket erfolgreich als erledigt markiert!'));
                     } else {
-                        return Redirect::back()->with('error', 'Keine Berechtigung!');
+                        return Redirect::back()->with('error', __('Keine Berechtigung!'));
                     }
                 }
             }
-            return Redirect::back()->with('error', 'Ungültige Interaktion!');
+            return Redirect::back()->with('error', __('Ungültige Interaktion!'));
         }
     }
 
@@ -281,13 +281,13 @@ class HomeController extends Controller
                         $answers = DB::table('ticket_answers')->where('ticketid',  $request->id)->orderBy('timestamp', 'asc')->get();
                         return view('layouts.tickets.showticket', ['ticket' => $ticket, 'answers' => $answers, 'adminlevel' => $adminlevel]);
                     } else {
-                        return Redirect::back()->with('error', 'Keine Berechtigung!');
+                        return Redirect::back()->with('error', __('Keine Berechtigung!'));
                     }
                 } else {
-                    return Redirect::back()->with('error', 'Keine Berechtigung!');
+                    return Redirect::back()->with('error', __('Keine Berechtigung!'));
                 }
             }
-            return Redirect::back()->with('error', 'Ungültige Interaktion!');
+            return Redirect::back()->with('error', __('Ungültige Interaktion!'));
         }
     }
 
@@ -331,27 +331,27 @@ class HomeController extends Controller
     public function postCreateTicket(Request $request)
     {
         if (Auth::check()) {
-            if (Auth::user()->adminlevel > FunctionsController::Kein_Admin && Auth::user()->name != "Nemesus") return Redirect::back()->with('error', 'Als Admin kannst du keine Tickets erstellen!');
+            if (Auth::user()->adminlevel > FunctionsController::Kein_Admin && Auth::user()->name != "Nemesus") return Redirect::back()->with('error', __('Als Admin kannst du keine Tickets erstellen!'));
             if (empty($request->input('title') || empty($request->input('prio'))) || empty($request->input('summernote'))) {
-                return Redirect::back()->withInput($request->all())->with('error', 'Alle Felder müssen ausgefüllt werden!');
+                return Redirect::back()->withInput($request->all())->with('error', __('Alle Felder müssen ausgefüllt werden!'));
             } else {
                 if (strlen($request->input('summernote')) < 15 || strlen($request->input('summernote')) > 3500)
-                    return Redirect::back()->withInput($request->all())->with('error', 'Ungültige Beschreibungslänge!');
+                    return Redirect::back()->withInput($request->all())->with('error', __('Ungültige Beschreibungslänge!'));
                 if ($request->input('prio') != "low" && $request->input('prio') != "middle" && $request->input('prio') != "high")
-                    return Redirect::back()->withInput($request->all())->with('error', 'Ungültige Priorität!');
+                    return Redirect::back()->withInput($request->all())->with('error', __('Ungültige Priorität!'));
                 if (strlen($request->input('title')) < 3 || strlen($request->input('title')) > 64)
-                    return Redirect::back()->withInput($request->all())->with('error', 'Ungültige Titellänge!');
+                    return Redirect::back()->withInput($request->all())->with('error', __('Ungültige Titellänge!'));
                 if (Auth::user()->adminlevel > FunctionsController::Kein_Admin && Auth::user()->name != "Nemesus")
-                    return Redirect::back()->withInput($request->all())->with('error', 'Du kannst als Admin kein Ticket eröffnen!');
+                    return Redirect::back()->withInput($request->all())->with('error', __('Du kannst als Admin kein Ticket eröffnen!'));
                 $count = DB::table('tickets')->where('userid', Auth::user()->id)->where('status', 1)->count();
-                if ($count >= 3)  return Redirect::back()->withInput($request->all())->with('error', 'Du kannst nur max. 3 Tickets gleichzeitig erstellen!');
+                if ($count >= 3)  return Redirect::back()->withInput($request->all())->with('error', __('Du kannst nur max. 3 Tickets gleichzeitig erstellen!'));
                 $ticketid = DB::table('tickets')->insertGetId(array('userid' => Auth::user()->id, 'title' => $request->input('title'), 'prio' => $request->input('prio'), 'text' => $request->input('summernote'), 'timestamp' => time(), 'status' => 0, 'admin' => -1));
                 DB::table('ticket_user')->insert(array('ticketid' => $ticketid, 'userid' => Auth::user()->id, 'timestamp' => time()));
                 if (config('services.discord.ticket_webhook')) {
                     $webhooktext = Auth::user()->name . " hat ein neues Ticket[" . $ticketid . "] im UCP erstellt - " . $request->input('title') . " | " . route('showTicket', ['id' => $ticketid]);
                     rescue(fn () => Http::timeout(5)->post(config('services.discord.ticket_webhook'), ['username' => 'Gameserver', 'content' => $webhooktext, 'allowed_mentions' => ['parse' => []]]));
                 }
-                return redirect::to('/myTickets')->with('success', 'Das Ticket wurde erfolgreich angelegt, in kürze wird sich ein Teammitglied bei dir melden!');
+                return redirect::to('/myTickets')->with('success', __('Das Ticket wurde erfolgreich angelegt, in kürze wird sich ein Teammitglied bei dir melden!'));
             }
         }
     }
@@ -379,13 +379,13 @@ class HomeController extends Controller
     public function changeCharacter($charid = null)
     {
         if (Auth::check()) {
-            if (!is_numeric($charid) || $charid == -1) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+            if (!is_numeric($charid) || $charid == -1) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
 
-            if (Auth::user()->online == 1) return Redirect::back()->with('error', 'Du bist nicht offline!');
+            if (Auth::user()->online == 1) return Redirect::back()->with('error', __('Du bist nicht offline!'));
 
             $count = DB::table('characters')->where('userid', Auth::user()->id)->count();
 
-            if ($charid < 0 || $charid >= $count) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+            if ($charid < 0 || $charid >= $count) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
 
             $realcharid = DB::table('characters')->where('userid', Auth::user()
             ->id)->skip($charid)->first()->id;
@@ -398,7 +398,7 @@ class HomeController extends Controller
                 ->id)
                 ->update(['selectedcharacterintern' => $realcharid]);
 
-            return Redirect::back()->with('success', 'Charakterwechsel erfolgreich!');
+            return Redirect::back()->with('success', __('Charakterwechsel erfolgreich!'));
         }
     }
 
@@ -409,7 +409,7 @@ class HomeController extends Controller
             $id = Auth::user()->selectedcharacterintern;
             $count = DB::table('vehicles')->where('owner', 'character-' . $id)
                 ->count();
-            if (!$count || $count <= 0) return redirect::to('/home')->with('error', 'Keine Fahrzeuge vorhanden!');
+            if (!$count || $count <= 0) return redirect::to('/home')->with('error', __('Keine Fahrzeuge vorhanden!'));
             $vehicles = DB::table('vehicles')->where('owner', 'character-' . $id)
                 ->get();
             return view('cars', ['vehicles' => $vehicles]);
@@ -425,7 +425,7 @@ class HomeController extends Controller
             ->value('name');
             $house = DB::table('houses')->where('owner', $name)->get();
             $count = DB::table('houses')->where('owner', $name)->count();
-            if (!$count || $count <= 0) return redirect::to('/home')->with('error', 'Keine Häuser vorhanden!');
+            if (!$count || $count <= 0) return redirect::to('/home')->with('error', __('Keine Häuser vorhanden!'));
             return view('house', ['houses' => $house]);
         }
     }
@@ -439,7 +439,7 @@ class HomeController extends Controller
                 ->value('name');
                 $bizz = DB::table('business')->where('owner', $name)->get();
                 $count = DB::table('business')->where('owner', $name)->count();
-                if (!$count || $count <= 0) return redirect::to('/home')->with('error', 'Keine Businesse vorhanden!');
+                if (!$count || $count <= 0) return redirect::to('/home')->with('error', __('Keine Businesse vorhanden!'));
                 return view('bizz', ['bizz' => $bizz]);
             }
         }
@@ -447,16 +447,16 @@ class HomeController extends Controller
     public function getFurniture($id=-1)
     {
         if (Auth::check()) {
-        if (!is_numeric($id) || $id == -1) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+        if (!is_numeric($id) || $id == -1) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
             if (Auth::check()) {
                  $name = DB::table('houses')->where('id', $id)
                 ->value('owner');
                 $name2 = DB::table('characters')->where('id', Auth::user()
                 ->selectedcharacterintern)
                 ->value('name');
-                if($name != $name2) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                if($name != $name2) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
                 $furniture = DB::table('furniturehouse')->where('house', $id)->get();
-                if (!$furniture) return redirect::to('/house')->with('error', 'Keine Möbelstücke vorhanden!');
+                if (!$furniture) return redirect::to('/house')->with('error', __('Keine Möbelstücke vorhanden!'));
                 return view('furniture', ['furniture' => $furniture]);
             }
         }
@@ -465,17 +465,17 @@ class HomeController extends Controller
     public function GetTenants($id=-1)
     {
         if (Auth::check()) {
-        if (!is_numeric($id) || $id == -1) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+        if (!is_numeric($id) || $id == -1) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
             if (Auth::check()) {
                  $name = DB::table('houses')->where('id', $id)
                 ->value('owner');
                 $name2 = DB::table('characters')->where('id', Auth::user()
                 ->selectedcharacterintern)
                 ->value('name');
-                if($name != $name2) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                if($name != $name2) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
                 $search = "Miethausnummer: ".$id;
                 $tenants = DB::table('characters')->select('id','name')->where('items', 'like', '%' . $search . '%')->get();
-                if (!$tenants) return redirect::to('/house')->with('error', 'Keine Mieter vorhanden!');
+                if (!$tenants) return redirect::to('/house')->with('error', __('Keine Mieter vorhanden!'));
                 return view('tenants', ['tenants' => $tenants]);
             }
         }
@@ -501,7 +501,7 @@ class HomeController extends Controller
     public function showPayday($id)
     {
         $payday = DB::table('paydays')->where('id', (int)$id)->where('characterid', Auth::user()->selectedcharacterintern)->first();
-        if (!$payday) return redirect::to('/paydays')->with('error', 'Ungültige Gehaltsabrechnung!');
+        if (!$payday) return redirect::to('/paydays')->with('error', __('Ungültige Gehaltsabrechnung!'));
         return view('layouts.admin.showpaydays', ['payday' => $payday, 'paydaylist' => json_decode($payday->text) ?: []]);
     }
 
@@ -517,7 +517,7 @@ class HomeController extends Controller
     {
         if (Auth::check()) {
             $count = DB::table('users')->where('geworben', Auth::user()->name)->count();
-            if (!$count) return redirect::to('/home')->with('error', 'Du hast noch keine Spieler geworben!');
+            if (!$count) return redirect::to('/home')->with('error', __('Du hast noch keine Spieler geworben!'));
             $advertised = DB::table('users')->where('geworben', Auth::user()->name)->orderBy('account_created', 'desc')->get();
             return view('geworben', ['geworben' => $advertised]);
         }
@@ -537,7 +537,7 @@ class HomeController extends Controller
         if (Auth::check()) {
             DB::table('inactiv')->where('userid', '=', Auth::user()->id)->delete();
             DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Inaktivitätsmeldung aufgehoben', 'timestamp' => time()));
-            return redirect::to('/inaktiv')->with('success', 'Inaktivitätsmeldung erfolgreich aufgehoben!');
+            return redirect::to('/inaktiv')->with('success', __('Inaktivitätsmeldung erfolgreich aufgehoben!'));
         }
     }
 
@@ -546,13 +546,13 @@ class HomeController extends Controller
         if (Auth::check()) {
             if (!empty($request->input('grund')) && strlen($request->input('grund')) > 3 && strlen($request->input('grund')) <= 35 && !empty($request->input('daterange')) && strlen($request->input('daterange')) == 23) {
                 $datum = explode("-", strval($request->input('daterange')));
-                if (Auth::user()->online == 1) return redirect::to('/inaktiv')->with('error', 'Du bist nicht offline!');
-                if (strlen($datum[0]) != 11 || strlen($datum[1]) != 11) return redirect::to('/inaktiv')->with('error', 'Ungültiger Grund oder ungültiges Datum!');
+                if (Auth::user()->online == 1) return redirect::to('/inaktiv')->with('error', __('Du bist nicht offline!'));
+                if (strlen($datum[0]) != 11 || strlen($datum[1]) != 11) return redirect::to('/inaktiv')->with('error', __('Ungültiger Grund oder ungültiges Datum!'));
                 DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Inaktiv gemeldet', 'timestamp' => time()));
                 DB::table('inactiv')->insert(array('userid' => Auth::user()->id, 'date1' => strtotime($datum[0]), 'date2' => strtotime($datum[1]), 'text' => $request->input('grund')));
-                return redirect::to('/inaktiv')->with('success', 'Erfolgreich inaktiv gemeldet!');
+                return redirect::to('/inaktiv')->with('success', __('Erfolgreich inaktiv gemeldet!'));
             } else {
-                return redirect::to('/inaktiv')->with('error', 'Ungültiger Grund oder ungültiges Datum!');
+                return redirect::to('/inaktiv')->with('error', __('Ungültiger Grund oder ungültiges Datum!'));
             }
         }
     }
@@ -561,25 +561,25 @@ class HomeController extends Controller
     public function changeName(Request $request)
     {
         if (Auth::check()) {
-            if (Auth::user()->namechanges <= 0) return redirect::to('/home')->with('error', 'Du hast keine Namechanges mehr!');
+            if (Auth::user()->namechanges <= 0) return redirect::to('/home')->with('error', __('Du hast keine Namechanges mehr!'));
             if (!empty($request->input('name') && strlen($request->input('name')) >= 3 && strlen($request->input('name')) <= 35) && Auth::user()->name != $request->input('name')) {
                 $checkname = DB::table('users')->where('name', $request->input('name'))->first();
-                if (Auth::user()->online == 1) return redirect::to('/home')->with('error', 'Du bist nicht offline!');
-                if ($checkname) return redirect::to('/home')->with('error', 'Dieser Name ist bereits vergeben!');
+                if (Auth::user()->online == 1) return redirect::to('/home')->with('error', __('Du bist nicht offline!'));
+                if ($checkname) return redirect::to('/home')->with('error', __('Dieser Name ist bereits vergeben!'));
                 preg_match('/^[A-Z][a-zA-Z]{2,34}$/', $request->input('name'), $matches, PREG_OFFSET_CAPTURE);
-                if (!$matches) return Redirect::back()->with('error', 'Für den Accountnamen dürfen nur Buchstaben benutzt werden und der erste Buchstabe muss groß geschrieben werden!');
+                if (!$matches) return Redirect::back()->with('error', __('Für den Accountnamen dürfen nur Buchstaben benutzt werden und der erste Buchstabe muss groß geschrieben werden!'));
                 if (Auth::user()->forumaccount > -1) {
                     $client = new \App\Support\Forum();
                     $response = $client->get('status=updatename&userid=' . Auth::user()->forumaccount . '&name=' . $request->input('name'));
-                    if ((int)$response->getBody()->getContents() != 1) return redirect::to('/home')->with('error', 'Ungültiger Name!');
+                    if ((int)$response->getBody()->getContents() != 1) return redirect::to('/home')->with('error', __('Ungültiger Name!'));
                 }
                 DB::table('users')->where('id', Auth::user()->id)->update(['name' => $request->input('name')]);
                 DB::table('users')->where('geworben', Auth::user()->name)->update(['geworben' => $request->input('name')]);
                 DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Accountname geändert', 'timestamp' => time()));
                 DB::table('namechanges')->insert(array('status' => 1, 'userid' => Auth::user()->id, 'oldname' => Auth::user()->name, 'newname' => $request->input('name'), 'timestamp' => time()));
-                return redirect::to('/home')->with('success', 'Accountname erfolgreich geändert!');
+                return redirect::to('/home')->with('success', __('Accountname erfolgreich geändert!'));
             } else {
-                return redirect::to('/home')->with('error', 'Ungültiger Accountname!');
+                return redirect::to('/home')->with('error', __('Ungültiger Accountname!'));
             }
         }
     }
@@ -591,9 +591,9 @@ class HomeController extends Controller
                 DB::table('userlog')->insert(array('userid' => Auth::user()->id, 'action' => 'Neues Passwort gesetzt', 'timestamp' => time()));
                 $newpassword = $request->input('password');
                 DB::table('users')->where('id', Auth::user()->id)->update(['password' => Hash::make($newpassword . LoginController::Pepper)]);
-                return redirect::to('/home')->with('success', 'Passwort erfolgreich geändert!');
+                return redirect::to('/home')->with('success', __('Passwort erfolgreich geändert!'));
             } else {
-                return redirect::to('/home')->with('error', 'Ungültiges Passwort!');
+                return redirect::to('/home')->with('error', __('Ungültiges Passwort!'));
             }
         }
     }
@@ -618,7 +618,7 @@ class HomeController extends Controller
                 }
             }
             array_unique($banknumbers);
-            if ($found == false) return redirect::to('/home')->with('error', 'Kein Konto vorhanden!');
+            if ($found == false) return redirect::to('/home')->with('error', __('Kein Konto vorhanden!'));
             $bank = DB::table('bank')->whereIn('banknumber', $banknumbers)->get();
             return view('selectbank', ['bank' => $bank]);
         }
@@ -635,10 +635,10 @@ class HomeController extends Controller
     {
         if (Auth::check()) {
             $banknumber = $request->input('banknumber');
-            if(!$banknumber || strlen($banknumber) != 13) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
-            if(!in_array($banknumber, $this->bankkarten())) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
+            if(!$banknumber || strlen($banknumber) != 13) return redirect::to('/selectBank')->with('error', __('Ungültige Interaktion!'));
+            if(!in_array($banknumber, $this->bankkarten())) return redirect::to('/selectBank')->with('error', __('Ungültige Interaktion!'));
             $bank = DB::table('bank')->where('banknumber', $banknumber)->first();
-            if(!$bank) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
+            if(!$bank) return redirect::to('/selectBank')->with('error', __('Ungültige Interaktion!'));
             $standingorder = DB::table('standingorder')->where('bankfrom', $banknumber)->orderBy('id', 'desc')->get();
             $bankfiles = DB::table('bankfile')->where('bankid', $bank->id)->orderBy('id', 'desc')->get();
             $banksettings = DB::table('banksettings')->where('banknumber', $banknumber)->orderBy('id', 'desc')->get();
@@ -651,9 +651,9 @@ class HomeController extends Controller
         if (Auth::check()) {
             $found = false;
             $banknumber = $id;
-            if(!$banknumber || strlen($banknumber) != 13) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
+            if(!$banknumber || strlen($banknumber) != 13) return redirect::to('/selectBank')->with('error', __('Ungültige Interaktion!'));
             $bank = DB::table('bank')->where('banknumber', $banknumber)->first();
-            if(!$bank) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
+            if(!$bank) return redirect::to('/selectBank')->with('error', __('Ungültige Interaktion!'));
             $items = DB::table('characters')->where('id', Auth::user()->selectedcharacterintern)->value('items');
             if($items)
             {
@@ -667,7 +667,7 @@ class HomeController extends Controller
                     }
                 }
             }
-            if ($found == false) return redirect::to('/selectBank')->with('error', 'Ungültige Interaktion!');
+            if ($found == false) return redirect::to('/selectBank')->with('error', __('Ungültige Interaktion!'));
             $standingorder = DB::table('standingorder')->where('bankfrom', $banknumber)->orderBy('id', 'desc')->get();
             $bankfiles = DB::table('bankfile')->where('bankid', $bank->id)->orderBy('id', 'desc')->get();
             $banksettings = DB::table('banksettings')->where('banknumber', $banknumber)->orderBy('id', 'desc')->get();
@@ -689,10 +689,10 @@ class HomeController extends Controller
             );
             if (!empty($inputs['von']) && !empty($inputs['empfänger']) && !empty($inputs['betrag']) && !empty($inputs['verwendungszweck']) && !empty($inputs['bankpin'])) {
                 if (!ctype_digit((string)$inputs['betrag']) || intval($inputs['betrag']) < 1) {
-                    return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültige Betrag Eingabe!');
+                    return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültige Betrag Eingabe!'));
                 }
                 if (!is_numeric($inputs['bankpin'])) {
-                    return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültige Pin Eingabe!');
+                    return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültige Pin Eingabe!'));
                 }
                 $found = false;
                 $items = DB::table('characters')->where('id', Auth::user()->selectedcharacterintern)->value('items');
@@ -708,27 +708,27 @@ class HomeController extends Controller
                         }
                     }
                 }
-                if ($found == false) return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültige Interaktion!');
+                if ($found == false) return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültige Interaktion!'));
                 $bankstats = DB::table('bank')->where('banknumber', $inputs['von'])->first();
                 $bankstats2 = DB::table('bank')->where('banknumber', $inputs['empfänger'])->first();
-                if ($inputs['von'] == $inputs['empfänger']) return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültiges Empfängerkonto!');
-                if (!$bankstats2) return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültiges Empfängerkonto!');
-                if (intval($inputs['bankpin']) != intval($bankstats->pincode)) return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültige Pin Eingabe!');
-                if (intval($inputs['betrag']) > intval($bankstats->bankvalue)) return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Soviel Geld ist auf dem Konto nicht verfügbar!');
+                if ($inputs['von'] == $inputs['empfänger']) return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültiges Empfängerkonto!'));
+                if (!$bankstats2) return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültiges Empfängerkonto!'));
+                if (intval($inputs['bankpin']) != intval($bankstats->pincode)) return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültige Pin Eingabe!'));
+                if (intval($inputs['betrag']) > intval($bankstats->bankvalue)) return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Soviel Geld ist auf dem Konto nicht verfügbar!'));
                 if (empty($inputs['tage'])) {
                     DB::table('transfer')->insert(array('bankfrom' => $inputs['von'], 'bankto' => $inputs['empfänger'], 'banktext' => $inputs['verwendungszweck'], 'bankvalue' => $request->input('betrag'), 'bankname' => FunctionsController::getCharacterNameByID(Auth::user()->selectedcharacterintern)));
-                    return redirect()->to('getBank2/'.$request->input('von'))->with('success', 'Überweisung getätigt, diese wird innerhalb der nächsten 30 Minuten durchgeführt!');
+                    return redirect()->to('getBank2/'.$request->input('von'))->with('success', __('Überweisung getätigt, diese wird innerhalb der nächsten 30 Minuten durchgeführt!'));
                 } else {
                     if (!is_numeric($inputs['tage']) || strlen($inputs['tage']) > 3 || strlen($inputs['tage']) < 1) {
-                        return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Ungültige Tage!');
+                        return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Ungültige Tage!'));
                     }
                     DB::table('banksettings')->insert(array('banknumber' => $bankstats->banknumber, 'setting' => 'Dauerauftrag eingestellt!', 'value' => $inputs['betrag'], 'name' => FunctionsController::getCharacterNameByID(Auth::user()->selectedcharacterintern), 'timestamp' => time()));
                     DB::table('standingorder')->insert(array('ownercharid' => Auth::user()->selectedcharacter, 'bankfrom' => $inputs['von'], 'bankto' => $inputs['empfänger'], 'bankvalue' => $inputs['betrag'], 'banktext' => $inputs['verwendungszweck'], 'days' => $inputs['tage'], 'timestamp' => time()));
                     DB::table('transfer')->insert(array('bankfrom' => $inputs['von'], 'bankto' => $inputs['empfänger'], 'banktext' => $inputs['verwendungszweck'], 'bankvalue' => $request->input('betrag'), 'bankname' => FunctionsController::getCharacterNameByID(Auth::user()->selectedcharacterintern)));
-                    return redirect()->to('getBank2/'.$request->input('von'))->with('success', 'Dauerauftrag erfolgreich erstellt, Überweisung wird innerhalb der nächsten 30 Minuten durchgeführt. Die nächste Überweisung wird in ' . $inputs['tage'] . ' Tagen getätigt!');
+                    return redirect()->to('getBank2/'.$request->input('von'))->with('success', __('Dauerauftrag erfolgreich erstellt, Überweisung wird innerhalb der nächsten 30 Minuten durchgeführt. Die nächste Überweisung wird in :tage Tagen getätigt!', ['tage' => $inputs['tage']]));
                 }
             } else {
-                return redirect()->to('getBank2/'.$request->input('von'))->with('error', 'Alle Felder müssen ausgefüllt sein!');
+                return redirect()->to('getBank2/'.$request->input('von'))->with('error', __('Alle Felder müssen ausgefüllt sein!'));
             }
         }
     }
@@ -738,7 +738,7 @@ class HomeController extends Controller
     {
         if (Auth::check()) {
             if (!empty($request->input('newtheme')) && ($request->input('newtheme') == "dark" || $request->input('newtheme') == "light")) {
-                if (Auth::user()->online == 1) return redirect::to('/')->with('error', 'Du bist nicht offline!');
+                if (Auth::user()->online == 1) return redirect::to('/')->with('error', __('Du bist nicht offline!'));
                 $newtheme = $request->input('newtheme');
                 DB::table('users')->where('id', Auth::user()->id)->update(['theme' => $newtheme]);
                 if (Auth::user()->forumaccount > -1) {
@@ -749,10 +749,10 @@ class HomeController extends Controller
                         $client->get('status=updatetheme&userid=' . Auth::user()->forumaccount . '&theme=3');
                     }
                 }
-                return redirect::to('/')->with('success', 'Theme erfolgreich geändert, wenn sich der Style im Forum nicht ändert, einfach einmal aus/einloggen im Forum!');
+                return redirect::to('/')->with('success', __('Theme erfolgreich geändert, wenn sich der Style im Forum nicht ändert, einfach einmal aus/einloggen im Forum!'));
             }
         }
-        return redirect::to('/')->with('success', 'Ungültige Interaktion!');
+        return redirect::to('/')->with('success', __('Ungültige Interaktion!'));
     }
 
     //Change ucp status
@@ -769,9 +769,9 @@ class HomeController extends Controller
                 $status = 0;
             }
             DB::table('characters')->where('id', Auth::user()->selectedcharacterintern)->update(['ucp_privat' => $status]);
-            return redirect::to('/')->with('success', 'UCP Status erfolgreich aktualisiert!');
+            return redirect::to('/')->with('success', __('UCP Status erfolgreich aktualisiert!'));
         }
-        return redirect::to('/')->with('success', 'Ungültige Interaktion!');
+        return redirect::to('/')->with('success', __('Ungültige Interaktion!'));
     }
 
     public function searchShow($id)
@@ -783,17 +783,17 @@ class HomeController extends Controller
                 if ($character) {
                     if ($character->ucp_privat == 0) {
                         $user = DB::table('users')->where('id', $character->userid)->first();
-                        if ($user->dsgvo_closed == 1) return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                        if ($user->dsgvo_closed == 1) return Redirect::back()->with('error', __('Ungültige Interaktion!'));
                         $timeline = DB::table('timeline')->where('userid', $character->userid)->orderBy('id', 'desc')->get();
                         $inaktiv = DB::table('inactiv')->where('userid',  $character->userid)->first();
                         return view('searchshow', ['characters' => $character, 'timeline' => $timeline, 'user' => $user, 'inaktiv' => $inaktiv]);
                     }
-                    return Redirect::back()->with('error', 'Das Profil steht auf privat!');
+                    return Redirect::back()->with('error', __('Das Profil steht auf privat!'));
                 } else {
-                    return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                    return Redirect::back()->with('error', __('Ungültige Interaktion!'));
                 }
             } else {
-                return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                return Redirect::back()->with('error', __('Ungültige Interaktion!'));
             }
         }
     }
@@ -847,7 +847,7 @@ class HomeController extends Controller
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             Auth::logout();
-            return redirect('/login')->with('success', 'Logout war erfolgreich!');
+            return redirect('/login')->with('success', __('Logout war erfolgreich!'));
         }
     }
 

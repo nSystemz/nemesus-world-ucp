@@ -30,7 +30,7 @@
     {{ $error }}
     @endforeach
     @else
-    Ungültige Interaktion!
+    {{ __('Ungültige Interaktion!') }}
     @endif
 </div>
 @endif

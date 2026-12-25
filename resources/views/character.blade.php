@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Charakterauswahl</div>
+                <div class="card-header">{{ __('Charakterauswahl') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -31,27 +31,27 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         {{FunctionsController::getRangName($data->rang,$data->faction)}}</p>
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item">
-                                            <b>Geld</b> <a class="float-right">{{$data->cash}}$</a>
+                                            <b>{{ __('Geld') }}</b> <a class="float-right">{{$data->cash}}$</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Konto</b> <a
+                                            <b>{{ __('Konto') }}</b> <a
                                                 class="float-right">{{FunctionsController::getBankValueFromAll($data->id)}}$</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Job</b> <a
+                                            <b>{{ __('Job') }}</b> <a
                                                 class="float-right">{{FunctionsController::getJobName($data->job)}}</a>
                                         </li>
                                     </ul>
                                 </div>
                                 @if ($data->closed == 0)
                                 @if ($counter == Auth::user()->selectedcharacter)
-                                <button type="button" class="btn btn-primary mr-2 ml-2 mb-2" disabled>Auswählen</button>
+                                <button type="button" class="btn btn-primary mr-2 ml-2 mb-2" disabled>{{ __('Auswählen') }}</button>
                                 @else
                                 <button type="button" class="btn btn-primary mr-2 ml-2 mb-2"
-                                    onclick="event.preventDefault(); window.location = '{{ '/changeCharacter/'. strval($counter) }}';">Auswählen</button>
+                                    onclick="event.preventDefault(); window.location = '{{ '/changeCharacter/'. strval($counter) }}';">{{ __('Auswählen') }}</button>
                                 @endif
                                 @else
-                                <button type="button" class="btn btn-danger mr-2 ml-2 mb-2" disabled>Gelöscht</button>
+                                <button type="button" class="btn btn-danger mr-2 ml-2 mb-2" disabled>{{ __('Gelöscht') }}</button>
                                 @endif
                                 @php
                                 $counter ++;
@@ -60,8 +60,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                             @endforeach
                             @else
                             <div class="text-center">
-                                <h3>Du hast noch keinen Charakter erstellt, du kannst dir ingame auf unserem Gameserver
-                                    einen erstellen!</h3>
+                                <h3>{{ __('Du hast noch keinen Charakter erstellt, du kannst dir ingame auf unserem Gameserver einen erstellen!') }}</h3>
                             </div>
                             @endif
                         </div>

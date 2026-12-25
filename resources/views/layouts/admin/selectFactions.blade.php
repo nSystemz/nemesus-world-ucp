@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Fraktionen</div>
+                <div class="card-header">{{ __('Fraktionen') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -20,7 +20,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <span class="input-group-text"><i class="fas fa-search"></i></span>
                                 </div>
                                 <input type="text" class="form-control" onkeyup="searchLog()" id="searchtext"
-                                    name="searchtext" placeholder="Suche" maxlength="55">
+                                    name="searchtext" placeholder="{{ __('Suche') }}" maxlength="55">
                             </div>
                             @endif
                             <div class="card card-primary card-outline">
@@ -30,11 +30,11 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         <table id="logtable" class="table table-bordered" style="width:100%">
                                             <thead class="table-primary">
                                                 <tr id="tablehead" class="tablehead">
-                                                    <th>Name</th>
-                                                    <th>Kürzel</th>
-                                                    <th>Mitglieder</th>
-                                                    <th>Gründung</th>
-                                                    <th>Verwaltung</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Kürzel') }}</th>
+                                                    <th>{{ __('Mitglieder') }}</th>
+                                                    <th>{{ __('Gründung') }}</th>
+                                                    <th>{{ __('Verwaltung') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -46,7 +46,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     <td>{{datum($data->created)}}</td>
                                                     <td>
                                                         <a data-toggle="modal" data-book-id="{{$data->id}}"
-                                                            data-target=".name-modal-lg" style="cursor:pointer">Fraktionsname anpassen</a>
+                                                            data-target=".name-modal-lg" style="cursor:pointer">{{ __('Fraktionsname anpassen') }}</a>
                                                     </td>
                                                 </tr>
                                                 @endforeach
@@ -55,7 +55,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     </div>
                                     @else
                                     <div class="text-center mt-1">
-                                        <h3>Keine Fraktionen gefunden!</h3>
+                                        <h3>{{ __('Keine Fraktionen gefunden!') }}</h3>
                                     </div>
                                     @endif
                                 </div>
@@ -72,8 +72,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Fraktionsnamen anpassen</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <h5 class="modal-title">{{ __('Fraktionsnamen anpassen') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -82,20 +82,20 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                     <div class="col-md-12">
                         <form class="form-horizontal" method="POST" action="{{ route('adminFactionName') }}">
                             @csrf
-                            <label for="inputName">Neuer Fraktionsname</label>
+                            <label for="inputName">{{ __('Neuer Fraktionsname') }}</label>
                             <div class="input-group input-group">
                                 <input type="hidden" name="bookId" name="bookId" autocomplete="off">
-                                <input type="text" class="form-control" placeholder="Fraktionsname" id="name" name="name"
+                                <input type="text" class="form-control" placeholder="{{ __('Fraktionsname') }}" id="name" name="name"
                                     maxlength="128" autocomplete="off">
-                                <input type="text" class="form-control ml-2" placeholder="Kürzel ohne Klammern" id="tag"
+                                <input type="text" class="form-control ml-2" placeholder="{{ __('Kürzel ohne Klammern') }}" id="tag"
                                     name="tag" maxlength="10" autocomplete="off">
-                                <button type="submit" class="btn btn-primary btn-flat ml-2">Weiter</button>
+                                <button type="submit" class="btn btn-primary btn-flat ml-2">{{ __('Weiter') }}</button>
                             </div>
                         </form>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Abbrechen') }}</button>
                 </div>
             </div>
         </div>

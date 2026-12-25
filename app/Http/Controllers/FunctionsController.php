@@ -75,32 +75,32 @@ class FunctionsController extends Controller
     {
         switch ($job) {
             case -1:
-                return "Arbeitslos";
+                return __('Arbeitslos');
             case 1:
-                return "Spediteur";
+                return __('Spediteur');
             case 2:
-                return "Jäger";
+                return __('Jäger');
             case 3:
-                return "Busfahrer";
+                return __('Busfahrer');
             case 4:
-                return "Müllmann";
+                return __('Müllmann');
             case 5:
-                return "Kanalreiniger";
+                return __('Kanalreiniger');
             case 6:
-                return "Taxifahrer";
+                return __('Taxifahrer');
             case 7:
-                return "Landwirt";
+                return __('Landwirt');
             case 8:
-                return "Geldlieferant";
+                return __('Geldlieferant');
             default:
-                return "Keinen";
+                return __('Keinen');
         }
     }
 
     /** Name des Stromanbieters - Haeuser und Businesse speichern nur dessen Business-ID. */
     public static function getElecName($id)
     {
-        return DB::table('business')->where('id', $id)->value('name') ?? 'Kein Stromanbieter';
+        return DB::table('business')->where('id', $id)->value('name') ?? __('Kein Stromanbieter');
     }
 
     public static function getAllWBBGroups($user = null)
@@ -228,7 +228,7 @@ class FunctionsController extends Controller
     public static function getFactionMembers($factionid)
     {
         if (!$factionid) {
-            session()->flash('error', 'Bitte erstell dir zuerst einen Charakter!');
+            session()->flash('error', __('Bitte erstell dir zuerst einen Charakter!'));
             session()->forget('nemesusworlducp_adminlogin');
             session()->forget('nemesusworlducp_failedadminlogin');
             session()->forget('nemesusworlducp_lasttry');
@@ -267,7 +267,7 @@ class FunctionsController extends Controller
     {
         switch ($minijob) {
             default:
-                return "Keinen";
+                return __('Keinen');
         }
     }
 
@@ -275,13 +275,13 @@ class FunctionsController extends Controller
     {
         switch ($status) {
             case 0:
-                return "Gruppierung";
+                return __('Gruppierung');
             case 1:
-                return "Firma";
+                return __('Firma');
             case 2:
-                return "Partei";
+                return __('Partei');
             default:
-                return "Gruppierung";
+                return __('Gruppierung');
         }
     }
 
@@ -301,24 +301,24 @@ class FunctionsController extends Controller
 
     public static function getFraktionsName($fraktion)
     {
-        if ($fraktion <= 0) return 'Keine Fraktion';
+        if ($fraktion <= 0) return __('Keine Fraktion');
         $faction = DB::table('factions')->where('id', $fraktion)->first();
         return $faction->name;
     }
 
     public static function getRangName($rang, $faction)
     {
-        if ($rang <= 0 || $faction <= 0) return "Kein Rang";
+        if ($rang <= 0 || $faction <= 0) return __('Kein Rang');
         $rangname = 'rang' . strval($rang);
         return DB::table('factionsrangs')->where('factionid', $faction)->first()->$rangname;
     }
 
     public static function getRangNameGroup($rang, $group)
     {
-        if ($rang <= 0 || $group <= 0) return "Kein Rang";
+        if ($rang <= 0 || $group <= 0) return __('Kein Rang');
         $rangname = 'rang' . strval($rang);
         $rname = DB::table('groupsrangs')->where('groupsid', $group)->first()->$rangname;
-        if (!$rname || $rname == null) return "Kein Rang";
+        if (!$rname || $rname == null) return __('Kein Rang');
         return $rname;
     }
 
@@ -344,13 +344,13 @@ class FunctionsController extends Controller
         if (Auth::check() && is_numeric($id) && $id != -1) {
             $character = DB::table('characters')->where('id', $id)->first();
             if (!$character || $character == null) {
-                $name = "Keiner";
+                $name = __('Keiner');
             } else {
                 $name = $character->name;
             }
             return $name;
         }
-        return "Keiner";
+        return __('Keiner');
     }
 
     public static function getCharacterNameByID($id)
@@ -403,11 +403,11 @@ class FunctionsController extends Controller
     public static function getUserNameTicket($id)
     {
         if (Auth::check()) {
-            $name = "Keiner";
-            if (!$id || $id == -1) return "Warte auf Bearbeitung";
+            $name = __('Keiner');
+            if (!$id || $id == -1) return __('Warte auf Bearbeitung');
             $name = DB::table('users')->where('id', $id)->value('name');
             if (!$name || $name == null) {
-                return "Keiner";
+                return __('Keiner');
             }
             return $name;
         }
@@ -416,11 +416,11 @@ class FunctionsController extends Controller
     public static function getTicketStatus($id)
     {
         if (Auth::check()) {
-            $name = "Warte auf Bearbeitung";
-            if ($id == 0) $name = "Warte auf Bearbeitung";
-            else if ($id == 1) $name = "In Bearbeitung";
-            else if ($id == 2) $name = "Abgeschlossen";
-            else if ($id == 9) $name = "Archiviert";
+            $name = __('Warte auf Bearbeitung');
+            if ($id == 0) $name = __('Warte auf Bearbeitung');
+            else if ($id == 1) $name = __('In Bearbeitung');
+            else if ($id == 2) $name = __('Abgeschlossen');
+            else if ($id == 9) $name = __('Archiviert');
             return $name;
         }
     }
@@ -516,17 +516,17 @@ class FunctionsController extends Controller
     public static function getSkillName($skillevel)
     {
         if (Auth::check()) {
-            $retSkill = "Anfänger";
+            $retSkill = __('Anfänger');
             if (strval($skillevel) <= 1) {
-                $retSkill = "Anfänger";
+                $retSkill = __('Anfänger');
             } else if (strval($skillevel) == 2) {
-                $retSkill = "Erfahrener";
+                $retSkill = __('Erfahrener');
             } else if (strval($skillevel) == 3) {
-                $retSkill = "Profi";
+                $retSkill = __('Profi');
             } else if (strval($skillevel) == 4) {
-                $retSkill = "Meister";
+                $retSkill = __('Meister');
             } else if (strval($skillevel) > 4) {
-                $retSkill = "Experte";
+                $retSkill = __('Experte');
             }
             return $retSkill;
         }
@@ -536,25 +536,25 @@ class FunctionsController extends Controller
     {
         switch ($type) {
             case 1: {
-                    return "Essen";
+                    return __('Essen');
                 }
             case 2: {
-                    return "Trinken";
+                    return __('Trinken');
                 }
             case 3: {
-                    return "Sonstiges";
+                    return __('Sonstiges');
                 }
             case 4: {
-                    return "Benutzbare Items";
+                    return __('Benutzbare Items');
                 }
             case 5: {
-                    return "Waffen";
+                    return __('Waffen');
                 }
             case 6: {
-                    return "Munition";
+                    return __('Munition');
                 }
         }
-        return "Essen";
+        return __('Essen');
     }
 
     public static function countItemWeight($item)

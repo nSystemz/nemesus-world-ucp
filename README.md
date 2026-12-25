@@ -34,6 +34,14 @@ Voraussetzungen: PHP 8.3 oder neuer (pdo_mysql, mbstring, gd, intl), Composer un
 
 Optional in der `.env`: `DISCORD_TICKET_WEBHOOK` (neue Tickets melden), `DISCORD_CHANGELOG_WEBHOOK` (Changelogs posten), `FORUM_CONNECT_URL` und `FORUM_CONNECT_KEY` (Forum-Anbindung). Leer bedeutet aus.
 
+### Sprachen (Deutsch/Englisch)
+
+Die Sprache wählt man auf der Loginseite (oben rechts DE/EN) oder unter Einstellungen. Sie wird in `users.language` gespeichert, dieselbe Spalte nutzt der Gameserver.
+Bestehende Datenbanken brauchen die Spalte einmalig: `fivem/sql/mehrsprachigkeit.sql` aus dem Server-Repo einspielen (ohne sie läuft das UCP weiter, nur auf Deutsch).
+
+Deutsch ist der Ausgangstext im Code, die englischen Übersetzungen stehen in `lang/en.json`. Ein Text ohne Eintrag dort erscheint einfach auf Deutsch.
+Neue Texte im Code mit `{{ __('Deutscher Text') }}` (Blade) bzw. `__('Deutscher Text')` (PHP) schreiben und in `lang/en.json` ergänzen.
+
 ### Umstieg von der alten Version (Laravel 8)
 
 Die vorhandene `.env` behalten, vor allem den `APP_KEY` - damit sind die Zwei-Faktor-Schlüssel der Spieler verschlüsselt. Danach `composer install` und `php artisan optimize:clear` ausführen und die optionalen Werte von oben ergänzen.

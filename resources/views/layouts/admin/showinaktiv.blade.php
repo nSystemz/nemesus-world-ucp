@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Inaktiv gemeldete Spieler</div>
+                <div class="card-header">{{ __('Inaktiv gemeldete Spieler') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -21,17 +21,17 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
                                         @if (count($inaktiv))
-                                        <label for="inputName" class="mt-3">Inaktiv gemeldete Spieler</label>
+                                        <label for="inputName" class="mt-3">{{ __('Inaktiv gemeldete Spieler') }}</label>
                                         <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>
-                                                    <th>Name</th>
-                                                    <th>Vom</th>
-                                                    <th>Bis</th>
-                                                    <th>Grund</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Vom') }}</th>
+                                                    <th>{{ __('Bis') }}</th>
+                                                    <th>{{ __('Grund') }}</th>
                                                     @if (Auth::user()->adminlevel > FunctionsController::Kein_Admin && Auth::user()->adminlevel > FunctionsController::Administrator)
-                                                    <th>Aktion</th>
+                                                    <th>{{ __('Aktion') }}</th>
                                                     @endif
                                                 </tr>
                                             </thead>
@@ -61,7 +61,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         </div>
                                         @else
                                         <div class="text-center mt-1">
-                                            <h3>Keine Inaktivitätsmeldungen vorhanden!</h3>
+                                            <h3>{{ __('Keine Inaktivitätsmeldungen vorhanden!') }}</h3>
                                         </div>
                                         @endif
                                     </div>

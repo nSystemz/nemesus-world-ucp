@@ -3,7 +3,7 @@
 <div class="row justify-content-center">
     <div class="col-md-12 mt-1">
         <div class="card card-primary card-outline">
-            <div class="card-header">Meine Bilder</div>
+            <div class="card-header">{{ __('Meine Bilder') }}</div>
             <div class="card-body">
                 @include("layouts.template-parts.alert")
                 @if (count($pictures))
@@ -16,7 +16,7 @@
                     @endforeach
                 </div>
                 @else
-                <p class="nw-leer">Du hast im Spiel noch keine Bilder aufgenommen.</p>
+                <p class="nw-leer">{{ __('Du hast im Spiel noch keine Bilder aufgenommen.') }}</p>
                 @endif
             </div>
         </div>

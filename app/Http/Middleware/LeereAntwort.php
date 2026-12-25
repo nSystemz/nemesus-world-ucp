@@ -13,7 +13,7 @@ class LeereAntwort
     {
         $response = $next($request);
         if ($response instanceof Response && $response->getStatusCode() === 200 && $response->getContent() === '') {
-            return redirect('/home')->with('error', 'Ungültige Interaktion!');
+            return redirect('/home')->with('error', __('Ungültige Interaktion!'));
         }
 
         return $response;

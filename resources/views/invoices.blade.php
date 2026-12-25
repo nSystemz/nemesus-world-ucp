@@ -3,14 +3,14 @@
 <div class="row justify-content-center">
     <div class="col-md-12 mt-1">
         <div class="card card-primary card-outline">
-            <div class="card-header">Offene Rechnungen</div>
+            <div class="card-header">{{ __('Offene Rechnungen') }}</div>
             <div class="card-body">
                 @include("layouts.template-parts.alert")
                 @if (count($invoices))
                 <div class="table-responsive">
                     <table class="table table-bordered">
                         <thead class="table-primary">
-                            <tr><th>#</th><th>Empfänger</th><th>Art</th><th>Beschreibung</th><th>Zahlbar an</th><th>Datum</th><th>Betrag</th></tr>
+                            <tr><th>#</th><th>{{ __('Empfänger') }}</th><th>{{ __('Art') }}</th><th>{{ __('Beschreibung') }}</th><th>{{ __('Zahlbar an') }}</th><th>{{ __('Datum') }}</th><th>{{ __('Betrag') }}</th></tr>
                         </thead>
                         <tbody>
                             @foreach ($invoices as $data)
@@ -27,9 +27,9 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="text-muted mb-0">Bezahlen kannst du im Spiel über dein Smartphone.</p>
+                <p class="text-muted mb-0">{{ __('Bezahlen kannst du im Spiel über dein Smartphone.') }}</p>
                 @else
-                <p class="nw-leer">Du hast keine offenen Rechnungen.</p>
+                <p class="nw-leer">{{ __('Du hast keine offenen Rechnungen.') }}</p>
                 @endif
             </div>
         </div>

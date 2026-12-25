@@ -16,7 +16,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                         <div class="col-md-4">
                             <div class="card card-primary">
                                 <div class="card-header">
-                                    <h3 class="card-title">Charakterinfos</h3>
+                                    <h3 class="card-title">{{ __('Charakterinfos') }}</h3>
                                 </div>
                                 <div class="card-body box-profile">
                                     @if(!empty($characters[Auth::user()->selectedcharacter]->screen))
@@ -28,8 +28,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <h3 class="profile-username text-center">
                                         {{$characters[Auth::user()->selectedcharacter]->name}}</h3>
                                     <p class="text-muted text-center">
-                                        @if($characters[Auth::user()->selectedcharacter]->gender == 1) Männlich @else
-                                        Weiblich @endif</p>
+                                        @if($characters[Auth::user()->selectedcharacter]->gender == 1) {{ __('Männlich') }} @else
+                                        {{ __('Weiblich') }} @endif</p>
                                     <p class="text-muted text-center">
                                         {{ FunctionsController::getFraktionsName($characters[Auth::user()->selectedcharacter]->faction) }}
                                         -
@@ -38,39 +38,39 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     @if($characters[Auth::user()->selectedcharacter]->ck > 0 &&
                                     $characters[Auth::user()->selectedcharacter]->ck > time())
                                     <p class="text-muted text-center">
-                                        <b style="color:green">Aktive CK-Erlaubnis bis:
+                                        <b style="color:green">{{ __('Aktive CK-Erlaubnis bis:') }}
                                             {{datum($characters[Auth::user()->selectedcharacter]->ck)}}</b>
                                     </p>
                                     @endif
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item ">
-                                            <b>Geburtsdatum</b> <a
+                                            <b>{{ __('Geburtsdatum') }}</b> <a
                                                 class="float-right">{{$characters[Auth::user()->selectedcharacter]->birth}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Geld</b> <a
+                                            <b>{{ __('Geld') }}</b> <a
                                                 class="float-right">{{$characters[Auth::user()->selectedcharacter]->cash}}$</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Konto</b> <a
+                                            <b>{{ __('Konto') }}</b> <a
                                                 class="float-right">{{FunctionsController::getBankValueFromAll($characters[Auth::user()->selectedcharacter]->id)}}$</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Größe</b> <a
+                                            <b>{{ __('Größe') }}</b> <a
                                                 class="float-right">{{$characters[Auth::user()->selectedcharacter]->size}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Augenfarbe</b> <a
+                                            <b>{{ __('Augenfarbe') }}</b> <a
                                                 class="float-right">{{$characters[Auth::user()->selectedcharacter]->eyecolor}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Job</b> <a
+                                            <b>{{ __('Job') }}</b> <a
                                                 class="float-right">{{ FunctionsController::getJobName($characters[Auth::user()->selectedcharacter]->job) }}</a>
                                         </li>
                                         @include('layouts.template-parts.koerperwerte', ['c' => $characters[Auth::user()->selectedcharacter]])
                                         <li class="list-group-item">
                                             <div>
-                                                <i class="fas fa-truck mr-1"></i>Truckerskill:
+                                                <i class="fas fa-truck mr-1"></i>{{ __('Truckerskill:') }}
                                                 {{FunctionsController::getSkillName($characters[Auth::user()->selectedcharacter]->truckerskill/45)}}
                                                 <div class="progress progress-sm active mt-1">
                                                     <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -81,7 +81,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </div>
                                             </div>
                                             <div class="mt-2">
-                                                <i class="fas fa-user-secret mr-1"></i>Diebesskill:
+                                                <i class="fas fa-user-secret mr-1"></i>{{ __('Diebesskill:') }}
                                                 {{FunctionsController::getSkillName($characters[Auth::user()->selectedcharacter]->thiefskill/25)}}
                                                 <div class="progress progress-sm active mt-1">
                                                     <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -92,7 +92,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </div>
                                             </div>
                                             <div class="mt-2">
-                                                <i class="fas fa-fish mr-1"></i>Angelskill:
+                                                <i class="fas fa-fish mr-1"></i>{{ __('Angelskill:') }}
                                                 {{FunctionsController::getSkillName($characters[Auth::user()->selectedcharacter]->fishingskill/35)}}
                                                 <div class="progress progress-sm active mt-1">
                                                     <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -103,7 +103,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </div>
                                             </div>
                                             <div class="mt-2">
-                                                <i class="fas fa-bus mr-1"></i>Busskill:
+                                                <i class="fas fa-bus mr-1"></i>{{ __('Busskill:') }}
                                                 {{FunctionsController::getSkillName($characters[Auth::user()->selectedcharacter]->busskill/35)}}
                                                 <div class="progress progress-sm active mt-1">
                                                     <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -114,7 +114,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </div>
                                             </div>
                                             <div class="mt-2">
-                                                <i class="fas fa-solid fa-cow mr-1"></i>Landwirtskill:
+                                                <i class="fas fa-solid fa-cow mr-1"></i>{{ __('Landwirtskill:') }}
                                                 {{FunctionsController::getSkillName($characters[Auth::user()->selectedcharacter]->farmingskill/25)}}
                                                 <div class="progress progress-sm active mt-1">
                                                     <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -125,7 +125,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </div>
                                             </div>
                                             <div class="mt-2">
-                                                <i class="fas fa-solid fa-gun mr-1"></i>Craftingskill:
+                                                <i class="fas fa-solid fa-gun mr-1"></i>{{ __('Craftingskill:') }}
                                                 {{FunctionsController::getSkillName($characters[Auth::user()->selectedcharacter]->craftingskill/25)}}
                                                 <div class="progress progress-sm active mt-1">
                                                     <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -145,13 +145,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 <strong class="float-right">
                                                     <i class="fas fa-id-card-alt" style="color:green;font-size: 16px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Personalausweis"></i>
+                                                        title="{{ __('Personalausweis') }}"></i>
                                                 </strong>
                                                 <strong class="float-right">
                                                     @if($licenses[0] == 1)
                                                     <i class="fas fa-car" style="color:green;font-size: 16px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Führerschein"></i>
+                                                        title="{{ __('Führerschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[0] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
@@ -160,14 +160,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-car" style="color:red;font-size: 16px"
-                                                    data-toggle="tooltip" data-placement="top" title="Führerschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Führerschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[1] == 1)
                                                     <i class="fas fa-motorcycle" style="color:green;font-size: 16px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Motorradschein"></i>
+                                                        title="{{ __('Motorradschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[1] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
@@ -177,14 +177,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 @else
                                                 <i class="fas fa-motorcycle" style="color:red;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Motorradschein"></i>
+                                                    title="{{ __('Motorradschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[2] == 1)
                                                     <i class="fas fa-truck" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Truckerschein"></i>
+                                                        title="{{ __('Truckerschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[2] > 3)
                                                 <i class="fas fa-truck" style="color:#b4dd20;font-size: 15px"
@@ -194,14 +194,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 @else
                                                 <i class="fas fa-truck" style="color:red;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Truckerschein"></i>
+                                                    title="{{ __('Truckerschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[3] == 1)
                                                     <i class="fas fa-ship" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Bootsschein"></i>
+                                                        title="{{ __('Bootsschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[3] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
@@ -210,14 +210,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-ship" style="color:red;font-size: 15px"
-                                                    data-toggle="tooltip" data-placement="top" title="Bootsschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Bootsschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[4] == 1)
                                                     <i class="fas fa-plane" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Flugschein"></i>
+                                                        title="{{ __('Flugschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[4] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
@@ -226,14 +226,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-plane" style="color:red;font-size: 15px"
-                                                    data-toggle="tooltip" data-placement="top" title="Flugschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Flugschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[5] == 1)
                                                     <i class="fas fa-credit-card" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Waffenschein"></i>
+                                                        title="{{ __('Waffenschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[5] > 3)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
@@ -242,39 +242,38 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-credit-card" style="color:red;font-size: 15px"
-                                                    data-toggle="tooltip" data-placement="top" title="Waffenschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Waffenschein') }}"></i>
                                                 </strong>
                                                 @endif
                                             </div>
                                         </li>
                                         @if (count($groups))
                                         <button type="button" class="btn btn-primary float-right mt-2"
-                                            data-toggle="modal" data-target=".group-modal-lg">Meine
-                                            Gruppierungen</button>
+                                            data-toggle="modal" data-target=".group-modal-lg">{{ __('Meine Gruppierungen') }}</button>
                                         @endif
                                     </ul>
                                 </div>
                             </div>
                             <div class="card card-primary">
                                 <div class="card-header">
-                                    <h3 class="card-title">Sonstige Informationen</h3>
+                                    <h3 class="card-title">{{ __('Sonstige Informationen') }}</h3>
                                 </div>
                                 <div class="card-body">
-                                    <strong><i class="fas fa-book mr-1"></i> Abschluss</strong>
+                                    <strong><i class="fas fa-book mr-1"></i> {{ __('Abschluss') }}</strong>
                                     <p class="text-muted">
                                         {{$characters[Auth::user()->selectedcharacter]->education}}
                                     </p>
                                     <hr>
-                                    <strong><i class="fas fa-map-marker-alt mr-1"></i> Herkunft</strong>
+                                    <strong><i class="fas fa-map-marker-alt mr-1"></i> {{ __('Herkunft') }}</strong>
                                     <p class="text-muted">{{$characters[Auth::user()->selectedcharacter]->origin}}</p>
                                     <hr>
-                                    <strong><i class="fas fa-pencil-alt mr-1"></i> Besondere Fähigkeiten</strong>
+                                    <strong><i class="fas fa-pencil-alt mr-1"></i> {{ __('Besondere Fähigkeiten') }}</strong>
                                     <p class="text-muted">
                                         <span
                                             class="tag tag-info">{{$characters[Auth::user()->selectedcharacter]->skills}}</span>
                                     </p>
                                     <hr>
-                                    <strong><i class="far fa-file-alt mr-1"></i> Aussehen</strong>
+                                    <strong><i class="far fa-file-alt mr-1"></i> {{ __('Aussehen') }}</strong>
                                     <p class="text-muted">{{$characters[Auth::user()->selectedcharacter]->appearance}}
                                     </p>
                                 </div>
@@ -285,13 +284,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <div class="card-header p-2">
                                     <ul class="nav nav-pills">
                                         <li class="nav-item"><a class="nav-link active" href="#activity"
-                                                data-toggle="tab">Weitere Infos</a></li>
+                                                data-toggle="tab">{{ __('Weitere Infos') }}</a></li>
                                         @if (count($timeline))
                                         <li class="nav-item"><a class="nav-link" href="#timeline"
-                                                data-toggle="tab">Ereignisse</a></li>
+                                                data-toggle="tab">{{ __('Ereignisse') }}</a></li>
                                         @endif
                                         <li class="nav-item"><a class="nav-link" href="#settings"
-                                                data-toggle="tab">Einstellungen</a></li>
+                                                data-toggle="tab">{{ __('Einstellungen') }}</a></li>
                                         @php
                                         $items = null;
                                         if(strlen($characters[Auth::user()->selectedcharacter]->items) > 5)
@@ -301,7 +300,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         @endphp
                                         @if ($items != null)
                                         <li class="nav-item"><a class="nav-link" href="#items"
-                                                data-toggle="tab">Inventar</a></li>
+                                                data-toggle="tab">{{ __('Inventar') }}</a></li>
                                         @endif
                                     </ul>
                                 </div>
@@ -310,41 +309,38 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         <div class="active tab-pane" id="activity">
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 @if(Auth::user()->prison > 0)
-                                                <span class="alert-danger mb-2 ml-2 mr-2 text-center">Du befindest dich
-                                                    noch für
-                                                    <strong>{{Auth::user()->prison}} Checkpoints</strong> im
-                                                    Prison!</span>
+                                                <span class="alert-danger mb-2 ml-2 mr-2 text-center">{{ __('Du befindest dich noch für') }}
+                                                    <strong>{{Auth::user()->prison}} {{ __('Checkpoints') }}</strong> {{ __('im Prison!') }}</span>
                                                 </span>
                                                 @endif
                                             </div>
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 @if(count($inaktiv) > 0)
                                                 @foreach($inaktiv as $data )
-                                                <span class="alert-warning mb-2 text-center">Du bist noch vom
-                                                    <strong>{{datum($data->date1, false)}}</strong> bis zum
-                                                    <strong>{{datum($data->date2, false)}}</strong> als inaktiv
-                                                    gemeldet, Grund: {{$data->text}}!</span>
+                                                <span class="alert-warning mb-2 text-center">{{ __('Du bist noch vom') }}
+                                                    <strong>{{datum($data->date1, false)}}</strong> {{ __('bis zum') }}
+                                                    <strong>{{datum($data->date2, false)}}</strong> {{ __('als inaktiv gemeldet, Grund:') }} {{$data->text}}!</span>
                                                 @endforeach
                                                 @endif
                                             </div>
                                             <ul class="list-group list-group-bordered mb-3">
                                                 <li class="list-group-item">
-                                                    <b>Account-ID</b> <a class="float-right">
+                                                    <b>{{ __('Account-ID') }}</b> <a class="float-right">
                                                         {{Auth::user()->id}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Accountname</b> <a class="float-right">{{Auth::user()->name}}</a>
+                                                    <b>{{ __('Accountname') }}</b> <a class="float-right">{{Auth::user()->name}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Status</b>
+                                                    <b>{{ __('Status') }}</b>
                                                     @if (Auth::user()->online == 1)
-                                                    <a class="float-right" style="color:green">Online</a>
+                                                    <a class="float-right" style="color:green">{{ __('Online') }}</a>
                                                     @else
-                                                    <a class="float-right" style="color:red">Offline</a>
+                                                    <a class="float-right" style="color:red">{{ __('Offline') }}</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Level</b> <a class="float-right"><span
+                                                    <b>{{ __('Level') }}</b> <a class="float-right"><span
                                                             id="level">{{Auth::user()->level}}</span></a>
                                                     <div class="level-bar progress progress-sm active" id="level-bar">
                                                         <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -355,81 +351,81 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     </div>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Spielstunden</b> <a
+                                                    <b>{{ __('Spielstunden') }}</b> <a
                                                         class="float-right">{{Auth::user()->play_time}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Erfahrungspunkte</b> <a class="float-right"><span
+                                                    <b>{{ __('Erfahrungspunkte') }}</b> <a class="float-right"><span
                                                             id="play_points">{{Auth::user()->play_points}}</span></a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Kills</b> <a class="float-right">{{Auth::user()->kills}}</a>
+                                                    <b>{{ __('Kills') }}</b> <a class="float-right">{{Auth::user()->kills}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Tode</b> <a class="float-right">{{Auth::user()->deaths}}</a>
+                                                    <b>{{ __('Tode') }}</b> <a class="float-right">{{Auth::user()->deaths}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     @if(Auth::user()->deaths > 0)
-                                                    <b>K/D</b> <a
+                                                    <b>{{ __('K/D') }}</b> <a
                                                         class="float-right">{{ round(Auth::user()->kills / Auth::user()->deaths, 2) }}</a>
                                                     @else
-                                                    <b>K/D</b> <a class="float-right">0</a>
+                                                    <b>{{ __('K/D') }}</b> <a class="float-right">0</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Verbrechen</b> <a
+                                                    <b>{{ __('Verbrechen') }}</b> <a
                                                         class="float-right">{{Auth::user()->crimes}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     @if(Auth::user()->premium == 1 && Auth::user()->premium_time >
                                                     time())
-                                                    <b><span style="color:#bf8970">Premium</span></b>
+                                                    <b><span style="color:#bf8970">{{ __('Premium') }}</span></b>
                                                     <a class="float-right">{{datum(Auth::user()->premium_time)}}
                                                     </a>
                                                     @elseif(Auth::user()->premium == 2 && Auth::user()->premium_time >
                                                     time())
-                                                    <b><span style="color:#c0c0c0">Premium</span></b>
+                                                    <b><span style="color:#c0c0c0">{{ __('Premium') }}</span></b>
                                                     <a
                                                         class="float-right">{{datum(Auth::user()->premium_time)}}</a>
                                                     @elseif(Auth::user()->premium == 3 && Auth::user()->premium_time >
                                                     time())
-                                                    <b><span style="color:#ffd700">Premium</span></b> <a
+                                                    <b><span style="color:#ffd700">{{ __('Premium') }}</span></b> <a
                                                         class="float-right">{{datum(Auth::user()->premium_time)}}</a>
                                                     @else
-                                                    <b>Premium</b> <a class="float-right">Nein</a>
+                                                    <b>{{ __('Premium') }}</b> <a class="float-right">{{ __('Nein') }}</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Coins</b> <a class="float-right">{{Auth::user()->coins}}</a>
+                                                    <b>{{ __('Coins') }}</b> <a class="float-right">{{Auth::user()->coins}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Loginbonus</b> <a class="float-right">{{Auth::user()->login_bonus}} Tage</a>
+                                                    <b>{{ __('Loginbonus') }}</b> <a class="float-right">{{Auth::user()->login_bonus}} {{ __('Tage') }}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Nächste Gehaltsabrechnung</b> <a class="float-right">in {{ max(0, 60 - $characters[Auth::user()->selectedcharacter]->payday_points) }} Spielminuten</a>
+                                                    <b>{{ __('Nächste Gehaltsabrechnung') }}</b> <a class="float-right">{{ __('in') }} {{ max(0, 60 - $characters[Auth::user()->selectedcharacter]->payday_points) }} {{ __('Spielminuten') }}</a>
                                                 </li>
                                                 @include('layouts.template-parts.accountextras', ['u' => Auth::user()])
                                                 <li class="list-group-item">
-                                                    <b>Letzter Login</b> <a
+                                                    <b>{{ __('Letzter Login') }}</b> <a
                                                         class="float-right">{{datum(Auth::user()->last_login)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Registriert seit</b> <a
+                                                    <b>{{ __('Registriert seit') }}</b> <a
                                                         class="float-right">{{datum(Auth::user()->account_created)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Letzte Speicherung</b> <a
+                                                    <b>{{ __('Letzte Speicherung') }}</b> <a
                                                         class="float-right">{{datum(Auth::user()->last_save)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Namechanges</b> <a
+                                                    <b>{{ __('Namechanges') }}</b> <a
                                                         class="float-right">{{Auth::user()->namechanges}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     @php
                                                     $warns = explode('|', Auth::user()->warns_text);
                                                     @endphp
-                                                    <b>Verwarnungen</b> <a class="float-right"><span
+                                                    <b>{{ __('Verwarnungen') }}</b> <a class="float-right"><span
                                                             style="color: red">{{Auth::user()->warns}}/5
                                                             @if(Auth::user()->warns > 0) -
                                                             @if($warns[0] != 'n/A') ( {{ $warns[0] }} @endif
@@ -440,10 +436,10 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                         @endif</a>
                                                 </li>
                                                 <li class="list-group-item mb-2">
-                                                    <b>Userakte</b>
+                                                    <b>{{ __('Userakte') }}</b>
                                                     <button type="button" class="btn btn-primary float-right"
                                                         data-toggle="modal"
-                                                        data-target=".userakte-modal-lg">Ansehen</button></a>
+                                                        data-target=".userakte-modal-lg">{{ __('Ansehen') }}</button></a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -487,15 +483,15 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         @endif
                                         @if ($items != null)
                                         <div class="tab-pane" id="items">
-                                            <label for="inputName">Inventar</label>
+                                            <label for="inputName">{{ __('Inventar') }}</label>
                                             <div class="table-responsive-md">
                                                 <table class="table table-bordered">
                                                     <thead class="table-primary">
                                                         <tr>
-                                                            <th>Item-ID</th>
-                                                            <th>Beschreibung</th>
-                                                            <th>Menge</th>
-                                                            <th>Gewicht</th>
+                                                            <th>{{ __('Item-ID') }}</th>
+                                                            <th>{{ __('Beschreibung') }}</th>
+                                                            <th>{{ __('Menge') }}</th>
+                                                            <th>{{ __('Gewicht') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -508,15 +504,15 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                                 $datai->props != "n/A") <span
                                                                     class="badge badge-dark ml-2">{{$datai->props}}</span>
                                                                 @endif</td>
-                                                            <td>{{$datai->amount}}x</td>
-                                                            <td>{{$datai->amount*$datai->weight}}g</td>
+                                                            <td>{{$datai->amount}}{{ __('x') }}</td>
+                                                            <td>{{$datai->amount*$datai->weight}}{{ __('g') }}</td>
                                                             </td>
                                                         </tr>
                                                         @endif
                                                         @endforeach
                                                         @else
                                                         <div class="text-center mt-1">
-                                                            <h3>Keine Items vorhanden!</h3>
+                                                            <h3>{{ __('Keine Items vorhanden!') }}</h3>
                                                         </div>
                                                         @endif
                                                     </tbody>
@@ -532,15 +528,15 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             @endif
                                             @endforeach
                                             @if($found == true)
-                                            <label for="inputName">Waffen & Munition</label>
+                                            <label for="inputName">{{ __('Waffen & Munition') }}</label>
                                             <div class="table-responsive-md">
                                                 <table class="table table-bordered">
                                                     <thead class="table-primary">
                                                         <tr>
-                                                            <th>Item-ID</th>
-                                                            <th>Beschreibung</th>
-                                                            <th>Menge</th>
-                                                            <th>Gewicht</th>
+                                                            <th>{{ __('Item-ID') }}</th>
+                                                            <th>{{ __('Beschreibung') }}</th>
+                                                            <th>{{ __('Menge') }}</th>
+                                                            <th>{{ __('Gewicht') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -556,8 +552,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                                 $datai->description != "Taser") <span
                                                                     class="badge badge-dark ml-2">{{$props[0]}}</span>
                                                                 @endif</td>
-                                                            <td>{{$datai->amount}}x</td>
-                                                            <td>{{FunctionsController::countItemWeight($datai)}}g</td>
+                                                            <td>{{$datai->amount}}{{ __('x') }}</td>
+                                                            <td>{{FunctionsController::countItemWeight($datai)}}{{ __('g') }}</td>
                                                             </td>
                                                         </tr>
                                                         @endif
@@ -570,8 +566,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                                 $datai->description != "Taser") <span
                                                                     class="badge badge-dark ml-2">{{$props[0]}}</span>
                                                                 @endif</td>
-                                                            <td>{{$datai->amount}}x</td>
-                                                            <td>{{FunctionsController::countItemWeight($datai)}}g</td>
+                                                            <td>{{$datai->amount}}{{ __('x') }}</td>
+                                                            <td>{{FunctionsController::countItemWeight($datai)}}{{ __('g') }}</td>
                                                             </td>
                                                         </tr>
                                                         @endif
@@ -588,14 +584,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 action="{{ route('changeName') }}">
                                                 @csrf
                                                 <div class="form-group row">
-                                                    <label for="inputName">Accountname ändern</label>
+                                                    <label for="inputName">{{ __('Accountname ändern') }}</label>
                                                     <div class="input-group input-group">
                                                         <input type="text" class="form-control"
-                                                            placeholder="Neuer Accountname" id="name" name="name"
+                                                            placeholder="{{ __('Neuer Accountname') }}" id="name" name="name"
                                                             maxlength="35" autocomplete="off">
                                                         <span class="input-group-append">
                                                             <button type="submit"
-                                                                class="btn btn-primary btn-flat ml-2">Ändern</button>
+                                                                class="btn btn-primary btn-flat ml-2">{{ __('Ändern') }}</button>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -604,14 +600,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 action="{{ route('changePassword') }}">
                                                 @csrf
                                                 <div class="form-group row">
-                                                    <label for="inputName">Passwort ändern</label>
+                                                    <label for="inputName">{{ __('Passwort ändern') }}</label>
                                                     <div class="input-group input-group">
                                                         <input type="password" class="form-control"
-                                                            placeholder="Neues Passwort" maxlength="35" id="password"
+                                                            placeholder="{{ __('Neues Passwort') }}" maxlength="35" id="password"
                                                             name="password" autocomplete="off">
                                                         <span class="input-group-append">
                                                             <button type="submit"
-                                                                class="btn btn-primary btn-flat ml-2">Ändern</button>
+                                                                class="btn btn-primary btn-flat ml-2">{{ __('Ändern') }}</button>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -621,21 +617,39 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 @csrf
                                                 <div class="form-group row">
                                                     @if(Auth::user()->theme == "dark")
-                                                    <label for="inputName">Themeauswahl (Aktuell: Darkmode)</label>
+                                                    <label for="inputName">{{ __('Themeauswahl (Aktuell: Darkmode)') }}</label>
                                                     @else
-                                                    <label for="inputName">Themeauswahl (Aktuell: Lightmode)</label>
+                                                    <label for="inputName">{{ __('Themeauswahl (Aktuell: Lightmode)') }}</label>
                                                     @endif
                                                     <div class="input-group input-group">
                                                         <select class="custom-select" name="newtheme" id="newtheme">
                                                             @if(Auth::user()->theme == "dark")
-                                                            <option value="light">Lightmode</option>
+                                                            <option value="light">{{ __('Lightmode') }}</option>
                                                             @else
-                                                            <option value="dark">Darkmode</option>
+                                                            <option value="dark">{{ __('Darkmode') }}</option>
                                                             @endif
                                                         </select>
                                                         <span class="input-group-append">
                                                             <button type="submit"
-                                                                class="btn btn-primary btn-flat ml-2">Ändern</button>
+                                                                class="btn btn-primary btn-flat ml-2">{{ __('Ändern') }}</button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                            <form class="form-horizontal" method="POST"
+                                                action="{{ route('changeLanguage') }}">
+                                                @csrf
+                                                <div class="form-group row">
+                                                    <label for="sprache">{{ __('Sprache / Language') }}</label>
+                                                    <div class="input-group input-group">
+                                                        <select class="custom-select" name="sprache" id="sprache">
+                                                            @foreach (\App\Support\Sprache::LISTE as $code => $sprachname)
+                                                            <option value="{{ $code }}" @selected(app()->getLocale() === $code)>{{ $sprachname }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <span class="input-group-append">
+                                                            <button type="submit"
+                                                                class="btn btn-primary btn-flat ml-2">{{ __('Ändern') }}</button>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -645,9 +659,9 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 @csrf
                                                 <div class="form-group row">
                                                     @if($characters[Auth::user()->selectedcharacter]->ucp_privat == 0)
-                                                    <label for="inputName">UCP Profil (Aktuell: Öffentlich)</label>
+                                                    <label for="inputName">{{ __('UCP Profil (Aktuell: Öffentlich)') }}</label>
                                                     @else
-                                                    <label for="inputName">UCP Profil (Aktuell: Privat)</label>
+                                                    <label for="inputName">{{ __('UCP Profil (Aktuell: Privat)') }}</label>
                                                     @endif
                                                     <div class="input-group input-group">
                                                         <select class="custom-select" name="ucpstatus" id="ucpstatus"
@@ -655,28 +669,28 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                             @if($characters[Auth::user()->selectedcharacter]->ucp_privat
                                                             == 1)
                                                             <option style="background-color:#F08080;" value="0">
-                                                                Öffentlich</option>
+                                                                {{ __('Öffentlich') }}</option>
                                                             @else
-                                                            <option style="background-color:#F08080;" value="1">Privat
+                                                            <option style="background-color:#F08080;" value="1">{{ __('Privat') }}
                                                             </option>
                                                             @endif
                                                         </select>
                                                         <span class="input-group-append">
                                                             <button type="submit"
-                                                                class="btn btn-primary btn-flat ml-2">Ändern</button>
+                                                                class="btn btn-primary btn-flat ml-2">{{ __('Ändern') }}</button>
                                                         </span>
                                                     </div>
                                                 </div>
                                             </form>
                                             @if (count($namechanges))
-                                            <label for="inputName" class="mt-3">Namechanges (die letzten 50)</label>
+                                            <label for="inputName" class="mt-3">{{ __('Namechanges (die letzten 50)') }}</label>
                                             <div class="table-responsive-md">
                                                 <table class="table table-bordered">
                                                     <thead class="table-primary">
                                                         <tr>
-                                                            <th>Alter Name</th>
-                                                            <th>Neuer Name</th>
-                                                            <th>Datum</th>
+                                                            <th>{{ __('Alter Name') }}</th>
+                                                            <th>{{ __('Neuer Name') }}</th>
+                                                            <th>{{ __('Datum') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -693,13 +707,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             </div>
                                             @endif
                                             @if (count($userlog))
-                                            <label for="inputName" class="mt-3">Benutzerlog (die letzten 50)</label>
+                                            <label for="inputName" class="mt-3">{{ __('Benutzerlog (die letzten 50)') }}</label>
                                             <div class="table-responsive-md">
                                                 <table class="table table-bordered">
                                                     <thead class="table-primary">
                                                         <tr>
-                                                            <th>Aktion</th>
-                                                            <th>Datum</th>
+                                                            <th>{{ __('Aktion') }}</th>
+                                                            <th>{{ __('Datum') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -730,8 +744,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Userakte</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <h5 class="modal-title">{{ __('Userakte') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -742,10 +756,10 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                             <thead class="table-primary">
                                 @if (count($userfile))
                                 <tr>
-                                    <th>Admin</th>
-                                    <th>Folge</th>
-                                    <th>Grund</th>
-                                    <th>Zeit</th>
+                                    <th>{{ __('Admin') }}</th>
+                                    <th>{{ __('Folge') }}</th>
+                                    <th>{{ __('Grund') }}</th>
+                                    <th>{{ __('Zeit') }}</th>
                                 </tr>
                                 @endif
                             </thead>
@@ -764,7 +778,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 @endforeach
                                 @else
                                 <div class="text-center mt-1">
-                                    <h3>Keine Einträge vorhanden!</h3>
+                                    <h3>{{ __('Keine Einträge vorhanden!') }}</h3>
                                 </div>
                                 @endif
                             </tbody>
@@ -772,7 +786,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Abbrechen') }}</button>
                 </div>
             </div>
         </div>
@@ -783,8 +797,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Meine Gruppierungen</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <h5 class="modal-title">{{ __('Meine Gruppierungen') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -792,13 +806,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                 <div class="card-body text-center">
                     <div class="table-responsive-md">
                         @if ($characters[Auth::user()->selectedcharacter]->mygroup != -1)
-                        Aktive Gruppierung:
+                        {{ __('Aktive Gruppierung:') }}
                         {{FunctionsController::getGroupName($characters[Auth::user()->selectedcharacter]->mygroup)}}
                         @endif
                         <table class="table table-bordered mt-2">
                             <thead class="table-primary">
                                 <tr>
-                                    <th>Name</th>
+                                    <th>{{ __('Name') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -815,7 +829,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Abbrechen') }}</button>
                 </div>
             </div>
         </div>

@@ -1,15 +1,15 @@
 {{-- Telefon, Punkte und Zustand eines Charakters ($c) --}}
 @if (strlen((string) $c->lastsmartphone) > 3)
 <li class="list-group-item">
-    <b>Telefonnummer</b> <a class="float-right">{{ $c->lastsmartphone }}</a>
+    <b>{{ __('Telefonnummer') }}</b> <a class="float-right">{{ $c->lastsmartphone }}</a>
 </li>
 @endif
 <li class="list-group-item">
-    <b>Punkte in SA</b> <a class="float-right">{{ $c->sapoints }}/10</a>
+    <b>{{ __('Punkte in SA') }}</b> <a class="float-right">{{ $c->sapoints }}/10</a>
 </li>
 @if ($c->arrested > 0)
 <li class="list-group-item">
-    <b>Verhaftungen</b> <a class="float-right">{{ $c->arrested }}</a>
+    <b>{{ __('Verhaftungen') }}</b> <a class="float-right">{{ $c->arrested }}</a>
 </li>
 @endif
 <li class="list-group-item">
@@ -23,8 +23,8 @@
     </div>
     @endforeach
     @if ($c->death)
-    <p class="mt-2 mb-0" style="color:red">Der Charakter ist gerade bewusstlos.</p>
+    <p class="mt-2 mb-0" style="color:red">{{ __('Der Charakter ist gerade bewusstlos.') }}</p>
     @elseif ($c->disease > 0)
-    <p class="mt-2 mb-0" style="color:red">Der Charakter ist krank.</p>
+    <p class="mt-2 mb-0" style="color:red">{{ __('Der Charakter ist krank.') }}</p>
     @endif
 </li>

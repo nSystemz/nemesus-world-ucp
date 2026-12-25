@@ -13,7 +13,7 @@
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Ticket erstellen</div>
+                <div class="card-header">{{ __('Ticket erstellen') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -21,29 +21,28 @@
                             <form class="form-horizontal" method="POST" action="{{ route('postCreateTicket') }}">
                                 @csrf
                                 <div class="form-group">
-                                    <label>Titel deines Tickets</label>
-                                    <input class="form-control title" placeholder="Titel" name="title" id="title"
+                                    <label>{{ __('Titel deines Tickets') }}</label>
+                                    <input class="form-control title" placeholder="{{ __('Titel') }}" name="title" id="title"
                                         type="text">
                                 </div>
                                 <div class="form-group">
-                                    <label>Priorität</label>
+                                    <label>{{ __('Priorität') }}</label>
                                     <div class="input-group input-group">
                                         <select class="custom-select" name="prio" id="prio">
-                                            <option value="low">Niedrig</option>
-                                            <option value="middle">Mittel</option>
-                                            <option value="high">Hoch</option>
+                                            <option value="low">{{ __('Niedrig') }}</option>
+                                            <option value="middle">{{ __('Mittel') }}</option>
+                                            <option value="high">{{ __('Hoch') }}</option>
                                         </select>
                                     </div>
                                     <div class="form-group mt-3">
-                                        <label>Beschreibung</label>
+                                        <label>{{ __('Beschreibung') }}</label>
                                         <textarea id="summernote" name="summernote" class="summernote form-control"
-                                            placeholder="Inhalt deines Tickets" value="{{ old('summernote') }}"
+                                            placeholder="{{ __('Inhalt deines Tickets') }}" value="{{ old('summernote') }}"
                                             style="width: 100%; height: 200px; max-height: 550px;"
                                             maxlength="1300"></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-primary" style="width:100%;"
-                                        type="button">Ticket
-                                        erstellen</button>
+                                        type="button">{{ __('Ticket erstellen') }}</button>
                                 </div>
                             </form>
                         </div>

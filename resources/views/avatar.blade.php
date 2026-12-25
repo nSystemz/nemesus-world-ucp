@@ -3,33 +3,33 @@
 <div class="row justify-content-center">
     <div class="col-md-12 mt-1">
         <div class="card card-primary card-outline">
-            <div class="card-header">Avatar Generator</div>
+            <div class="card-header">{{ __('Avatar Generator') }}</div>
             <div class="card-body">
                 <div class="nw-avatar">
                     <div class="nw-avatar-bild">
-                        <canvas id="avatar" width="640" height="640" role="img" aria-label="Vorschau deines Avatars"></canvas>
-                        <p class="text-muted mt-2 mb-0">640 x 640 Pixel, passt auch rund zugeschnitten, zum Beispiel in Discord.</p>
+                        <canvas id="avatar" width="640" height="640" role="img" aria-label="{{ __('Vorschau deines Avatars') }}"></canvas>
+                        <p class="text-muted mt-2 mb-0">{{ __('640 x 640 Pixel, passt auch rund zugeschnitten, zum Beispiel in Discord.') }}</p>
                     </div>
                     <div class="nw-avatar-wahl">
                         <div class="form-group">
-                            <label>Motiv</label>
-                            <div class="btn-group d-flex" role="group" aria-label="Motiv">
-                                <button type="button" class="btn btn-primary w-100" data-motiv="logo" aria-pressed="true">Logo</button>
-                                <button type="button" class="btn btn-outline-primary w-100" data-motiv="charakter" aria-pressed="false" @if (empty($character->screen)) disabled title="Für diesen Charakter gibt es noch kein Foto" @endif>Mein Charakter</button>
+                            <label>{{ __('Motiv') }}</label>
+                            <div class="btn-group d-flex" role="group" aria-label="{{ __('Motiv') }}">
+                                <button type="button" class="btn btn-primary w-100" data-motiv="logo" aria-pressed="true">{{ __('Logo') }}</button>
+                                <button type="button" class="btn btn-outline-primary w-100" data-motiv="charakter" aria-pressed="false" @if (empty($character->screen)) disabled title="{{ __('Für diesen Charakter gibt es noch kein Foto') }}" @endif>{{ __('Mein Charakter') }}</button>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="avatarname">Name</label>
+                            <label for="avatarname">{{ __('Name') }}</label>
                             <select id="avatarname" class="custom-select">
                                 <option>{{ Auth::user()->name }}</option>
                                 @if (!empty($character->name) && $character->name != Auth::user()->name)
                                 <option>{{ $character->name }}</option>
                                 @endif
-                                <option value="">Kein Name</option>
+                                <option value="">{{ __('Kein Name') }}</option>
                             </select>
                         </div>
                         <p id="avatarinfo" class="text-muted" role="status"></p>
-                        <button type="button" id="avatardownload" class="btn btn-primary btn-block">Herunterladen</button>
+                        <button type="button" id="avatardownload" class="btn btn-primary btn-block">{{ __('Herunterladen') }}</button>
                     </div>
                 </div>
             </div>
@@ -87,7 +87,7 @@
         if (b.dataset.motiv === 'charakter' && !bild.foto) {
             info.textContent = 'Dein Foto wird geladen ...';
             try { bild.foto = await laden(foto, true); info.textContent = ''; }
-            catch (e) { info.textContent = 'Dein Foto lässt sich gerade nicht laden. Versuch es später noch einmal.'; return; }
+            catch (e) { info.textContent = @json(__('Dein Foto lässt sich gerade nicht laden. Versuch es später noch einmal.')); return; }
         }
         motiv = b.dataset.motiv;
         document.querySelectorAll('[data-motiv]').forEach(x => { const an = x === b; x.classList.toggle('btn-primary', an); x.classList.toggle('btn-outline-primary', !an); x.setAttribute('aria-pressed', an); });

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Hash;
+use App\Support\Sprache;
 
 //LoginController zuständig für alle Auth Sachen
 class LoginController extends Controller
@@ -23,7 +24,7 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return Redirect::to('/login')->with('success', 'Logout war erfolgreich!');
+        return Redirect::to('/login')->with('success', __('Logout war erfolgreich!'));
     }
 
     public function login()
@@ -61,7 +62,7 @@ class LoginController extends Controller
         }
 
         if (session('nemesusworlducp_failedadminlogin') >= 3) {
-            return Redirect::back()->with('error', 'Du bist für diese Funktion temporär gesperrt!');
+            return Redirect::back()->with('error', __('Du bist für diese Funktion temporär gesperrt!'));
         }
 
         if (session('nemesusworlducp_codetime') && time() > session('nemesusworlducp_codetime')) {
@@ -101,7 +102,7 @@ class LoginController extends Controller
                 session(['nemesusworlducp_codeid' => $id]);
                 session(['nemesusworlducp_codeforumaccount' => $forumaccount]);
                 session(['nemesusworlducp_codetime' => time() + (60 * 15)]);
-                return Redirect::to('/passwordForget')->with('success', 'Sofern ein Account vorhanden ist, wurde dir im Forum eine Konversation geschickt!');
+                return Redirect::to('/passwordForget')->with('success', __('Sofern ein Account vorhanden ist, wurde dir im Forum eine Konversation geschickt!'));
             }
         } else {
             if (!empty($request->input('code')) && is_numeric($request->input('code')) && strlen($request->input('code')) == 4) {
@@ -110,7 +111,7 @@ class LoginController extends Controller
                     $forumaccount = session('nemesusworlducp_codeforumaccount');
                     $id = session('nemesusworlducp_codeid');
                     $name = DB::table('users')->where('id', $id)->value('name');
-                    if (!$name)  return Redirect::back()->with('error', 'Ungültige Interaktion!');
+                    if (!$name)  return Redirect::back()->with('error', __('Ungültige Interaktion!'));
                     $nachricht = "Dein neues Passwort, für den Gameserver/UCP: " . $newpassword;
                     $client = new \App\Support\Forum();
                     $client->get('status=conversation&betreff=Dein neues Passwort&nachricht=' . $nachricht . '&userid=' . $forumaccount);
@@ -122,7 +123,7 @@ class LoginController extends Controller
                     session()->forget('nemesusworlducp_codetime');
                     session()->forget('nemesusworlducp_codeid');
                     session()->forget('nemesusworlducp_codeforumaccount');
-                    return Redirect::to('login')->with('success', 'Dein neues Passwort wurde dir via Konversation zugeschickt!');
+                    return Redirect::to('login')->with('success', __('Dein neues Passwort wurde dir via Konversation zugeschickt!'));
                 } else {
                     //Höchstens 3 Versuche je Code, sonst liesse er sich durchprobieren
                     session(['nemesusworlducp_codefails' => session('nemesusworlducp_codefails', 0) + 1]);
@@ -130,12 +131,12 @@ class LoginController extends Controller
                         session()->forget(['nemesusworlducp_code', 'nemesusworlducp_codetime', 'nemesusworlducp_codeid', 'nemesusworlducp_codeforumaccount', 'nemesusworlducp_codefails']);
                         session(['nemesusworlducp_failedadminlogin' => 3, 'nemesusworlducp_lasttry' => time() + (60 * 5)]);
                     }
-                    session()->flash('error', 'Ungültiger Code!');
+                    session()->flash('error', __('Ungültiger Code!'));
                     return Redirect::back();
                 }
             }
         }
-        return Redirect::back()->with('error', 'Ungültige Interaktion');
+        return Redirect::back()->with('error', __('Ungültige Interaktion'));
     }
 
     public function postLogin(Request $request)
@@ -149,7 +150,7 @@ class LoginController extends Controller
         }
 
         if (session('nemesusworlducp_failedadminlogin') >= 3) {
-            return Redirect::back()->with('error', 'Du bist für den Login temporär gesperrt!');
+            return Redirect::back()->with('error', __('Du bist für den Login temporär gesperrt!'));
         }
 
         if (!empty($request->input('name')) && strlen($request->input('name')) > 2 && strlen($request->input('name')) <= 35 && !empty($request->input('password')) && strlen($request->input('password')) >= 6 && strlen($request->input('password')) <= 35) {
@@ -158,7 +159,7 @@ class LoginController extends Controller
                 $characters = DB::table('characters')->where('closed', 0)->where('userid', Auth::user()->id)->count();
                 if(!$characters)
                 {
-                    session()->flash('error', 'Bitte erstell dir zuerst einen Charakter!');
+                    session()->flash('error', __('Bitte erstell dir zuerst einen Charakter!'));
                     session()->forget('nemesusworlducp_adminlogin');
                     session()->forget('nemesusworlducp_failedadminlogin');
                     session()->forget('nemesusworlducp_lasttry');
@@ -172,13 +173,13 @@ class LoginController extends Controller
                 }
                 if (($checkban && $checkban->identifier != "n/A") || Auth::user()->ban > 0) {
                     if (Auth::user()->ban == 1) {
-                        session()->flash('error', 'Du bist permanent gebannt, Grund: ' . Auth::user()->bantext . "!");
+                        session()->flash('error', __('Du bist permanent gebannt, Grund: :grund!', ['grund' => Auth::user()->bantext]));
                     } else if (Auth::user()->ban > 1) {
-                        session()->flash('error', 'Du bist noch bis zum ' . datum(Auth::user()->ban) . ' Uhr gebannt, Grund: ' . Auth::user()->bantext . "!");
+                        session()->flash('error', __('Du bist noch bis zum :datum Uhr gebannt, Grund: :grund!', ['datum' => datum(Auth::user()->ban), 'grund' => Auth::user()->bantext]));
                     }
                     else
                     {
-                        session()->flash('error', 'Du bist permanent gebannt, bitte melde dich bei uns im Support!');
+                        session()->flash('error', __('Du bist permanent gebannt, bitte melde dich bei uns im Support!'));
                     }
                     $logtext = Auth::user()->name . ' hat versucht sich ins UCP einzuloggen, obwohl er gebannt ist!';
                     DB::table('adminlogs')->insert(array('loglabel' => "ucplog", 'text' => $logtext, 'timestamp' => time(), 'ip' => $_SERVER["REMOTE_ADDR"]));
@@ -192,6 +193,10 @@ class LoginController extends Controller
                     session()->forget('nemesusworlducp_codeforumaccount');
                     Auth::logout();
                     return Redirect::back();
+                }
+                // Auf der Loginseite gewaehlte Sprache uebernehmen (nicht waehrend man im Spiel online ist, das Spiel speichert sie sonst wieder zurueck)
+                if (Sprache::gueltig(session('nw_sprache')) && Auth::user()->online != 1) {
+                    Sprache::speichern(Auth::user()->id, session('nw_sprache'));
                 }
                 DB::table('adminlogs')->insert(array('loglabel' => 'loginlog', 'text' => $name . ' hat sich erfolgreich ins UCP eingeloggt!', 'timestamp' => time(), 'ip' => $_SERVER['REMOTE_ADDR']));
                 session()->forget('nemesusworlducp_failedadminlogin');
@@ -211,6 +216,6 @@ class LoginController extends Controller
         }
         session(['nemesusworlducp_failedadminlogin' => session('nemesusworlducp_failedadminlogin') + 1]);
         session(['nemesusworlducp_lasttry' => time() + (60 * 5)]);
-        return Redirect::back()->with('error', 'Ungültiger Login!');
+        return Redirect::back()->with('error', __('Ungültiger Login!'));
     }
 }

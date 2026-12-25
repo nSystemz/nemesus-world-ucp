@@ -9,7 +9,7 @@
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Geworbene Spieler</div>
+                <div class="card-header">{{ __('Geworbene Spieler') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -20,13 +20,13 @@
                             <div class="col-md-12">
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
-                                        <label for="inputName" class="mt-3">Meine geworbenen Spieler</label>
+                                        <label for="inputName" class="mt-3">{{ __('Meine geworbenen Spieler') }}</label>
                                     <table class="table table-bordered">
                                         <thead class="table-primary">
                                             <tr>
-                                                <th>Name</th>
-                                                <th>Registriert am</th>
-                                                <th>Level</th>
+                                                <th>{{ __('Name') }}</th>
+                                                <th>{{ __('Registriert am') }}</th>
+                                                <th>{{ __('Level') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>

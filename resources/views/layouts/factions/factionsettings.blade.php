@@ -9,20 +9,20 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Fraktionseinstellungen</div>
+                <div class="card-header">{{ __('Fraktionseinstellungen') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
                         <div class="col-md-6">
                             <div class="table-responsive-md mt-2">
-                                <label>Rangnameneinstellungen:</label>
+                                <label>{{ __('Rangnameneinstellungen:') }}</label>
                                 <form class="form-horizontal" method="POST" action="{{ route('factionRangs') }}">
                                     @csrf
                                     <table id="logtable" class="table table-bordered" style="width:100%">
                                         <thead class="table-primary">
                                             <tr>
-                                                <th>Alter Rangname</th>
-                                                <th>Neuer Rangname</th>
+                                                <th>{{ __('Alter Rangname') }}</th>
+                                                <th>{{ __('Neuer Rangname') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -100,22 +100,21 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             </tr>
                                         </tbody>
                                     </table>
-                                    <button type="submit" class="btn btn-block btn-primary mb-2 mt-3">Rangnamen
-                                        aktualisieren</button>
+                                    <button type="submit" class="btn btn-block btn-primary mb-2 mt-3">{{ __('Rangnamen aktualisieren') }}</button>
                                 </form>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="table-responsive-md mt-2">
-                                <label>Lohneinstellungen: (Verf. Lohnbudget: {{$budget->budget}}$)</label>
+                                <label>{{ __('Lohneinstellungen: (Verf. Lohnbudget:') }} {{$budget->budget}}$)</label>
                                 <form class="form-horizontal" method="POST" action="{{ route('factionSalary') }}">
                                     @csrf
                                     <table id="logtable" class="table table-bordered" style="width:100%">
                                         <thead class="table-primary">
                                             <tr>
-                                                <th>Rangname</th>
-                                                <th>Lohn</th>
-                                                <th>Neuer Lohn</th>
+                                                <th>{{ __('Rangname') }}</th>
+                                                <th>{{ __('Lohn') }}</th>
+                                                <th>{{ __('Neuer Lohn') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -205,8 +204,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             </tr>
                                         </tbody>
                                     </table>
-                                    <button type="submit" class="btn btn-block btn-primary mb-2 mt-3">Lohneinstellungen
-                                        aktualisieren</button>
+                                    <button type="submit" class="btn btn-block btn-primary mb-2 mt-3">{{ __('Lohneinstellungen aktualisieren') }}</button>
                                 </form>
                             </div>
                         </div>

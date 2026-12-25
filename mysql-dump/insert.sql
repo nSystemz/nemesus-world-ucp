@@ -3725,6 +3725,7 @@ CREATE TABLE `users` (
   `namechanges` int(3) NOT NULL DEFAULT 0,
   `geworben` varchar(35) NOT NULL DEFAULT 'Keiner',
   `theme` varchar(5) NOT NULL DEFAULT 'dark',
+  `language` varchar(2) NOT NULL DEFAULT 'de',
   `ban` int(11) NOT NULL DEFAULT 0,
   `bantext` varchar(35) NOT NULL DEFAULT 'n/A',
   `admin_rang` varchar(35) NOT NULL DEFAULT 'n/A',

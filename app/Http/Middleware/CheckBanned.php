@@ -22,14 +22,14 @@ class CheckBanned
         if (auth()->check() && (auth()->user()->ban > 0 || auth()->user()->dsgvo_closed == 1))
         {
             HomeController::logoutUser();
-            session()->flash('error', 'Dieser Account ist gesperrt!');
+            session()->flash('error', __('Dieser Account ist gesperrt!'));
             return redirect()->route('login');
         }
         //Charakterlöschung
         if(auth()->user()->selectedcharacter == -1 && auth()->user()->selectedcharacterintern == -1)
         {
             HomeController::logoutUser();
-            session()->flash('error', 'Bitte wähle einen Charakter ingame aus, oder erstelle dir einen!');
+            session()->flash('error', __('Bitte wähle einen Charakter ingame aus, oder erstelle dir einen!'));
             return redirect()->route('login');
         }
         //Forumupdate

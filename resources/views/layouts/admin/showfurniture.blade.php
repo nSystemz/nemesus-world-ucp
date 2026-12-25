@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Möbelinfos</div>
+                <div class="card-header">{{ __('Möbelinfos') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -21,13 +21,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
                                         @if (count($categories))
-                                        <label for="inputName" class="mt-3">Möbelkategorien</label>
+                                        <label for="inputName" class="mt-3">{{ __('Möbelkategorien') }}</label>
                                         <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>
-                                                    <th>ID</th>
-                                                    <th>Name</th>
+                                                    <th>{{ __('ID') }}</th>
+                                                    <th>{{ __('Name') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -42,21 +42,21 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         </div>
                                         @else
                                         <div class="text-center mt-1">
-                                            <h3>Keine Möbelkategorien vorhanden!</h3>
+                                            <h3>{{ __('Keine Möbelkategorien vorhanden!') }}</h3>
                                         </div>
                                         @endif
                                         @if (count($furniture))
-                                        <label for="inputName" class="mt-3">Möbel</label>
+                                        <label for="inputName" class="mt-3">{{ __('Möbel') }}</label>
                                         <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>
-                                                    <th>ID</th>
-                                                    <th>Hash</th>
-                                                    <th>Name</th>
-                                                    <th>Extra</th>
-                                                    <th>Kategorie</th>
-                                                    <th>Preis</th>
+                                                    <th>{{ __('ID') }}</th>
+                                                    <th>{{ __('Hash') }}</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Extra') }}</th>
+                                                    <th>{{ __('Kategorie') }}</th>
+                                                    <th>{{ __('Preis') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -75,7 +75,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         </div>
                                         @else
                                         <div class="text-center mt-1">
-                                            <h3>Keine Möbel vorhanden!</h3>
+                                            <h3>{{ __('Keine Möbel vorhanden!') }}</h3>
                                         </div>
                                         @endif
                                     </div>

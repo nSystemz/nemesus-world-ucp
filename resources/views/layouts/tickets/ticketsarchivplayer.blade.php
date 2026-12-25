@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Ticketarchiv (Die letzten 50 Tickets)</div>
+                <div class="card-header">{{ __('Ticketarchiv (Die letzten 50 Tickets)') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -20,7 +20,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <span class="input-group-text"><i class="fas fa-search"></i></span>
                                 </div>
                                 <input type="text" class="form-control" onkeyup="searchLog()" id="searchtext"
-                                    name="searchtext" placeholder="Suche" maxlength="55">
+                                    name="searchtext" placeholder="{{ __('Suche') }}" maxlength="55">
                             </div>
                             @endif
                             <div class="card card-primary card-outline">
@@ -30,12 +30,12 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         <table id="logtable" class="table table-bordered" style="width:100%">
                                             <thead class="table-primary">
                                                 <tr id="tablehead" class="tablehead">
-                                                    <th>ID</th>
-                                                    <th>Titel</th>
-                                                    <th>Ersteller</th>
-                                                    <th>Bearbeiter</th>
-                                                    <th>Status</th>
-                                                    <th>Erstellungsdatum</th>
+                                                    <th>{{ __('ID') }}</th>
+                                                    <th>{{ __('Titel') }}</th>
+                                                    <th>{{ __('Ersteller') }}</th>
+                                                    <th>{{ __('Bearbeiter') }}</th>
+                                                    <th>{{ __('Status') }}</th>
+                                                    <th>{{ __('Erstellungsdatum') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -62,7 +62,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     </div>
                                     @else
                                     <div class="text-center mt-1">
-                                        <h3>Keine archivierten Tickets gefunden!</h3>
+                                        <h3>{{ __('Keine archivierten Tickets gefunden!') }}</h3>
                                     </div>
                                     @endif
                                 </div>

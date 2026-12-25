@@ -11,14 +11,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Spielersuche</div>
+                <div class="card-header">{{ __('Spielersuche') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
                         <div class="col-md-3">
                             <div class="card card-primary">
                                 <div class="card-header">
-                                    <h3 class="card-title">Charakterinfos</h3>
+                                    <h3 class="card-title">{{ __('Charakterinfos') }}</h3>
                                 </div>
                                 <div class="card-body box-profile">
                                     @if(!empty($characters->screen))
@@ -30,8 +30,8 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <h3 class="profile-username text-center">
                                         {{$characters->name}}</h3>
                                     <p class="text-muted text-center">
-                                        @if($characters->gender == 1) Männlich @else
-                                        Weiblich @endif</p>
+                                        @if($characters->gender == 1) {{ __('Männlich') }} @else
+                                        {{ __('Weiblich') }} @endif</p>
                                     <p class="text-muted text-center">
                                         {{ FunctionsController::getFraktionsName($characters->faction) }}
                                         -
@@ -40,17 +40,17 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item ">
 
-                                            <b>Alter</b> <a class="float-right">{{$characters->birth}}
-                                                J.</a>
+                                            <b>{{ __('Alter') }}</b> <a class="float-right">{{$characters->birth}}
+                                                {{ __('J.') }}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Größe</b> <a class="float-right">{{$characters->size}}</a>
+                                            <b>{{ __('Größe') }}</b> <a class="float-right">{{$characters->size}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Augenfarbe</b> <a class="float-right">{{$characters->eyecolor}}</a>
+                                            <b>{{ __('Augenfarbe') }}</b> <a class="float-right">{{$characters->eyecolor}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Job</b> <a
+                                            <b>{{ __('Job') }}</b> <a
                                                 class="float-right">{{ FunctionsController::getJobName($characters->job) }}</a>
                                         </li>
                                         @php
@@ -62,13 +62,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 <strong class="float-right">
                                                     <i class="fas fa-id-card-alt" style="color:green;font-size: 16px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Personalausweis"></i>
+                                                        title="{{ __('Personalausweis') }}"></i>
                                                 </strong>
                                                 <strong class="float-right">
                                                     @if($licenses[0] == 1)
                                                     <i class="fas fa-car" style="color:green;font-size: 16px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Führerschein"></i>
+                                                        title="{{ __('Führerschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[0] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
@@ -77,14 +77,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-car" style="color:red;font-size: 16px"
-                                                    data-toggle="tooltip" data-placement="top" title="Führerschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Führerschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[1] == 1)
                                                     <i class="fas fa-motorcycle" style="color:green;font-size: 16px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Motorradschein"></i>
+                                                        title="{{ __('Motorradschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[1] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 16px"
@@ -94,14 +94,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 @else
                                                 <i class="fas fa-motorcycle" style="color:red;font-size: 16px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Motorradschein"></i>
+                                                    title="{{ __('Motorradschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[2] == 1)
                                                     <i class="fas fa-truck" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Truckerschein"></i>
+                                                        title="{{ __('Truckerschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[2] > 3)
                                                 <i class="fas fa-truck" style="color:#b4dd20;font-size: 15px"
@@ -111,14 +111,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 @else
                                                 <i class="fas fa-truck" style="color:red;font-size: 15px"
                                                     data-toggle="tooltip" data-placement="top"
-                                                    title="Truckerschein"></i>
+                                                    title="{{ __('Truckerschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[3] == 1)
                                                     <i class="fas fa-ship" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Bootsschein"></i>
+                                                        title="{{ __('Bootsschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[3] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
@@ -127,14 +127,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-ship" style="color:red;font-size: 15px"
-                                                    data-toggle="tooltip" data-placement="top" title="Bootsschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Bootsschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[4] == 1)
                                                     <i class="fas fa-plane" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Flugschein"></i>
+                                                        title="{{ __('Flugschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[4] > 1)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
@@ -143,14 +143,14 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-plane" style="color:red;font-size: 15px"
-                                                    data-toggle="tooltip" data-placement="top" title="Flugschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Flugschein') }}"></i>
                                                 </strong>
                                                 @endif
                                                 <strong class="float-right">
                                                     @if($licenses[5] == 1)
                                                     <i class="fas fa-credit-card" style="color:green;font-size: 15px"
                                                         data-toggle="tooltip" data-placement="top"
-                                                        title="Waffenschein"></i>
+                                                        title="{{ __('Waffenschein') }}"></i>
                                                 </strong>
                                                 @elseif($licenses[5] > 3)
                                                 <i class="fas fa-credit-card" style="color:#b4dd20;font-size: 15px"
@@ -159,7 +159,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </strong>
                                                 @else
                                                 <i class="fas fa-credit-card" style="color:red;font-size: 15px"
-                                                    data-toggle="tooltip" data-placement="top" title="Waffenschein"></i>
+                                                    data-toggle="tooltip" data-placement="top" title="{{ __('Waffenschein') }}"></i>
                                                 </strong>
                                                 @endif
                                             </div>
@@ -169,23 +169,23 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                             </div>
                             <div class="card card-primary">
                                 <div class="card-header">
-                                    <h3 class="card-title">Sonstige Informationen</h3>
+                                    <h3 class="card-title">{{ __('Sonstige Informationen') }}</h3>
                                 </div>
                                 <div class="card-body">
-                                    <strong><i class="fas fa-book mr-1"></i> Abschluss</strong>
+                                    <strong><i class="fas fa-book mr-1"></i> {{ __('Abschluss') }}</strong>
                                     <p class="text-muted">
                                         {{$characters->education}}
                                     </p>
                                     <hr>
-                                    <strong><i class="fas fa-map-marker-alt mr-1"></i> Herkunft</strong>
+                                    <strong><i class="fas fa-map-marker-alt mr-1"></i> {{ __('Herkunft') }}</strong>
                                     <p class="text-muted">{{$characters->origin}}</p>
                                     <hr>
-                                    <strong><i class="fas fa-pencil-alt mr-1"></i> Besondere Fähigkeiten</strong>
+                                    <strong><i class="fas fa-pencil-alt mr-1"></i> {{ __('Besondere Fähigkeiten') }}</strong>
                                     <p class="text-muted">
                                         <span class="tag tag-info">{{$characters->skills}}</span>
                                     </p>
                                     <hr>
-                                    <strong><i class="far fa-file-alt mr-1"></i> Aussehen</strong>
+                                    <strong><i class="far fa-file-alt mr-1"></i> {{ __('Aussehen') }}</strong>
                                     <p class="text-muted">{{$characters->appearance}}
                                     </p>
                                 </div>
@@ -196,10 +196,10 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <div class="card-header p-2">
                                     <ul class="nav nav-pills">
                                         <li class="nav-item"><a class="nav-link active" href="#activity"
-                                                data-toggle="tab">Weitere Infos</a></li>
+                                                data-toggle="tab">{{ __('Weitere Infos') }}</a></li>
                                         @if (count($timeline))
                                         <li class="nav-item"><a class="nav-link" href="#timeline"
-                                                data-toggle="tab">Ereignisse</a></li>
+                                                data-toggle="tab">{{ __('Ereignisse') }}</a></li>
                                         @endif
                                     </ul>
                                 </div>
@@ -208,36 +208,35 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         <div class="active tab-pane" id="activity">
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 @if($user->ban != 0)
-                                                <span class="alert-danger mb-2 text-center">Dieser Spieler ist
-                                                    <strong>gebannt</strong>!</span>
+                                                <span class="alert-danger mb-2 text-center">{{ __('Dieser Spieler ist') }}
+                                                    <strong>{{ __('gebannt') }}</strong>!</span>
                                                 @endif
                                             </div>
                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                 @if($inaktiv)
-                                                <span class="alert-warning mb-2 text-center">Dieser Spieler ist noch vom
-                                                    <strong>{{datum($inaktiv->date1, false)}}</strong> bis zum
-                                                    <strong>{{datum($inaktiv->date2, false)}}</strong> als
-                                                    inaktiv gemeldet!</span>
+                                                <span class="alert-warning mb-2 text-center">{{ __('Dieser Spieler ist noch vom') }}
+                                                    <strong>{{datum($inaktiv->date1, false)}}</strong> {{ __('bis zum') }}
+                                                    <strong>{{datum($inaktiv->date2, false)}}</strong> {{ __('als inaktiv gemeldet!') }}</span>
                                                 @endif
                                             </div>
                                             <ul class="list-group list-group-bordered mb-3">
                                                 <li class="list-group-item">
-                                                    <b>Account-ID</b> <a class="float-right">
+                                                    <b>{{ __('Account-ID') }}</b> <a class="float-right">
                                                         {{$user->id}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Accountname</b> <a class="float-right">{{$user->name}}</a>
+                                                    <b>{{ __('Accountname') }}</b> <a class="float-right">{{$user->name}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Status</b>
+                                                    <b>{{ __('Status') }}</b>
                                                     @if ($user->online == 1)
-                                                    <a class="float-right" style="color:green">Online</a>
+                                                    <a class="float-right" style="color:green">{{ __('Online') }}</a>
                                                     @else
-                                                    <a class="float-right" style="color:red">Offline</a>
+                                                    <a class="float-right" style="color:red">{{ __('Offline') }}</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Level</b> <a class="float-right"><span
+                                                    <b>{{ __('Level') }}</b> <a class="float-right"><span
                                                             id="level">{{$user->level}}</span></a>
                                                     <div class="progress progress-sm active level-bar" id="level-bar">
                                                         <div class="progress-bar progress-bar-success progress-bar-striped"
@@ -247,50 +246,50 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     </div>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Spielstunden</b> <a class="float-right">{{$user->play_time}}</a>
+                                                    <b>{{ __('Spielstunden') }}</b> <a class="float-right">{{$user->play_time}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Erfahrungspunkte</b> <a class="float-right"><span
+                                                    <b>{{ __('Erfahrungspunkte') }}</b> <a class="float-right"><span
                                                             id="play_points">{{$user->play_points}}</span></a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Kills</b> <a class="float-right">{{$user->kills}}</a>
+                                                    <b>{{ __('Kills') }}</b> <a class="float-right">{{$user->kills}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Tode</b> <a class="float-right">{{$user->deaths}}</a>
+                                                    <b>{{ __('Tode') }}</b> <a class="float-right">{{$user->deaths}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     @if($user->deaths > 0)
-                                                    <b>K/D</b> <a class="float-right">{{$user->kills/$user->deaths}}</a>
+                                                    <b>{{ __('K/D') }}</b> <a class="float-right">{{$user->kills/$user->deaths}}</a>
                                                     @else
-                                                    <b>K/D</b> <a class="float-right">0</a>
+                                                    <b>{{ __('K/D') }}</b> <a class="float-right">0</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Verbrechen</b> <a class="float-right">{{$user->crimes}}</a>
+                                                    <b>{{ __('Verbrechen') }}</b> <a class="float-right">{{$user->crimes}}</a>
                                                 </li>
                                                 <li class="list-group-item">
                                                     @if($user->premium == 1 && $user->premium_time > time())
-                                                    <b><span style="color:#bf8970">Premium</span></b>
+                                                    <b><span style="color:#bf8970">{{ __('Premium') }}</span></b>
                                                     <a class="float-right">{{datum($user->premium_time)}}
                                                     </a>
                                                     @elseif($user->premium == 2 && $user->premium_time > time())
-                                                    <b><span style="color:#c0c0c0">Premium</span></b>
+                                                    <b><span style="color:#c0c0c0">{{ __('Premium') }}</span></b>
                                                     <a
                                                         class="float-right">{{datum($user->premium_time)}}</a>
                                                     @elseif($user->premium == 3 && $user->premium_time > time())
-                                                    <b><span style="color:#ffd700">Premium</span></b> <a
+                                                    <b><span style="color:#ffd700">{{ __('Premium') }}</span></b> <a
                                                         class="float-right">{{datum($user->premium_time)}}</a>
                                                     @else
-                                                    <b>Premium</b> <a class="float-right">Nein</a>
+                                                    <b>{{ __('Premium') }}</b> <a class="float-right">{{ __('Nein') }}</a>
                                                     @endif
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Letzter Login</b> <a
+                                                    <b>{{ __('Letzter Login') }}</b> <a
                                                         class="float-right">{{datum($user->last_login)}}</a>
                                                 </li>
                                                 <li class="list-group-item">
-                                                    <b>Registriert seit</b> <a
+                                                    <b>{{ __('Registriert seit') }}</b> <a
                                                         class="float-right">{{datum($user->last_login)}}</a>
                                                 </li>
                                             </ul>

@@ -144,6 +144,11 @@ body:not(.dark-mode) img[src*="fleeca"], body:not(.dark-mode) img[src*="maze"] {
 .nw-auto i { position: absolute; left: 96%; bottom: -8px; width: 270px; height: 46px; background: linear-gradient(90deg, rgba(255, 226, 160, .42), rgba(255, 226, 160, 0)); clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 60%); }
 .nw-rad { transform-box: fill-box; transform-origin: center; animation: nw-rad .7s linear infinite; }
 .nw-buehne .nw-tafel { position: relative; }
+/* Sprachauswahl auf Login und den anderen Seiten vor dem Login */
+.nw-sprachen { position: absolute; top: .75rem; right: .9rem; display: flex; gap: .25rem; }
+.nw-sprachen a { padding: .15rem .45rem; border-radius: 6px; border: 1px solid transparent; color: var(--nw-soft); font: 600 .75rem 'Montserrat', sans-serif; text-decoration: none; letter-spacing: .05em; }
+.nw-sprachen a:hover { color: #fff; border-color: var(--nw-line); }
+.nw-sprachen a.aktiv { color: #fff; background: var(--nw-button); }
 @keyframes nw-fahrt { from { transform: translateX(-420px); } to { transform: translateX(calc(100vw + 20px)); } }
 @keyframes nw-rad { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .nw-auto { animation: none; left: 8vw; } .nw-rad { animation: none; } }

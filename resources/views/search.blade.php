@@ -7,14 +7,14 @@
     <div class="col-md-12 mt-1">
         <div class="box box-default">
             <div class="card card-primary card-outline">
-                <div class="card-header">Suchanfrage</div>
+                <div class="card-header">{{ __('Suchanfrage') }}</div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
                             @include("layouts.template-parts.alert")
                             <div class="card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Gefundene Charaktere:</h3>
+                                    <h3 class="card-title">{{ __('Gefundene Charaktere:') }}</h3>
                                 </div>
                                 <div class="card-body p-0">
                                     <ul class="users-list clearfix">
@@ -36,17 +36,17 @@
                                             @endif
                                             @if ($data->ucp_privat == 1)
                                             <a class="users-list-name" href="#"><span
-                                                    class="badge badge-danger">Privat</span></a>
+                                                    class="badge badge-danger">{{ __('Privat') }}</span></a>
                                             @else
                                             <a class="users-list-name" href="#"><span
-                                                    class="badge badge-primary">Öffentlich</span></a>
+                                                    class="badge badge-primary">{{ __('Öffentlich') }}</span></a>
                                             @endif
                                         </li>
                                         @endif
                                         @endforeach
                                         @else
                                         <div class="col-md-12 mt-2 text-center">
-                                            <h3 class="mt-2">Keine Suchergebnisse gefunden!</h3>
+                                            <h3 class="mt-2">{{ __('Keine Suchergebnisse gefunden!') }}</h3>
                                         </div>
                                         @endif
                                     </ul>

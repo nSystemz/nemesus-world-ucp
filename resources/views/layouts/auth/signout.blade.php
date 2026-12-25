@@ -6,18 +6,17 @@
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Logout</div>
+                <div class="card-header">{{ __('Logout') }}</div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <div style="display: flex; justify-content: center; align-items: center;">
-                                    <h5 class="text-center">Möchtest du dich wirklich ausloggen? Damit werden alle
-                                        temporär gespeicherten Interaktionen gelöscht!</h5>
+                                    <h5 class="text-center">{{ __('Möchtest du dich wirklich ausloggen? Damit werden alle temporär gespeicherten Interaktionen gelöscht!') }}</h5>
                                 </div>
                                 <div class="input-group input-group">
-                                    <button type="submit" class="btn btn-block btn-danger mt-3">Logout</button>
+                                    <button type="submit" class="btn btn-block btn-danger mt-3">{{ __('Logout') }}</button>
                                 </div>
                             </form>
                         </div>

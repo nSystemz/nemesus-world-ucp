@@ -5,17 +5,17 @@
 <!-- Bei Fragen gerne an info@nemesus.de wenden! -->
 
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nemesus World | User Control Panel by Nemesus.de</title>
+    <title>{{ __('Nemesus World | User Control Panel by Nemesus.de') }}</title>
     <link rel="icon" type="image/png" href="{{asset('images/favicon.ico')}}" />
     @include('layouts.template-parts.head-scripts')
 </head>
 <body class="hold-transition sidebar-mini{{ Auth::user()->theme == 'light' ? '' : ' dark-mode' }}">
     <div class="preloader flex-column justify-content-center align-items-center">
-        <img class="animation__wobble" src="/images/logoklein.png" alt="Nemesus World" height="70">
+        <img class="animation__wobble" src="/images/logoklein.png" alt="{{ __('Nemesus World') }}" height="70">
     </div>
     <div class="wrapper">
         @include('layouts.template-parts.navbar')

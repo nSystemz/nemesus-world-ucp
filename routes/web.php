@@ -10,7 +10,9 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('ho
 //Auth routes like login
 Route::get('/login', [App\Http\Controllers\LoginController::class, 'login'])->name('login');
 Route::post('/login', [App\Http\Controllers\LoginController::class, 'postLogin'])->name('postLogin');
-Route::post('/logout', [App\Http\Controllers\LoginController::class, 'logout'])->name('logout');
+Route::get('/sprache/{sprache}', [App\Http\Controllers\SpracheController::class, 'wechseln'])->name('spracheLink');
+Route::post('/sprache', [App\Http\Controllers\SpracheController::class, 'wechseln'])->name('changeLanguage');
+Route::post('/logout',[App\Http\Controllers\LoginController::class, 'logout'])->name('logout');
 Route::get('/twoFactor', [App\Http\Controllers\HomeController::class, 'twoFactor'])->name('twoFactor');
 Route::post('/postTwoFactor', [App\Http\Controllers\HomeController::class, 'postTwoFactor'])->name('postTwoFactor');
 Route::post('/postDeleteTwoFactor', [App\Http\Controllers\HomeController::class, 'postDeleteTwoFactor'])->name('postDeleteTwoFactor');

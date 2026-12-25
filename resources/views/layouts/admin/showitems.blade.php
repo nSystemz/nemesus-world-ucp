@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Items</div>
+                <div class="card-header">{{ __('Items') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -21,26 +21,26 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
                                         @if (count($items))
-                                        <label for="inputName" class="mt-3">Items</label>
+                                        <label for="inputName" class="mt-3">{{ __('Items') }}</label>
                                         <div class="input-group mb-3 mt-3">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fas fa-search"></i></span>
                                             </div>
                                             <input type="text" class="form-control" onkeyup="searchLog()" id="searchtext"
-                                                name="searchtext" placeholder="Suche" maxlength="55">
+                                                name="searchtext" placeholder="{{ __('Suche') }}" maxlength="55">
                                         </div>
                                         <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>
-                                                    <th>Item-ID</th>
-                                                    <th>Besitzer</th>
-                                                    <th>Identifizierer</th>
-                                                    <th>Itemname</th>
-                                                    <th>Menge</th>
-                                                    <th>Gewicht</th>
-                                                    <th>Position</th>
-                                                    <th>Letztes Update</th>
+                                                    <th>{{ __('Item-ID') }}</th>
+                                                    <th>{{ __('Besitzer') }}</th>
+                                                    <th>{{ __('Identifizierer') }}</th>
+                                                    <th>{{ __('Itemname') }}</th>
+                                                    <th>{{ __('Menge') }}</th>
+                                                    <th>{{ __('Gewicht') }}</th>
+                                                    <th>{{ __('Position') }}</th>
+                                                    <th>{{ __('Letztes Update') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="logtable">
@@ -51,21 +51,21 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     @if($data->ownerid != -1)
                                                         <td>{{FunctionsController::getCharacterName($data->ownerid)}}</td>
                                                     @else
-                                                        <td>Kein Besitzer</td>
+                                                        <td>{{ __('Kein Besitzer') }}</td>
                                                     @endif
                                                     @if(str_contains($data->owneridentifier,"evidence"))
-                                                    <td>Asservatenkammer</td>
+                                                    <td>{{ __('Asservatenkammer') }}</td>
                                                     @else
                                                         <td>{{$data->owneridentifier}}</td>
                                                     @endif
                                                     <td>{{$data->description}} @if($data->props != "n/A" && strlen($data->props) > 5)<br/><span
                                                         class="badge badge-dark">{{$data->props}}</span>@endif</td>
-                                                    <td>{{$data->amount}}x</td>
-                                                    <td>{{FunctionsController::countItemWeight($data)}}g</td>
+                                                    <td>{{$data->amount}}{{ __('x') }}</td>
+                                                    <td>{{FunctionsController::countItemWeight($data)}}{{ __('g') }}</td>
                                                     @if($data->posx)
                                                     <td>{{$data->posx}}, {{$data->posy}}, {{$data->posz}}, {{$data->dimension}}</td>
                                                     @else
-                                                    <td>Keine Position</td>
+                                                    <td>{{ __('Keine Position') }}</td>
                                                     @endif
                                                     <td>{{datum($data->lastupdate, false)}}</td>
                                                 </tr>
@@ -75,21 +75,21 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     @if($data->ownerid != -1)
                                                         <td>{{FunctionsController::getCharacterName($data->ownerid)}}</td>
                                                     @else
-                                                        <td>Kein Besitzer</td>
+                                                        <td>{{ __('Kein Besitzer') }}</td>
                                                     @endif
                                                     @if(str_contains($data->owneridentifier,"Furniture-"))
-                                                        <td>Furniture</td>
+                                                        <td>{{ __('Furniture') }}</td>
                                                     @else
                                                         <td>{{$data->owneridentifier}}</td>
                                                     @endif
                                                     <td>{{$data->description}} @if($data->props != "n/A" && strlen($data->props) > 5)<br/><span
                                                         class="badge badge-dark">{{$data->props}}</span>@endif</td>
-                                                    <td>{{$data->amount}}x</td>
-                                                    <td>{{$data->amount*$data->weight}}g</td>
+                                                    <td>{{$data->amount}}{{ __('x') }}</td>
+                                                    <td>{{$data->amount*$data->weight}}{{ __('g') }}</td>
                                                     @if($data->posx)
                                                     <td>{{$data->posx}}, {{$data->posy}}, {{$data->posz}}, {{$data->dimension}}</td>
                                                     @else
-                                                    <td>Keine Position</td>
+                                                    <td>{{ __('Keine Position') }}</td>
                                                     @endif
                                                     <td>{{datum($data->lastupdate, false)}}</td>
                                                 </tr>
@@ -100,7 +100,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         </div>
                                         @else
                                         <div class="text-center mt-1">
-                                            <h3>Keine Items vorhanden!</h3>
+                                            <h3>{{ __('Keine Items vorhanden!') }}</h3>
                                         </div>
                                         @endif
                                     </div>

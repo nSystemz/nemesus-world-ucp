@@ -10,7 +10,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Onlinebanking - <span
+                <div class="card-header">{{ __('Onlinebanking -') }} <span
                         class="badge badge-info right">{{$bank->banknumber}}</span> <span
                         class="badge badge-info right">{{$bank->bankvalue}}$</span></div>
                 <div class="card-body">
@@ -30,11 +30,11 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <div class="card-header p-2">
                                         <ul class="nav nav-pills">
                                             <li class="nav-item"><a class="nav-link active" href="#bankpost"
-                                                    data-toggle="tab">Überweisung</a></li>
+                                                    data-toggle="tab">{{ __('Überweisung') }}</a></li>
                                             <li class="nav-item"><a class="nav-link" href="#standingorder"
-                                                    data-toggle="tab">Daueraufträge</a></li>
+                                                    data-toggle="tab">{{ __('Daueraufträge') }}</a></li>
                                             <li class="nav-item"><a class="nav-link" href="#bankfile"
-                                                    data-toggle="tab">Kontoauszug</a></li>
+                                                    data-toggle="tab">{{ __('Kontoauszug') }}</a></li>
                                         </ul>
                                     </div>
                                     <div class="card-body">
@@ -43,57 +43,55 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 <form method="POST" action="{{ route('transfer') }}">
                                                     @csrf
                                                     <div class="form-group">
-                                                        <label>Empfängerkonto</label>
+                                                        <label>{{ __('Empfängerkonto') }}</label>
                                                         <input type="hidden" class="form-control" name="von"
                                                         id="von" value="{{$bank->banknumber}}"
                                                         maxlength="20" autocomplete="off">
                                                         <input type="text" class="form-control" name="empfänger"
-                                                            id="empfänger" value="SA3701-" placeholder="Kontonummer"
+                                                            id="empfänger" value="SA3701-" placeholder="{{ __('Kontonummer') }}"
                                                             maxlength="20" autocomplete="off">
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Betrag in $</label>
+                                                        <label>{{ __('Betrag in $') }}</label>
                                                         <input type="text" class="form-control" name="betrag"
                                                             name="betrag" id="betrag" placeholder="500" maxlength="10"
                                                             autocomplete="off">
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Verwendungszweck</label>
+                                                        <label>{{ __('Verwendungszweck') }}</label>
                                                         <input type="text" autocomplete="off" class="form-control"
                                                             name="verwendungszweck" id="verwendungszweck"
-                                                            placeholder="Hausverkauf" maxlength="64">
+                                                            placeholder="{{ __('Hausverkauf') }}" maxlength="64">
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Bankpin</label>
+                                                        <label>{{ __('Bankpin') }}</label>
                                                         <input type="password" autocomplete="off" class="form-control"
-                                                            name="bankpin" id="bankpin" placeholder="Pin" maxlength="4">
+                                                            name="bankpin" id="bankpin" placeholder="{{ __('Pin') }}" maxlength="4">
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Dauerauftrag? (Für einen Dauerauftrag, die Anzahl der
-                                                            Tage in das Feld schreiben!)</label>
+                                                        <label>{{ __('Dauerauftrag? (Für einen Dauerauftrag, die Anzahl der Tage in das Feld schreiben!)') }}</label>
                                                         <input type="text" class="form-control" name="tage" id="tage"
                                                             placeholder="0" maxlength="3" autocomplete="off">
                                                     </div>
                                                     <button type="submit"
-                                                        class="btn btn-block btn-primary btn-lg">Überweisung
-                                                        tätigen</button>
+                                                        class="btn btn-block btn-primary btn-lg">{{ __('Überweisung tätigen') }}</button>
                                                 </form>
                                             </div>
                                             <div class="tab-pane" id="standingorder">
                                                 <div class="card card-primary card-outline">
                                                     <div class="card-body">
                                                 @if (count($standingorder))
-                                                <label>Daueraufträge:</label>
+                                                <label>{{ __('Daueraufträge:') }}</label>
                                                 <div class="table-responsive-md">
                                                     <table class="table table-bordered">
                                                         <thead class="table-primary">
                                                             <tr>
-                                                                <th>Sender</th>
-                                                                <th>Empfänger</th>
-                                                                <th>Verwendungszweck</th>
-                                                                <th>Betrag</th>
-                                                                <th>Alle x Tage</th>
-                                                                <th>Datum</th>
+                                                                <th>{{ __('Sender') }}</th>
+                                                                <th>{{ __('Empfänger') }}</th>
+                                                                <th>{{ __('Verwendungszweck') }}</th>
+                                                                <th>{{ __('Betrag') }}</th>
+                                                                <th>{{ __('Alle x Tage') }}</th>
+                                                                <th>{{ __('Datum') }}</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -106,7 +104,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                                 <td>{{$dataso->banktext}}</td>
                                                                 <td><span
                                                                     class="badge badge-success right">{{$dataso->bankvalue}}$</span></td>
-                                                                <td>{{$dataso->days}} Tage/e</td>
+                                                                <td>{{$dataso->days}} {{ __('Tage/e') }}</td>
                                                                 <td>{{datum($dataso->timestamp)}}
                                                                 </td>
                                                                 @endforeach
@@ -116,7 +114,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 </div>
                                                 @else
                                                 <div class="text-center mt-1">
-                                                    <h3>Keine Daueraufträge vorhanden!</h3>
+                                                    <h3>{{ __('Keine Daueraufträge vorhanden!') }}</h3>
                                                 </div>
                                                 @endif
                                                     </div>
@@ -128,17 +126,17 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                         <div class="tab-content">
                                                             @if (count($bankfiles) || count($banksettings))
                                                             @if(count($bankfiles))
-                                                            <label>Kontoauszüge:</label>
+                                                            <label>{{ __('Kontoauszüge:') }}</label>
                                                             <div class="table-responsive-md">
                                                                 <table class="table table-bordered">
                                                                     <thead class="table-primary">
                                                                         <tr>
-                                                                            <th>Sender</th>
-                                                                            <th>Empfänger</th>
-                                                                            <th>Verwendungszweck</th>
-                                                                            <th>Betrag</th>
-                                                                            <th>Datum</th>
-                                                                            <th>Aktion</th>
+                                                                            <th>{{ __('Sender') }}</th>
+                                                                            <th>{{ __('Empfänger') }}</th>
+                                                                            <th>{{ __('Verwendungszweck') }}</th>
+                                                                            <th>{{ __('Betrag') }}</th>
+                                                                            <th>{{ __('Datum') }}</th>
+                                                                            <th>{{ __('Aktion') }}</th>
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
@@ -154,11 +152,11 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                                             </td>
                                                                             @if($data2->bankto != $bank->banknumber)
                                                                             <td><span
-                                                                                class="badge badge-info right">Gesendet</span>
+                                                                                class="badge badge-info right">{{ __('Gesendet') }}</span>
                                                                         </td>
                                                                             @else
                                                                             <td><span
-                                                                                class="badge badge-info right">Empfangen</span>
+                                                                                class="badge badge-info right">{{ __('Empfangen') }}</span>
                                                                         </td>
                                                                             @endif
                                                                         </tr>
@@ -168,15 +166,15 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                             </div>
                                                             @endif
                                                             @if(count($banksettings))
-                                                            <label>Bankaktionen:</label>
+                                                            <label>{{ __('Bankaktionen:') }}</label>
                                                             <div class="table-responsive-md">
                                                                 <table class="table table-bordered">
                                                                     <thead class="table-primary">
                                                                         <tr>
-                                                                            <th>Aktion</th>
-                                                                            <th>Betrag</th>
-                                                                            <th>Name</th>
-                                                                            <th>Datum</th>
+                                                                            <th>{{ __('Aktion') }}</th>
+                                                                            <th>{{ __('Betrag') }}</th>
+                                                                            <th>{{ __('Name') }}</th>
+                                                                            <th>{{ __('Datum') }}</th>
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
@@ -197,7 +195,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                             @endif
                                                             @else
                                                             <div class="text-center mt-1">
-                                                                <h3>Keine Kontoauszüge vorhanden!</h3>
+                                                                <h3>{{ __('Keine Kontoauszüge vorhanden!') }}</h3>
                                                             </div>
                                                             @endif
                                                         </div>

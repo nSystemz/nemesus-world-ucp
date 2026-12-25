@@ -10,7 +10,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Onlinebanking</div>
+                <div class="card-header">{{ __('Onlinebanking') }}</div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
@@ -19,7 +19,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 @include("layouts.template-parts.alert")
                                 <div class="card card-primary card-outline">
                                     <div class="card-body">
-                                        <label>Kontoauswahl</label>
+                                        <label>{{ __('Kontoauswahl') }}</label>
                                         @php
                                         $defaultkonto =
                                         FunctionsController::GetDefaultKonto(Auth::user()->selectedcharacterintern);
@@ -32,7 +32,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                 name="banknumber" value="{{$data->banknumber}}">{{$data->banknumber}}
                                                 -
                                                 {{$data->bankvalue}}$ <span
-                                                    class="badge badge-primary">Standardkonto</span></button>
+                                                    class="badge badge-primary">{{ __('Standardkonto') }}</span></button>
                                             @else
                                             <button type="submit" class="btn btn-block btn-secondary mb-3"
                                                 id="banknumber" name="banknumber"

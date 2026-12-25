@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Meine Tickets</div>
+                <div class="card-header">{{ __('Meine Tickets') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -20,7 +20,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <span class="input-group-text"><i class="fas fa-search"></i></span>
                                 </div>
                                 <input type="text" class="form-control" onkeyup="searchLog()" id="searchtext"
-                                    name="searchtext" placeholder="Suche" maxlength="55">
+                                    name="searchtext" placeholder="{{ __('Suche') }}" maxlength="55">
                             </div>
                             @endif
                             <div class="card card-primary card-outline">
@@ -31,13 +31,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             style="width:100%">
                                             <thead class="table-primary">
                                                 <tr id="tablehead" class="tablehead">
-                                                    <th>ID</th>
-                                                    <th>Titel</th>
-                                                    <th>Prio</th>
-                                                    <th>Ersteller</th>
-                                                    <th>Bearbeiter</th>
-                                                    <th>Status</th>
-                                                    <th>Erstellungsdatum</th>
+                                                    <th>{{ __('ID') }}</th>
+                                                    <th>{{ __('Titel') }}</th>
+                                                    <th>{{ __('Prio') }}</th>
+                                                    <th>{{ __('Ersteller') }}</th>
+                                                    <th>{{ __('Bearbeiter') }}</th>
+                                                    <th>{{ __('Status') }}</th>
+                                                    <th>{{ __('Erstellungsdatum') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -48,11 +48,11 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                             style="color:rgba(255, 255, 255, 0.685)">{{$data->title}}</a>
                                                     </td>
                                                     @if($data->prio == 'low')
-                                                    <td><span class="badge bg-primary ml-1">Niedrig</span></td>
+                                                    <td><span class="badge bg-primary ml-1">{{ __('Niedrig') }}</span></td>
                                                     @elseif ($data->prio == 'middle')
-                                                    <td><span class="badge bg-warning ml-1">Mittel</span></td>
+                                                    <td><span class="badge bg-warning ml-1">{{ __('Mittel') }}</span></td>
                                                     @else
-                                                    <td><span class="badge bg-danger ml-1">Hoch</span></td>
+                                                    <td><span class="badge bg-danger ml-1">{{ __('Hoch') }}</span></td>
                                                     @endif
                                                     <td>{{FunctionsController::getUserName($data->userid)}}</td>
                                                     <td>{{FunctionsController::getUserNameTicket($data->admin)}}</td>
@@ -66,7 +66,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         </table>
                                         @else
                                         <div class="text-center">
-                                            <h3>Keine Tickets vorhanden!</h3>
+                                            <h3>{{ __('Keine Tickets vorhanden!') }}</h3>
                                         </div>
                                         @endif
                                     </div>

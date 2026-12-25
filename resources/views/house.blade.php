@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Hausverwaltung</div>
+                <div class="card-header">{{ __('Hausverwaltung') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -25,35 +25,35 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     @if($data->housegroup > -1)<strong><p class="text-muted text-center">
                                         {{FunctionsController::getGroupName($data->housegroup)}}</p></strong>@endif
                                     <p class="text-muted text-center">
-                                        <strong>Aktueller Preis: {{$data->price}}$</strong></p>
+                                        <strong>{{ __('Aktueller Preis:') }} {{$data->price}}$</strong></p>
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item">
-                                            <b>Besitzer</b> <a class="float-right"> {{$data->owner}}</a>
+                                            <b>{{ __('Besitzer') }}</b> <a class="float-right"> {{$data->owner}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Türen</b> <a class="float-right"> @if($data->locked == 0) <span
-                                                    style="color:green">Offen</span> @endif @if($data->locked == 1)
-                                                <span style="color:red">Geschlossen</span> @endif</a>
+                                            <b>{{ __('Türen') }}</b> <a class="float-right"> @if($data->locked == 0) <span
+                                                    style="color:green">{{ __('Offen') }}</span> @endif @if($data->locked == 1)
+                                                <span style="color:red">{{ __('Geschlossen') }}</span> @endif</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Klingelschild</b> <a class="float-right"> @if($data->noshield == 0) <span
-                                                    style="color:green">Ja</span> @endif @if($data->noshield == 1)
-                                                <span style="color:red">Nein</span> @endif</a>
+                                            <b>{{ __('Klingelschild') }}</b> <a class="float-right"> @if($data->noshield == 0) <span
+                                                    style="color:green">{{ __('Ja') }}</span> @endif @if($data->noshield == 1)
+                                                <span style="color:red">{{ __('Nein') }}</span> @endif</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Straße</b> <a class="float-right"> {{$data->streetname}}</a>
+                                            <b>{{ __('Straße') }}</b> <a class="float-right"> {{$data->streetname}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Hausnummer</b> <a class="float-right"> {{$data->id}}</a>
+                                            <b>{{ __('Hausnummer') }}</b> <a class="float-right"> {{$data->id}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Energielieferant</b> <a class="float-right"> {{ FunctionsController::getElecName($data->elec) }}</a>
+                                            <b>{{ __('Energielieferant') }}</b> <a class="float-right"> {{ FunctionsController::getElecName($data->elec) }}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Mieter</b> <a class="float-right"> {{$data->tenants}}</a>
+                                            <b>{{ __('Mieter') }}</b> <a class="float-right"> {{$data->tenants}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Mietpreis</b> <a class="float-right"> {{$data->rental}}$</a>
+                                            <b>{{ __('Mietpreis') }}</b> <a class="float-right"> {{$data->rental}}$</a>
                                         </li>
                                         @php
                                         $classify = DB::table('houseinteriors')->where('id', $data->interior)
@@ -81,19 +81,19 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         }
                                         @endphp
                                         <li class="list-group-item">
-                                            <b>Interior</b> <a class="float-right">{{$classCheck}} - {{$data->interior}}</a>
+                                            <b>{{ __('Interior') }}</b> <a class="float-right">{{$classCheck}} - {{$data->interior}}</a>
                                         </li>
                                         @if($data->housegroup > -1)
                                         <li class="list-group-item">
-                                            <b>Produkte</b> <a class="float-right">{{$data->stock}}/3500</a>
+                                            <b>{{ __('Produkte') }}</b> <a class="float-right">{{$data->stock}}/3500</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Produktpreis</b> <a class="float-right">{{$data->stockprice}}$</a>
+                                            <b>{{ __('Produktpreis') }}</b> <a class="float-right">{{$data->stockprice}}$</a>
                                         </li>
                                         @endif
                                     </ul>
-                                    <button type="submit" class="btn btn-block btn-primary btn-sm mt-2" onclick="event.preventDefault(); window.location = '{{ '/furniture/'. strval($data->id) }}';">Möbelverwaltung</button>
-                                    <button type="submit" class="btn btn-block btn-primary btn-sm mt-2" onclick="event.preventDefault(); window.location = '{{ '/tenants/'. strval($data->id) }}';">Mieterverwaltung</button>
+                                    <button type="submit" class="btn btn-block btn-primary btn-sm mt-2" onclick="event.preventDefault(); window.location = '{{ '/furniture/'. strval($data->id) }}';">{{ __('Möbelverwaltung') }}</button>
+                                    <button type="submit" class="btn btn-block btn-primary btn-sm mt-2" onclick="event.preventDefault(); window.location = '{{ '/tenants/'. strval($data->id) }}';">{{ __('Mieterverwaltung') }}</button>
                                 </div>
                             </div>
                         </div>

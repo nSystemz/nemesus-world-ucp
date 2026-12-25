@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Businessverwaltung</div>
+                <div class="card-header">{{ __('Businessverwaltung') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -23,31 +23,31 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <p class="text-muted text-center">
                                         {{$data->name}} - {{$data->id}}</p>
                                     <p class="text-muted text-center">
-                                        <strong>Aktueller Preis: {{$data->price}}$</strong></p>
+                                        <strong>{{ __('Aktueller Preis:') }} {{$data->price}}$</strong></p>
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item">
-                                            <b>Besitzer</b> <a class="float-right"> {{$data->owner}}</a>
+                                            <b>{{ __('Besitzer') }}</b> <a class="float-right"> {{$data->owner}}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Energielieferant</b> <a class="float-right"> {{ \App\Http\Controllers\FunctionsController::getElecName($data->elec) }}</a>
+                                            <b>{{ __('Energielieferant') }}</b> <a class="float-right"> {{ \App\Http\Controllers\FunctionsController::getElecName($data->elec) }}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Preismultiplikator</b> <a class="float-right"> {{ number_format($data->multiplier, 1, ',', '.') }}x</a>
+                                            <b>{{ __('Preismultiplikator') }}</b> <a class="float-right"> {{ number_format($data->multiplier, 1, ',', '.') }}{{ __('x') }}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Produkte</b> <a class="float-right"> {{$data->products}}/2000 Stck</a>
+                                            <b>{{ __('Produkte') }}</b> <a class="float-right"> {{$data->products}}{{ __('/2000 Stck') }}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Produktpreis</b> <a class="float-right"> {{$data->prodprice}}$</a>
+                                            <b>{{ __('Produktpreis') }}</b> <a class="float-right"> {{$data->prodprice}}$</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Heutige Verkäufe</b> <a class="float-right"> {{$data->selled}}x</a>
+                                            <b>{{ __('Heutige Verkäufe') }}</b> <a class="float-right"> {{$data->selled}}{{ __('x') }}</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Kasseninhalt</b> <a class="float-right"> {{$data->cash}}$</a>
+                                            <b>{{ __('Kasseninhalt') }}</b> <a class="float-right"> {{$data->cash}}$</a>
                                         </li>
                                         <li class="list-group-item">
-                                            <b>Steuern</b> <a class="float-right"> {{$data->govcash}}$</a>
+                                            <b>{{ __('Steuern') }}</b> <a class="float-right"> {{$data->govcash}}$</a>
                                         </li>
                                     </ul>
                                 </div>

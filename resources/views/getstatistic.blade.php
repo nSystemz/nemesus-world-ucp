@@ -9,7 +9,7 @@ use App\Http\Controllers\HomeController as HomeController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Statistik</div>
+                <div class="card-header">{{ __('Statistik') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -18,36 +18,36 @@ use App\Http\Controllers\HomeController as HomeController;
                         <div class="col-md-6">
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Allgemeine Statistiken</h3>
+                                    <h3 class="card-title">{{ __('Allgemeine Statistiken') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>Statistikname</th>
-                                                    <th>Statistik</th>
+                                                    <th>{{ __('Statistikname') }}</th>
+                                                    <th>{{ __('Statistik') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr>
-                                                    <td>Erstellte Accounts</td>
+                                                    <td>{{ __('Erstellte Accounts') }}</td>
                                                     <td><span class="badge bg-info">{{$accounts}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>Erstellte Charaktere</td>
+                                                    <td>{{ __('Erstellte Charaktere') }}</td>
                                                     <td><span class="badge bg-info">{{$charaktere}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>Fahrzeuge</td>
+                                                    <td>{{ __('Fahrzeuge') }}</td>
                                                     <td><span class="badge bg-info">{{$cars}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>Häuser</td>
+                                                    <td>{{ __('Häuser') }}</td>
                                                     <td><span class="badge bg-info">{{$houses}}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>Teammitglieder</td>
+                                                    <td>{{ __('Teammitglieder') }}</td>
                                                     <td><span class="badge bg-info">{{$team}}</td>
                                                 </tr>
                                             </tbody>
@@ -57,7 +57,7 @@ use App\Http\Controllers\HomeController as HomeController;
                             </div>
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Die meisten Verbrechen</h3>
+                                    <h3 class="card-title">{{ __('Die meisten Verbrechen') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
@@ -65,8 +65,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                             <thead>
                                                 <tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th>Name</th>
-                                                    <th>Verbrechen</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Verbrechen') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -78,7 +78,7 @@ use App\Http\Controllers\HomeController as HomeController;
                                                     <td>{{$counter ++}}</td>
                                                     <td>{{$data->name}}</td>
                                                     <td><span class="badge bg-success">
-                                                            {{$data->login_bonus}} Verbrechen</span></td>
+                                                            {{$data->login_bonus}} {{ __('Verbrechen') }}</span></td>
                                                 </tr>
                                                 @endforeach
                                             </tbody>
@@ -88,7 +88,7 @@ use App\Http\Controllers\HomeController as HomeController;
                             </div>
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Die meisten Spielstunden</h3>
+                                    <h3 class="card-title">{{ __('Die meisten Spielstunden') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
@@ -96,8 +96,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                             <thead>
                                                 <tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th>Name</th>
-                                                    <th>Spielstunden</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Spielstunden') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -108,8 +108,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                                 <tr>
                                                     <td>{{$counter ++}}</td>
                                                     <td>{{$data->name}}</td>
-                                                    <td><span class="badge bg-dark">Spielstunden:
-                                                            {{$data->play_time}}h</span></td>
+                                                    <td><span class="badge bg-dark">{{ __('Spielstunden:') }}
+                                                            {{$data->play_time}}{{ __('h') }}</span></td>
                                                 </tr>
                                                 @endforeach
                                             </tbody>
@@ -120,7 +120,7 @@ use App\Http\Controllers\HomeController as HomeController;
                             @if (count($shootingrange) > 0)
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Shootingrange</h3>
+                                    <h3 class="card-title">{{ __('Shootingrange') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
@@ -128,8 +128,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                             <thead>
                                                 <tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th>Name</th>
-                                                    <th>Sekunden</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Sekunden') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -141,7 +141,7 @@ use App\Http\Controllers\HomeController as HomeController;
                                                     <td>{{$counter ++}}</td>
                                                     <td>{{$data->name}}</td>
                                                     <td><span class="badge bg-dark">
-                                                            {{$data->shootingrange}} Sekunden</span></td>
+                                                            {{$data->shootingrange}} {{ __('Sekunden') }}</span></td>
                                                 </tr>
                                                 @endforeach
                                             </tbody>
@@ -154,7 +154,7 @@ use App\Http\Controllers\HomeController as HomeController;
                         <div class="col-md-6">
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Den höchsten Loginbonus</h3>
+                                    <h3 class="card-title">{{ __('Den höchsten Loginbonus') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
@@ -162,8 +162,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                             <thead>
                                                 <tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th>Name</th>
-                                                    <th>Tage in Folge</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Tage in Folge') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -174,8 +174,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                                 <tr>
                                                     <td>{{$counter ++}}</td>
                                                     <td>{{$data->name}}</td>
-                                                    <td><span class="badge bg-danger">Loginbonus:
-                                                            {{$data->login_bonus}} Tage</span></td>
+                                                    <td><span class="badge bg-danger">{{ __('Loginbonus:') }}
+                                                            {{$data->login_bonus}} {{ __('Tage') }}</span></td>
                                                 </tr>
                                                 @endforeach
                                             </tbody>
@@ -185,7 +185,7 @@ use App\Http\Controllers\HomeController as HomeController;
                             </div>
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Die meisten Tode</h3>
+                                    <h3 class="card-title">{{ __('Die meisten Tode') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
@@ -193,8 +193,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                             <thead>
                                                 <tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th>Name</th>
-                                                    <th>Tode</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Tode') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -205,7 +205,7 @@ use App\Http\Controllers\HomeController as HomeController;
                                                 <tr>
                                                     <td>{{$counter ++}}</td>
                                                     <td>{{$data->name}}</td>
-                                                    <td><span class="badge bg-warning">Tode: {{$data->deaths}}</span>
+                                                    <td><span class="badge bg-warning">{{ __('Tode:') }} {{$data->deaths}}</span>
                                                     </td>
                                                 </tr>
                                                 @endforeach
@@ -216,7 +216,7 @@ use App\Http\Controllers\HomeController as HomeController;
                             </div>
                             <div class="card card card-primary card-outline">
                                 <div class="card-header">
-                                    <h3 class="card-title">Das höchste Level</h3>
+                                    <h3 class="card-title">{{ __('Das höchste Level') }}</h3>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive-md">
@@ -224,8 +224,8 @@ use App\Http\Controllers\HomeController as HomeController;
                                             <thead>
                                                 <tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th>Name</th>
-                                                    <th>Level</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Level') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -236,7 +236,7 @@ use App\Http\Controllers\HomeController as HomeController;
                                                 <tr>
                                                     <td>{{$counter ++}}</td>
                                                     <td>{{$data->name}}</td>
-                                                    <td><span class="badge bg-primary">Level: {{$data->level}}</span>
+                                                    <td><span class="badge bg-primary">{{ __('Level:') }} {{$data->level}}</span>
                                                     </td>
                                                 </tr>
                                                 @endforeach

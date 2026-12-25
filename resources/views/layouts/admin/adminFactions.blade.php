@@ -7,56 +7,56 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
     <div class="col-md-12 mt-1">
         <div class="box box-default">
             <div class="card card-primary card-outline">
-                <div class="card-header">Fraktionsinfos</div>
+                <div class="card-header">{{ __('Fraktionsinfos') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
                         <div class="col-md-12">
                             <div class="card card-primary">
                                 <div class="card-header">
-                                    <h3 class="card-title">Fraktionsinfos</h3>
+                                    <h3 class="card-title">{{ __('Fraktionsinfos') }}</h3>
                                 </div>
                                 <div class="card-body box-profile">
                                     <h3 class="profile-username text-center">
                                         {{$faction->name}}</h3>
                                     <p class="text-muted text-center">
-                                        Gegründet am: {{datum($faction->created)}}</p>
+                                        {{ __('Gegründet am:') }} {{datum($faction->created)}}</p>
                                     <ul class="list-group list-group-bordered">
                                         <li class="list-group-item ">
-                                            <b>Leitung</b> <a
+                                            <b>{{ __('Leitung') }}</b> <a
                                                 class="float-right">{{FunctionsController::getCharacterName($faction->leader)}}</a>
                                         </li>
                                         <li class="list-group-item ">
-                                            <b>Aktuelle Mitglieder</b> <a class="float-right">{{$members}}</a>
+                                            <b>{{ __('Aktuelle Mitglieder') }}</b> <a class="float-right">{{$members}}</a>
                                         </li>
                                         <li class="list-group-item ">
-                                            <b>Mitglieder seid Gründung</b> <a
+                                            <b>{{ __('Mitglieder seid Gründung') }}</b> <a
                                                 class="float-right">{{$faction->members}}</a>
                                         </li>
                                         <li class="list-group-item ">
-                                            <b>Fahrzeuge</b> <a class="float-right">{{$cars}}</a>
+                                            <b>{{ __('Fahrzeuge') }}</b> <a class="float-right">{{$cars}}</a>
                                         </li>
                                         <li class="list-group-item ">
-                                            <b>Dienstzeit (Woche)</b> <a class="float-right">{{$dutytime}}h</a>
+                                            <b>{{ __('Dienstzeit (Woche)') }}</b> <a class="float-right">{{$dutytime}}{{ __('h') }}</a>
                                         </li>
                                         <li class="list-group-item ">
-                                            <b>Fraktionslog</b> <a class="float-right"
-                                                href="/setLog/faction-{{$faction->id}}">Einsehen</a>
+                                            <b>{{ __('Fraktionslog') }}</b> <a class="float-right"
+                                                href="/setLog/faction-{{$faction->id}}">{{ __('Einsehen') }}</a>
                                         </li>
                                         @if($faction->id == 1)
                                         <li class="list-group-item ">
-                                            <b>Waffenkammerlog</b> <a class="float-right"
-                                                href="/setLog/weapon-{{$faction->id}}">Einsehen</a>
+                                            <b>{{ __('Waffenkammerlog') }}</b> <a class="float-right"
+                                                href="/setLog/weapon-{{$faction->id}}">{{ __('Einsehen') }}</a>
                                         </li>
                                         @elseif($faction->id != 1 && $faction->id != 4)
                                         <li class="list-group-item">
-                                            <b>Lagerlog</b> <a class="float-right"
-                                                href="/setLog/weapon-{{$faction->id}}">Einsehen</a>
+                                            <b>{{ __('Lagerlog') }}</b> <a class="float-right"
+                                                href="/setLog/weapon-{{$faction->id}}">{{ __('Einsehen') }}</a>
                                         </li>
                                         @else
                                         <li class="list-group-item">
-                                            <b>Staatskassenlog</b> <a class="float-right"
-                                                href="/setLog/govmoney">Einsehen</a>
+                                            <b>{{ __('Staatskassenlog') }}</b> <a class="float-right"
+                                                href="/setLog/govmoney">{{ __('Einsehen') }}</a>
                                         </li>
                                         @endif
                                     </ul>
@@ -68,25 +68,25 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                 <table class="table table-bordered">
                                     <thead class="table-primary">
                                         <tr>
-                                            <th>Name</th>
-                                            <th>Mitglied seit</th>
-                                            <th>Dienstzeit (Woche)</th>
-                                            <th>Rang</th>
-                                            <th>Verwaltung</th>
+                                            <th>{{ __('Name') }}</th>
+                                            <th>{{ __('Mitglied seit') }}</th>
+                                            <th>{{ __('Dienstzeit (Woche)') }}</th>
+                                            <th>{{ __('Rang') }}</th>
+                                            <th>{{ __('Verwaltung') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach($characters as $data )
                                         <tr>
                                             <td>{{$data->name}}
-                                                @if($data->online) <span class="badge badge-success">Online</span></td>
+                                                @if($data->online) <span class="badge badge-success">{{ __('Online') }}</span></td>
                                             @else
-                                            <span class="badge badge-danger">Offline</span> @if($data->swat == 1)<span
-                                                class="badge badge-primary ml-1">SWAT</span>@endif</td>
+                                            <span class="badge badge-danger">{{ __('Offline') }}</span> @if($data->swat == 1)<span
+                                                class="badge badge-primary ml-1">{{ __('SWAT') }}</span>@endif</td>
                                             @endif</td>
                                             </td>
                                             <td>{{datum($data->faction_since)}}</td>
-                                            <td><span class="badge badge-info">{{$data->faction_dutytime}}h</span></td>
+                                            <td><span class="badge badge-info">{{$data->faction_dutytime}}{{ __('h') }}</span></td>
                                             <td><span
                                                     class="badge badge-primary">{{ FunctionsController::getRangName($data->rang,$data->faction) }}
                                                     ({{$data->rang}})</span></td>

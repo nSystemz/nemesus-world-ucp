@@ -9,7 +9,7 @@
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Möbelverwaltung</div>
+                <div class="card-header">{{ __('Möbelverwaltung') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div style="display: flex; justify-content: center; align-items: center;">
@@ -20,14 +20,14 @@
                             <div class="col-md-12">
                                 <div class="card card-primary card-outline">
                                     <div class="col-md-12">
-                                    <label for="inputName" class="mt-3">Meine Möbelstücke</label>
+                                    <label for="inputName" class="mt-3">{{ __('Meine Möbelstücke') }}</label>
                                     @if(count($furniture))
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>
-                                                    <th>Name</th>
-                                                    <th>Position</th>
-                                                    <th>Preis</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Position') }}</th>
+                                                    <th>{{ __('Preis') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -42,7 +42,7 @@
                                         </table>
                                     @else
                                     <div class="text-center mt-1">
-                                        <h3>Keine Möbel vorhanden!</h3>
+                                        <h3>{{ __('Keine Möbel vorhanden!') }}</h3>
                                     </div>
                                     @endif
                                     </div>

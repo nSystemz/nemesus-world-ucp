@@ -14,17 +14,17 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
     <div class="col-md-12 mt-1">
         <div class="box box-default">
             <div class="card card-primary card-outline">
-                <div class="card-header">Ticket: {{$ticket->title}} ({{$ticket->id}}) | Ersteller:
+                <div class="card-header">{{ __('Ticket:') }} {{$ticket->title}} ({{$ticket->id}}{{ __(') | Ersteller:') }}
                     {{FunctionsController::getUserNameTicket($ticket->userid)}}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
                         <div class="col-md-12">
                             <div class="row justify-content-center">
-                                @if (FunctionsController::getUserNameTicket($ticket->admin) != "Warte auf Bearbeitung")
+                                @if (FunctionsController::getUserNameTicket($ticket->admin) != __('Warte auf Bearbeitung'))
                                 <span
                                     class="badge bg-primary float-right">{{FunctionsController::getTicketStatus($ticket->status)}}
-                                    | Bearbeiter: {{FunctionsController::getUserNameTicket($ticket->admin)}}</span>
+                                    {{ __('| Bearbeiter:') }} {{FunctionsController::getUserNameTicket($ticket->admin)}}</span>
                                 @else
                                 <span
                                     class="badge bg-primary float-right">{{FunctionsController::getTicketStatus($ticket->status)}}</span>
@@ -66,7 +66,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                         <hr />
                         <div class="card card-success card-outline mt-4">
                             <div class="card-header">
-                                Antworten
+                                {{ __('Antworten') }}
                             </div>
                             <div class="card-body">
                                 @if ($ticket->userid == Auth::user()->id && $ticket->status <= 1) <form
@@ -74,8 +74,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     @csrf
                                     <input type="hidden" class="form-control" value={{$ticket->id}} id="id" name="id"
                                         maxlength="35" autocomplete="off">
-                                    <button type="submit" class="btn btn-block btn-success btn-sm mb-3">Ticket als
-                                        'erledigt' markieren</button>
+                                    <button type="submit" class="btn btn-block btn-success btn-sm mb-3">{{ __('Ticket als \'erledigt\' markieren') }}</button>
                                     </form>
                                     @endif
                                     <div class="col-md-12">
@@ -90,13 +89,13 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     name="id" maxlength="35" autocomplete="off">
                                                 <div class="input-group input-group">
                                                     <select class="custom-select" name="status" id="status">
-                                                        <option value="1">In Bearbeitung</option>
-                                                        <option value="2">Geschlossen</option>
-                                                        <option value="9">Archiviert</option>
+                                                        <option value="1">{{ __('In Bearbeitung') }}</option>
+                                                        <option value="2">{{ __('Geschlossen') }}</option>
+                                                        <option value="9">{{ __('Archiviert') }}</option>
                                                     </select>
                                                     <span class="input-group-append">
                                                         <button type="submit"
-                                                            class="btn btn-primary btn-flat ml-2">Ändern</button>
+                                                            class="btn btn-primary btn-flat ml-2">{{ __('Ändern') }}</button>
                                                     </span>
                                                 </div>
                                             </div>
@@ -109,11 +108,11 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                     <input type="hidden" class="form-control" value={{$ticket->id}}
                                                         id="id" name="id" maxlength="35" autocomplete="off">
                                                     <input type="text" class="form-control"
-                                                        placeholder="Spieler hinzufügen" id="name" name="name"
+                                                        placeholder="{{ __('Spieler hinzufügen') }}" id="name" name="name"
                                                         maxlength="35" autocomplete="off">
                                                     <span class="input-group-append">
                                                         <button type="submit"
-                                                            class="btn btn-primary ml-2">Hinzufügen</button>
+                                                            class="btn btn-primary ml-2">{{ __('Hinzufügen') }}</button>
                                                     </span>
                                                 </div>
                                             </div>
@@ -127,11 +126,11 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                                         <input type="hidden" class="form-control" value={{$ticket->id}}
                                                             id="id" name="id" maxlength="35" autocomplete="off">
                                                         <input type="text" class="form-control"
-                                                            placeholder="Bearbeiter setzen" id="name" name="name"
+                                                            placeholder="{{ __('Bearbeiter setzen') }}" id="name" name="name"
                                                             maxlength="35" autocomplete="off">
                                                         <span class="input-group-append">
                                                             <button type="submit"
-                                                                class="btn btn-primary ml-2">Setzen</button>
+                                                                class="btn btn-primary ml-2">{{ __('Setzen') }}</button>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -146,20 +145,19 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <input type="hidden" class="form-control" value={{$ticket->id}} id="id"
                                                 name="id" maxlength="35" autocomplete="off">
                                             <textarea id="answer" name="answer" class="answer form-control"
-                                                placeholder="Deine Antwort"
+                                                placeholder="{{ __('Deine Antwort') }}"
                                                 style="width: 100%; height: 200px; max-height: 550px;" maxlength="1300"
                                                 value="{{ old('answer') }}"></textarea>
                                         </div>
                                         <button type="submit" class="btn btn-primary" style="width:100%;"
-                                            type="button">Antworten</button>
+                                            type="button">{{ __('Antworten') }}</button>
                                     </form>
                                     @elseif($ticket->status == 2)
                                     <div class="text-center mt-1">
-                                        <h3>Das Ticket befindet sich nicht(mehr) in Bearbeitung!</h3>
+                                        <h3>{{ __('Das Ticket befindet sich nicht(mehr) in Bearbeitung!') }}</h3>
                                     </div>
                                     @elseif($ticket->status == 9)
-                                    <h3 class="text-center">Auf dieses Ticket kann nichtmehr geantwortet
-                                        werden!</h3>
+                                    <h3 class="text-center">{{ __('Auf dieses Ticket kann nichtmehr geantwortet werden!') }}</h3>
                                     @endif
                             </div>
                         </div>

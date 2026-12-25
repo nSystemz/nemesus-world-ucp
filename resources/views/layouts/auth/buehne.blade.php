@@ -2,9 +2,9 @@
 <!-- Das UCP wurde von https://nemesus.de für Nemesus-World erstellt -->
 <!-- Bei Fragen gerne an info@nemesus.de wenden! -->
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ app()->getLocale() }}">
 <head>
-    <title>Nemesus World | User Control Panel by Nemesus.de</title>
+    <title>{{ __('Nemesus World | User Control Panel by Nemesus.de') }}</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.ico') }}">
@@ -28,7 +28,12 @@
         </div>
     </div>
     <main class="nw-tafel">
-        <img class="nw-logo" src="/images/logo.png" alt="Nemesus World">
+        <nav class="nw-sprachen" aria-label="{{ __('Sprache / Language') }}">
+            @foreach (\App\Support\Sprache::LISTE as $code => $sprachname)
+            <a href="{{ route('spracheLink', $code) }}" lang="{{ $code }}" @class(['aktiv' => app()->getLocale() === $code]) @if (app()->getLocale() === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
+            @endforeach
+        </nav>
+        <img class="nw-logo" src="/images/logo.png" alt="{{ __('Nemesus World') }}">
         @if ($message = session('error'))
         <p class="nw-info fehler" role="alert">{{ $message }}</p>
         @endif

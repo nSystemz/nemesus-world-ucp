@@ -9,7 +9,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Gruppierungen</div>
+                <div class="card-header">{{ __('Gruppierungen') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -20,7 +20,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <span class="input-group-text"><i class="fas fa-search"></i></span>
                                 </div>
                                 <input type="text" class="form-control" onkeyup="searchLog()" id="searchtext"
-                                    name="searchtext" placeholder="Suche" maxlength="55">
+                                    name="searchtext" placeholder="{{ __('Suche') }}" maxlength="55">
                             </div>
                             @endif
                             <div class="card card-primary card-outline">
@@ -30,10 +30,10 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         <table id="logtable" class="table table-bordered" style="width:100%">
                                             <thead class="table-primary">
                                                 <tr id="tablehead" class="tablehead">
-                                                    <th>Name</th>
-                                                    <th>Mitglieder</th>
-                                                    <th>Status</th>
-                                                    <th>Gründung</th>
+                                                    <th>{{ __('Name') }}</th>
+                                                    <th>{{ __('Mitglieder') }}</th>
+                                                    <th>{{ __('Status') }}</th>
+                                                    <th>{{ __('Gründung') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -50,7 +50,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     </div>
                                     @else
                                     <div class="text-center mt-1">
-                                        <h3>Keine Gruppierungen gefunden!</h3>
+                                        <h3>{{ __('Keine Gruppierungen gefunden!') }}</h3>
                                     </div>
                                     @endif
                                 </div>

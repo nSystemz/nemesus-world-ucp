@@ -13,7 +13,7 @@
             <div class="box-header with-border">
             </div>
             <div class="card card-primary card-outline">
-                <div class="card-header">Changelog erstellen</div>
+                <div class="card-header">{{ __('Changelog erstellen') }}</div>
                 <div class="card-body">
                     @include("layouts.template-parts.alert")
                     <div class="row">
@@ -22,15 +22,15 @@
                                 @csrf
                                 <div class="form-group">
                                     <div class="form-group">
-                                        <label>Inhalt vom Changelog</label>
+                                        <label>{{ __('Inhalt vom Changelog') }}</label>
                                         <textarea id="summernote" name="summernote" class="summernote form-control"
-                                            placeholder="<b>[MAPS]</b><br>- Map1<br>- Map2<br><br><br><b>[NEU]</b><br>- Neu1<br>- Neu2<br><br><br><b>[EDITIERT/ANGEPASST/OPTIMIERT]</b><br>- Optimierung 1<br>- Optimierung 2<br><br><br><b>[FEHLER BEHOBEN]</b><br>- Fehler 1<br>- Fehler 2"
+                                            placeholder="{{ __('<b>[MAPS]</b><br>- Map1<br>- Map2<br><br><br><b>[NEU]</b><br>- Neu1<br>- Neu2<br><br><br><b>[EDITIERT/ANGEPASST/OPTIMIERT]</b><br>- Optimierung 1<br>- Optimierung 2<br><br><br><b>[FEHLER BEHOBEN]</b><br>- Fehler 1<br>- Fehler 2') }}"
                                             value="{{ old('summernote') }}"
                                             style="width: 100%; height: 200px; max-height: 550px;"
                                             maxlength="1300"></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-primary" style="width:100%;"
-                                        type="button">Changelog erstellen</button>
+                                        type="button">{{ __('Changelog erstellen') }}</button>
                                 </div>
                             </form>
                         </div>
