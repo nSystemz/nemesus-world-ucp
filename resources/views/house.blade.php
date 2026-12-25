@@ -14,7 +14,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                     @include("layouts.template-parts.alert")
                     <div class="row">
                         @foreach($houses as $data )
-                        <div class="col-md-3 mt-1">
+                        <div class="col-md-6 col-xl-4 mt-1">
                             <div class="card card-primary card-outline mr-3 ml-2">
                                 <div class="card-body box-profile">
                                     <p class="text-muted text-center">
@@ -81,7 +81,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                         }
                                         @endphp
                                         <li class="list-group-item">
-                                            <b>{{ __('Interior') }}</b> <a class="float-right">{{$classCheck}} - {{$data->interior}}</a>
+                                            <b>{{ __('Interior') }}</b> <a class="float-right">{{ __($classCheck) }} - {{$data->interior}}</a>
                                         </li>
                                         @if($data->housegroup > -1)
                                         <li class="list-group-item">

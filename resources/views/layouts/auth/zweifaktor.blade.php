@@ -11,11 +11,11 @@
                     <div class="row">
                         <div class="col-md-12 text-center">
                             @if (Auth::user()->google2fa_secret == null)
-                            <div style="display: flex; justify-content: center; align-items: center;">
+                            <div class="mb-2">
                                 {{ __('Aktiviere die Zwei-Faktor-Authentisierung für das UCP und den Gameserver, indem du den unteren QR-Code scannst. Alternativ kannst du auch diesen Code verwenden:') }} &nbsp;
-                                <strong>{{ $secret }}</strong>
+                                <strong class="text-break">{{ $secret }}</strong>
                             </div>
-                            <div style="display: flex; justify-content: center; align-items: center;">
+                            <div class="mb-2">
                                 {!! __('Bitte nutze dafür eine Authentisierung App über dein Smartphone wie z.B. den :app, bitte sichere deine App in regelmäßigen Abständen, ohne diese kannst du dich :nicht einloggen!', [
                                     'app' => '<a href="https://praxistipps.chip.de/google-authenticator-einrichten-so-gehts_33201">Google Authenticator</a>',
                                     'nicht' => '<strong>' . e(__('nicht mehr')) . '</strong>',

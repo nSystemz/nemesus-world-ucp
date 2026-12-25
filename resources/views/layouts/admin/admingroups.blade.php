@@ -109,9 +109,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <th>{{ __('Onlinezeit (Woche)') }}</th>
                                             <th>{{ __('Rang') }}</th>
                                             <th>{{ __('Lohn') }}</th>
-                                            @desktop
                                             <th>{{ __('Verwaltung') }}</th>
-                                            @enddesktop
                                         </tr>
                                     </thead>
                                     <tbody>

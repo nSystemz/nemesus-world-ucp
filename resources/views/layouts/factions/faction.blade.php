@@ -55,9 +55,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <th>{{ __('Mitglied seit') }}</th>
                                             <th>{{ __('Dienstzeit (Woche)') }}</th>
                                             <th>{{ __('Rang') }}</th>
-                                            @desktop
                                             <th>{{ __('Verwaltung') }}</th>
-                                            @enddesktop
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -74,7 +72,6 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <td><span
                                                     class="badge badge-primary">{{ FunctionsController::getRangName($data->rang,$data->faction) }}
                                                     ({{$data->rang}})</span></td>
-                                            @desktop
                                             @if(($checkfaction->rang >= 10 && $checkfaction->rang > $data->rang &&
                                             $checkfaction->id != $data->id && $data->id != $faction->leader) ||
                                             $checkfaction->id == $faction->leader)
@@ -123,7 +120,6 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             @else
                                             <td><span class="badge badge-danger">{{ __('Keine Berechtigung') }}</span></td>
                                             @endif
-                                            @enddesktop
                                         </tr>
                                         @endforeach
                                     </tbody>

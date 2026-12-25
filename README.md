@@ -1,12 +1,14 @@
 🌐 Nemesus World UCP (User Control Panel) für FiveM (GTA 5) 🌐
 
-Dies ist das UCP für den Nemesus World Gamemode (FiveM/GTA 5), basierend auf Laravel 13 / PHP 8.3
+**(This UCP currently supports multiple languages: German and English. Additional languages can easily be added at any time.)**
+
+Dies ist das UCP für den Nemesus World Gamemode (FiveM/GTA 5), basierend auf Laravel 13 / PHP >= 8.3
 
 **Auf der Suche nach einem günstigen Plesk Webspace? ZAP-Hosting: https://bit.ly/3OXqYb9 und mit dem Gutschein: Nsus-a-3805 noch kräftig sparen! (Werbung)**
 
 Hier und da gibt es natürlich noch ein paar Unschönheiten, Bugs und Unklarheiten. Diese dürfte man aber mit relativ wenig Zeit entfernen können und natürlich ist das UCP nicht zu 100% fertig gestellt!
 
-Info zur SQL Datei: Sofern Ihr das UCP und den Server verwendet, nutzt bitte die SQL Datei aus dem Server Repo!
+Info zur SQL Datei: Sofern Ihr das UCP und den Server verwendet, nutzt bitte die SQL Datei aus dem FiveM Server Repo!
 
 (Euch gefällt das UCP? Dann lasst doch gerne hier bei dem Repo einen Stern da ;))
 

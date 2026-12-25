@@ -22,7 +22,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                     <div class="col-md-12">
                                         @if (count($animations))
                                         <label for="inputName" class="mt-3">{{ __('Animations') }}</label>
-                                        <div class="table-responsive-md">
+                                        <div class="table-responsive">
                                         <table class="table table-bordered">
                                             <thead class="table-primary">
                                                 <tr>

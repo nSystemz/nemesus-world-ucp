@@ -99,9 +99,7 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             <th>{{ __('Onlinezeit (Woche)') }}</th>
                                             <th>{{ __('Rang') }}</th>
                                             <th>{{ __('Lohn') }}</th>
-                                            @desktop
                                             <th>{{ __('Verwaltung') }}</th>
-                                            @enddesktop
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -134,7 +132,6 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             @else
                                             <td><span class="badge badge-danger">{{ __('Keine Berechtigung') }}</span></td>
                                             @endif
-                                            @desktop
                                             @if(($mygroup->rang >= 10 && $mygroup->rang > $data->rang && $data->charid
                                             != $group->leader) || $mygroup->charid == $group->leader)
                                             <td>
@@ -183,7 +180,6 @@ use App\Http\Controllers\FunctionsController as FunctionsController;
                                             @else
                                             <td><span class="badge badge-danger">{{ __('Keine Berechtigung') }}</span></td>
                                             @endif
-                                            @enddesktop
                                         </tr>
                                         @endforeach
                                     </tbody>

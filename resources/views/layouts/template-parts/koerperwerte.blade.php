@@ -14,7 +14,7 @@
 @endif
 <li class="list-group-item">
     @foreach ([['Gesundheit', 'fa-heart', 'nw-rot', $c->health], ['Hunger', 'fa-utensils', 'nw-orange', $c->hunger], ['Durst', 'fa-tint', '', $c->thirst]] as [$titel, $symbol, $farbe, $wert])
-    @php $wert = max(0, min(100, (int) $wert)); @endphp
+    @php $titel = __($titel); $wert = max(0, min(100, (int) $wert)); @endphp
     <div class="{{ $loop->first ? '' : 'mt-2' }}">
         <i class="fas {{ $symbol }} mr-1"></i>{{ $titel }}: {{ $wert }}%
         <div class="progress progress-sm mt-1">

@@ -55,6 +55,10 @@ body.dark-mode .card { box-shadow: none; }
 .list-group-item, body.dark-mode .list-group-item { background: transparent; border-color: var(--nw-rand); color: var(--nw-schrift); }
 .list-group-item > a.float-right:not([href]) { color: var(--nw-leise); }
 .list-group-item > b { font-weight: 600; }
+/* Bezeichnung links, Wert rechts: immer mit Abstand, lange Werte brechen rechtsbuendig um (englische Texte sind oft laenger) */
+.list-group-item > b + .float-right { padding-left: .6rem; text-align: right; overflow-wrap: break-word; max-width: 100%; }
+.list-group-item:has(> b:first-child + .float-right:last-child) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+.list-group-item:has(> b:first-child + .float-right:last-child) > .float-right { margin-left: auto; }
 hr, body.dark-mode hr { border-color: var(--nw-rand); }
 .small-box, .info-box { border-radius: 12px; } .info-box, body.dark-mode .info-box { background: var(--nw-karte); color: var(--nw-schrift); border: 1px solid var(--nw-rand); box-shadow: none; }
 
